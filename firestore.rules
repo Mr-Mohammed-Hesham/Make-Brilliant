@@ -1,0 +1,157 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isVerified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.token.email == 'mohammedhesham872@gmail.com'
+          || request.auth.token.email == 'mr.mohamed.hesham93@gmail.com'
+        );
+    }
+
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+    }
+
+    match /users/{userId} {
+      allow get: if isVerified() && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isVerified()
+        && request.resource.data.keys().hasAll([
+            'uid', 'email', 'displayName', 'usernameKey', 'avatarUrl',
+            'country', 'bio', 'favoriteOpening', 'chessTitle', 'status',
+            'rating', 'peakRating', 'level', 'puzzlesAttempted', 'puzzlesSolved',
+            'brilliantMovesFound', 'currentStreak', 'bestStreak', 'totalTimeSeconds',
+            'createdAt', 'updatedAt'
+          ])
+        && request.resource.data.keys().hasOnly([
+            'uid', 'email', 'displayName', 'usernameKey', 'avatarUrl',
+            'country', 'bio', 'favoriteOpening', 'chessTitle', 'status',
+            'rating', 'peakRating', 'level', 'puzzlesAttempted', 'puzzlesSolved',
+            'brilliantMovesFound', 'currentStreak', 'bestStreak', 'totalTimeSeconds',
+            'createdAt', 'updatedAt'
+          ])
+        && request.resource.data.uid == userId
+        && request.resource.data.displayName is string && request.resource.data.displayName.size() >= 2 && request.resource.data.displayName.size() <= 40
+        && request.resource.data.usernameKey is string && request.resource.data.usernameKey.size() >= 2 && request.resource.data.usernameKey.size() <= 128
+        && request.resource.data.status in ['active', 'suspended']
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/usernames/$(request.resource.data.usernameKey))
+        && (
+          isAdmin()
+          || (
+            request.auth.uid == userId
+            && request.resource.data.email == request.auth.token.email
+            && request.resource.data.status == 'active'
+            && request.resource.data.chessTitle == 'Member'
+            && request.resource.data.rating == 1400
+          )
+        );
+
+      allow update: if isVerified()
+        && request.resource.data.keys().hasOnly([
+            'uid', 'email', 'displayName', 'usernameKey', 'avatarUrl',
+            'country', 'bio', 'favoriteOpening', 'chessTitle', 'status',
+            'rating', 'peakRating', 'level', 'puzzlesAttempted', 'puzzlesSolved',
+            'brilliantMovesFound', 'currentStreak', 'bestStreak', 'totalTimeSeconds',
+            'createdAt', 'updatedAt'
+          ])
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.displayName is string && request.resource.data.displayName.size() >= 2 && request.resource.data.displayName.size() <= 40
+        && request.resource.data.usernameKey is string && request.resource.data.usernameKey.size() >= 2 && request.resource.data.usernameKey.size() <= 128
+        && (
+          isAdmin()
+          || (
+            request.auth.uid == userId
+            && resource.data.status == 'active'
+            && request.resource.data.status == resource.data.status
+            && request.resource.data.chessTitle == resource.data.chessTitle
+            && existsAfter(/databases/$(database)/documents/usernames/$(request.resource.data.usernameKey))
+          )
+        );
+
+      allow delete: if isAdmin();
+
+      match /attempts/{attemptId} {
+        allow get, list: if isVerified() && (request.auth.uid == userId || isAdmin());
+        allow create: if isVerified()
+          && request.resource.data.keys().hasAll(['ownerUid', 'puzzleId', 'solved', 'createdAt'])
+          && request.resource.data.ownerUid == userId
+          && request.resource.data.puzzleId is string && request.resource.data.puzzleId.size() <= 128
+          && request.resource.data.solved is bool
+          && request.resource.data.createdAt == request.time
+          && (isAdmin() || (request.auth.uid == userId && get(/databases/$(database)/documents/users/$(userId)).data.status == 'active'));
+        allow delete: if isAdmin();
+      }
+    }
+
+    match /userAvatars/{userId} {
+      allow get: if isVerified();
+      allow create, update: if isVerified()
+        && request.resource.data.keys().hasOnly(['ownerUid', 'dataUrl', 'updatedAt'])
+        && request.resource.data.ownerUid == userId
+        && request.resource.data.dataUrl is string
+        && request.resource.data.dataUrl.size() <= 32000
+        && request.resource.data.dataUrl.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$')
+        && request.resource.data.updatedAt == request.time
+        && (isAdmin() || (request.auth.uid == userId && get(/databases/$(database)/documents/users/$(userId)).data.status == 'active'));
+      allow delete: if isVerified() && (request.auth.uid == userId || isAdmin());
+    }
+
+    match /usernames/{usernameKey} {
+      allow get: if isVerified();
+      allow list: if isVerified() && resource.data.rating >= 800;
+      allow create, update: if isVerified()
+        && usernameKey.matches('^[a-zA-Z0-9_\\-]{2,128}$')
+        && request.resource.data.keys().hasOnly([
+            'ownerUid', 'displayName', 'avatarUrl', 'rating',
+            'level', 'puzzlesSolved', 'brilliantMovesFound', 'updatedAt'
+          ])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 2 && request.resource.data.displayName.size() <= 40
+        && request.resource.data.rating is int && request.resource.data.rating >= 800
+        && request.resource.data.updatedAt == request.time
+        && (
+          isAdmin()
+          || (resource == null && request.resource.data.ownerUid == request.auth.uid)
+          || (resource != null && resource.data.ownerUid == request.auth.uid && request.resource.data.ownerUid == resource.data.ownerUid)
+        );
+      allow delete: if isVerified() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+    }
+
+    match /customPuzzles/{puzzleId} {
+      allow get: if isVerified() && (resource.data.isActive == true || isAdmin());
+      allow list: if isVerified() && (resource.data.isActive == true || isAdmin());
+      allow create, update: if isAdmin()
+        && request.resource.data.id == puzzleId
+        && request.resource.data.solution is list && request.resource.data.solution.size() >= 1 && request.resource.data.solution.size() <= 20
+        && request.resource.data.isActive is bool
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+    match /appConfig/{configId} {
+      allow get: if isVerified();
+      allow create, update: if isAdmin()
+        && request.resource.data.announcementAr is string && request.resource.data.announcementAr.size() <= 300
+        && request.resource.data.announcementEn is string && request.resource.data.announcementEn.size() <= 300
+        && request.resource.data.allowNewSignups is bool
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+  }
+}

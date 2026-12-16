@@ -1,0 +1,243 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated member profile and tactical puzzle progression stats.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 254 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "usernameKey": { "type": "string", "minLength": 2, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "avatarUrl": { "type": "string", "minLength": 0, "maxLength": 512 },
+        "country": { "type": "string", "minLength": 0, "maxLength": 60 },
+        "bio": { "type": "string", "minLength": 0, "maxLength": 240 },
+        "favoriteOpening": { "type": "string", "minLength": 0, "maxLength": 100 },
+        "chessTitle": { "type": "string", "minLength": 0, "maxLength": 32 },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "rating": { "type": "integer" },
+        "peakRating": { "type": "integer" },
+        "level": { "type": "integer" },
+        "puzzlesAttempted": { "type": "integer" },
+        "puzzlesSolved": { "type": "integer" },
+        "brilliantMovesFound": { "type": "integer" },
+        "currentStreak": { "type": "integer" },
+        "bestStreak": { "type": "integer" },
+        "totalTimeSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "usernameKey",
+        "avatarUrl",
+        "country",
+        "bio",
+        "favoriteOpening",
+        "chessTitle",
+        "status",
+        "rating",
+        "peakRating",
+        "level",
+        "puzzlesAttempted",
+        "puzzlesSolved",
+        "brilliantMovesFound",
+        "currentStreak",
+        "bestStreak",
+        "totalTimeSeconds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserAvatar": {
+      "title": "UserAvatar",
+      "description": "Compressed custom avatar image uploaded by a member.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dataUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32000,
+          "pattern": "^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$"
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "dataUrl", "updatedAt"]
+    },
+    "UsernameReservation": {
+      "title": "UsernameReservation",
+      "description": "Global unique display name lock and non-PII public leaderboard entry.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "avatarUrl": { "type": "string", "minLength": 0, "maxLength": 512 },
+        "rating": { "type": "integer" },
+        "level": { "type": "integer" },
+        "puzzlesSolved": { "type": "integer" },
+        "brilliantMovesFound": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerUid",
+        "displayName",
+        "avatarUrl",
+        "rating",
+        "level",
+        "puzzlesSolved",
+        "brilliantMovesFound",
+        "updatedAt"
+      ]
+    },
+    "PuzzleAttempt": {
+      "title": "PuzzleAttempt",
+      "description": "Individual puzzle attempt history entry stored in a user subcollection.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "puzzleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "puzzleTitleAr": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "puzzleTitleEn": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "theme": { "type": "string", "enum": ["queen_sac", "greek_gift", "rook_sac", "minor_sac", "deflection", "clearance"] },
+        "puzzleRating": { "type": "integer" },
+        "solved": { "type": "boolean" },
+        "firstTryBrilliant": { "type": "boolean" },
+        "mistakesCount": { "type": "integer" },
+        "hintsUsed": { "type": "integer" },
+        "timeSeconds": { "type": "integer" },
+        "ratingDelta": { "type": "integer" },
+        "ratingAfter": { "type": "integer" },
+        "sacrificedPiece": { "type": "string", "enum": ["Q", "R", "B", "N", "P"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerUid",
+        "puzzleId",
+        "puzzleTitleAr",
+        "puzzleTitleEn",
+        "theme",
+        "puzzleRating",
+        "solved",
+        "firstTryBrilliant",
+        "mistakesCount",
+        "hintsUsed",
+        "timeSeconds",
+        "ratingDelta",
+        "ratingAfter",
+        "sacrificedPiece",
+        "createdAt"
+      ]
+    },
+    "CustomPuzzle": {
+      "title": "CustomPuzzle",
+      "description": "Admin-authored custom chess sacrifice puzzle.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "titleAr": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "playerWhite": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "playerBlack": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "event": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "year": { "type": "integer" },
+        "rating": { "type": "integer" },
+        "difficulty": { "type": "string", "enum": ["intermediate", "advanced", "master", "grandmaster"] },
+        "theme": { "type": "string", "enum": ["queen_sac", "greek_gift", "rook_sac", "minor_sac", "deflection", "clearance"] },
+        "sacrificedPiece": { "type": "string", "enum": ["Q", "R", "B", "N", "P"] },
+        "fen": { "type": "string", "minLength": 15, "maxLength": 120 },
+        "setupMove": { "type": "string", "minLength": 0, "maxLength": 16 },
+        "solution": { "type": "array" },
+        "brilliantMoveIndex": { "type": "integer" },
+        "evalLabel": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "explanationAr": { "type": "string", "minLength": 2, "maxLength": 600 },
+        "explanationEn": { "type": "string", "minLength": 2, "maxLength": 600 },
+        "hint1Ar": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "hint1En": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "hint2Ar": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "hint2En": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "isActive": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "titleAr",
+        "titleEn",
+        "playerWhite",
+        "playerBlack",
+        "event",
+        "year",
+        "rating",
+        "difficulty",
+        "theme",
+        "sacrificedPiece",
+        "fen",
+        "setupMove",
+        "solution",
+        "brilliantMoveIndex",
+        "evalLabel",
+        "explanationAr",
+        "explanationEn",
+        "hint1Ar",
+        "hint1En",
+        "hint2Ar",
+        "hint2En",
+        "isActive",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Global application settings and announcement managed by admins.",
+      "type": "object",
+      "properties": {
+        "announcementAr": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "announcementEn": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "featuredPuzzleId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "allowNewSignups": { "type": "boolean" },
+        "updatedBy": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "announcementAr",
+        "announcementEn",
+        "featuredPuzzleId",
+        "allowNewSignups",
+        "updatedBy",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private member profile, email PII, and tactical progression metrics."
+    },
+    "/userAvatars/{userId}": {
+      "schema": { "$ref": "#/entities/UserAvatar" },
+      "description": "Optional compressed custom avatar data URL for a member."
+    },
+    "/usernames/{usernameKey}": {
+      "schema": { "$ref": "#/entities/UsernameReservation" },
+      "description": "Unique display name lock and non-PII leaderboard card."
+    },
+    "/users/{userId}/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/PuzzleAttempt" },
+      "description": "Individual puzzle attempt records for a member."
+    },
+    "/customPuzzles/{puzzleId}": {
+      "schema": { "$ref": "#/entities/CustomPuzzle" },
+      "description": "Admin-managed custom sacrifice puzzles."
+    },
+    "/appConfig/{configId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Admin-managed global announcements and featured puzzle configuration."
+    }
+  }
+}
