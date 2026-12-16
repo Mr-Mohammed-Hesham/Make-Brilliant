@@ -1,6 +1,6 @@
 /**
- * Realistic Chess.com / Lichess style acoustic piece-on-board sound synthesis
- * using layered filtered noise bursts + resonant wooden body impulses.
+ * Mature, crisp, understated wooden chess-board acoustics modeled after
+ * tournament Staunton pieces on a solid walnut/maple board.
  */
 class ChessAudioEngine {
   private ctx: AudioContext | null = null;
@@ -21,7 +21,7 @@ class ChessAudioEngine {
       this.ctx.resume().catch(() => {});
     }
     if (this.ctx && !this.noiseBuffer) {
-      const bufferSize = this.ctx.sampleRate * 0.2;
+      const bufferSize = Math.floor(this.ctx.sampleRate * 0.12);
       const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
       const data = buffer.getChannelData(0);
       for (let i = 0; i < bufferSize; i++) {
@@ -40,162 +40,157 @@ class ChessAudioEngine {
     return this.muted;
   }
 
-  private playWoodImpact(atTime: number, pitchStart: number, pitchEnd: number, noiseFreq: number, volume: number) {
+  /**
+   * Short dry wooden tap: a tight damped body impulse (18-28ms)
+   * layered with a crisp bandpass transient click.
+   */
+  private playWoodTap(
+    atTime: number,
+    bodyHz: number,
+    bodyEndHz: number,
+    clickHz: number,
+    clickQ: number,
+    volume: number,
+    durationSec = 0.026
+  ) {
     const ctx = this.ctx;
     if (!ctx) return;
 
-    // 1. Resonant wooden board body thump
+    // 1. Damped wooden body thud
     const osc = ctx.createOscillator();
     const oscGain = ctx.createGain();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(pitchStart, atTime);
-    osc.frequency.exponentialRampToValueAtTime(pitchEnd, atTime + 0.045);
+    osc.frequency.setValueAtTime(bodyHz, atTime);
+    osc.frequency.exponentialRampToValueAtTime(bodyEndHz, atTime + durationSec);
 
     oscGain.gain.setValueAtTime(0.001, atTime);
-    oscGain.gain.linearRampToValueAtTime(volume, atTime + 0.004);
-    oscGain.gain.exponentialRampToValueAtTime(0.001, atTime + 0.065);
+    oscGain.gain.linearRampToValueAtTime(volume * 0.72, atTime + 0.002);
+    oscGain.gain.exponentialRampToValueAtTime(0.0008, atTime + durationSec);
 
     osc.connect(oscGain);
     oscGain.connect(ctx.destination);
     osc.start(atTime);
-    osc.stop(atTime + 0.07);
+    osc.stop(atTime + durationSec + 0.005);
 
-    // 2. Crisp wooden click transient via bandpass noise
+    // 2. Crisp dry wood click transient
     if (this.noiseBuffer) {
       const noise = ctx.createBufferSource();
       noise.buffer = this.noiseBuffer;
 
       const filter = ctx.createBiquadFilter();
       filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(noiseFreq, atTime);
-      filter.Q.setValueAtTime(2.2, atTime);
+      filter.frequency.setValueAtTime(clickHz, atTime);
+      filter.Q.setValueAtTime(clickQ, atTime);
 
       const noiseGain = ctx.createGain();
-      noiseGain.gain.setValueAtTime(volume * 0.85, atTime);
-      noiseGain.gain.exponentialRampToValueAtTime(0.001, atTime + 0.032);
+      noiseGain.gain.setValueAtTime(volume * 0.65, atTime);
+      noiseGain.gain.exponentialRampToValueAtTime(0.0008, atTime + 0.014);
 
       noise.connect(filter);
       filter.connect(noiseGain);
       noiseGain.connect(ctx.destination);
       noise.start(atTime);
-      noise.stop(atTime + 0.035);
+      noise.stop(atTime + 0.018);
     }
   }
 
-  /** Classic wooden "thock" of placing a chess piece */
+  /** Subtle, dry wooden piece placement tap */
   public playMove() {
     const ctx = this.getContext();
     if (!ctx) return;
     const now = ctx.currentTime;
-    this.playWoodImpact(now, 165, 68, 920, 0.34);
+    this.playWoodTap(now, 128, 72, 1380, 1.35, 0.28, 0.024);
   }
 
-  /** Sharp double-transient "clack" of capturing a piece */
+  /** Firm, sharp wooden capture snap */
   public playCapture() {
     const ctx = this.getContext();
     if (!ctx) return;
     const now = ctx.currentTime;
-    this.playWoodImpact(now, 240, 82, 1650, 0.4);
-    this.playWoodImpact(now + 0.028, 190, 72, 1250, 0.25);
+    this.playWoodTap(now, 165, 84, 2150, 1.15, 0.34, 0.028);
   }
 
-  /** Classic two-piece castling thud */
+  /** Clean double wooden tap for castling */
   public playCastle() {
     const ctx = this.getContext();
     if (!ctx) return;
     const now = ctx.currentTime;
-    this.playWoodImpact(now, 160, 66, 880, 0.32);
-    this.playWoodImpact(now + 0.095, 175, 70, 960, 0.32);
+    this.playWoodTap(now, 128, 72, 1350, 1.35, 0.27, 0.023);
+    this.playWoodTap(now + 0.072, 136, 76, 1460, 1.35, 0.24, 0.022);
   }
 
-  /** Check alert: wooden impact + bright metallic ping */
+  /** Crisp wooden tap + restrained low-mid check accent */
   public playCheck() {
     const ctx = this.getContext();
     if (!ctx) return;
     const now = ctx.currentTime;
-    this.playWoodImpact(now, 195, 78, 1300, 0.32);
+    this.playWoodTap(now, 152, 78, 1750, 1.25, 0.3, 0.026);
 
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(880, now);
-    osc.frequency.exponentialRampToValueAtTime(660, now + 0.16);
-    gain.gain.setValueAtTime(0.14, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(415, now);
+    osc.frequency.exponentialRampToValueAtTime(370, now + 0.075);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.065, now + 0.004);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.085);
     osc.connect(gain);
     gain.connect(ctx.destination);
     osc.start(now);
-    osc.stop(now + 0.19);
+    osc.stop(now + 0.09);
   }
 
-  /** Signature Brilliant Move (!!) crystalline chime + impact */
+  /** Refined, warm two-tone harmonic confirmation for Brilliant (!!) */
   public playBrilliant() {
     const ctx = this.getContext();
     if (!ctx) return;
     const now = ctx.currentTime;
-    this.playWoodImpact(now, 220, 85, 1450, 0.32);
+    this.playWoodTap(now, 145, 76, 1650, 1.25, 0.28, 0.025);
 
-    const chord = [587.33, 880, 1174.66, 1760]; // D5 - A5 - D6 - A6
-    chord.forEach((freq, idx) => {
+    [523.25, 783.99].forEach((freq, idx) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = 'sine';
-      const start = now + idx * 0.04;
+      const start = now + idx * 0.05;
       osc.frequency.setValueAtTime(freq, start);
       gain.gain.setValueAtTime(0.001, start);
-      gain.gain.linearRampToValueAtTime(0.12, start + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.42);
+      gain.gain.linearRampToValueAtTime(0.055, start + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.19);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(start);
-      osc.stop(start + 0.44);
+      osc.stop(start + 0.2);
     });
   }
 
-  /** Wrong move low muted thud */
+  /** Soft muted low wooden knock for invalid / inaccurate puzzle move */
   public playWrong() {
     const ctx = this.getContext();
     if (!ctx) return;
     const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(165, now);
-    osc.frequency.linearRampToValueAtTime(105, now + 0.17);
-
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(420, now);
-
-    gain.gain.setValueAtTime(0.16, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
-
-    osc.connect(filter);
-    filter.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.2);
+    this.playWoodTap(now, 96, 62, 420, 0.9, 0.22, 0.042);
   }
 
-  /** Puzzle solved victory fanfare */
+  /** Calm, understated two-note warm wooden resolution for puzzle solved */
   public playSolved() {
     const ctx = this.getContext();
     if (!ctx) return;
     const now = ctx.currentTime;
-    const notes = [523.25, 659.25, 783.99, 1046.5];
-    notes.forEach((freq, idx) => {
+    this.playWoodTap(now, 132, 74, 1400, 1.3, 0.24, 0.024);
+
+    [440, 554.37].forEach((freq, idx) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = 'triangle';
-      const start = now + idx * 0.055;
+      osc.type = 'sine';
+      const start = now + 0.02 + idx * 0.065;
       osc.frequency.setValueAtTime(freq, start);
       gain.gain.setValueAtTime(0.001, start);
-      gain.gain.linearRampToValueAtTime(0.11, start + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.34);
+      gain.gain.linearRampToValueAtTime(0.055, start + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.22);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(start);
-      osc.stop(start + 0.36);
+      osc.stop(start + 0.23);
     });
   }
 }

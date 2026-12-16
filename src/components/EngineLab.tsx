@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Chess, Color, PieceSymbol, Square } from 'chess.js';
-import { FlipVertical2, RotateCcw, Undo2, Upload } from 'lucide-react';
+import { Check, Copy, FlipVertical2, RotateCcw, Undo2, Upload } from 'lucide-react';
 import { BoardTheme, EngineAnalysisResult, EngineLine, EngineProfileId, Language } from '../types/chess';
 import { CLASSIFICATION_LABELS, UI_COPY } from '../i18n/translations';
 import { chessAnalysisService, ENGINE_PROFILES, MoveEvaluationReport } from '../engine/chessAnalysisService';
 import { audioFx } from '../engine/audioFx';
+import { copyFenSafely, exportCleanFen, normalizeFenInput } from '../utils/fenUtils';
 import { BoardArrow, ChessBoard, SquareBadge } from './ChessBoard';
 import { EvalBar } from './EvalBar';
 import { EnginePanel } from './EnginePanel';
@@ -31,6 +32,8 @@ export const EngineLab: React.FC<EngineLabProps> = ({
   );
   const [fenInput, setFenInput] = useState(fen);
   const [fenError, setFenError] = useState<string | null>(null);
+  const [fenSuccess, setFenSuccess] = useState(false);
+  const [copiedFen, setCopiedFen] = useState(false);
   const [historyFens, setHistoryFens] = useState<string[]>([]);
   const [moveSans, setMoveSans] = useState<string[]>([]);
   const [lastMove, setLastMove] = useState<{ from: Square; to: Square } | null>(null);
@@ -43,15 +46,23 @@ export const EngineLab: React.FC<EngineLabProps> = ({
 
   useEffect(() => {
     if (initialFen) {
-      setFen(initialFen);
-      setFenInput(initialFen);
-      setHistoryFens([]);
-      setMoveSans([]);
-      setLastMove(null);
-      setBadge(null);
-      setLastReport(null);
-      const g = new Chess(initialFen);
-      setOrientation(g.turn());
+      const normalized = normalizeFenInput(initialFen);
+      try {
+        const g = new Chess(normalized);
+        const validFen = g.fen();
+        setFen(validFen);
+        setFenInput(validFen);
+        setHistoryFens([]);
+        setMoveSans([]);
+        setLastMove(null);
+        setBadge(null);
+        setLastReport(null);
+        setPreviewLine(null);
+        setFenError(null);
+        setOrientation(g.turn());
+      } catch {
+        // ignore invalid external FEN
+      }
     }
   }, [initialFen]);
 
@@ -92,7 +103,6 @@ export const EngineLab: React.FC<EngineLabProps> = ({
       setFenInput(nextFen);
       setPreviewLine(null);
 
-      // Evaluate move classification (Brilliant / Great / Best / Inaccuracy / Mistake / Blunder)
       chessAnalysisService.evaluateMove(fenBefore, m.san, 4).then((report) => {
         setLastReport(report);
         setBadge({ square: m.to, classification: report.classification });
@@ -136,23 +146,50 @@ export const EngineLab: React.FC<EngineLabProps> = ({
     setLastMove(null);
     setBadge(null);
     setLastReport(null);
+    setPreviewLine(null);
     setOrientation('w');
     setFenError(null);
   };
 
   const handleLoadFen = (e: React.FormEvent) => {
     e.preventDefault();
+    const candidate = normalizeFenInput(fenInput);
+    if (!candidate) {
+      setFenError(lang === 'ar' ? 'يرجى لصق كود FEN أولاً' : 'Please paste a FEN string first');
+      return;
+    }
     try {
-      const g = new Chess(fenInput.trim());
-      setFen(g.fen());
+      const g = new Chess(candidate);
+      const validFen = g.fen();
+      setFen(validFen);
+      setFenInput(validFen);
       setHistoryFens([]);
       setMoveSans([]);
       setLastMove(null);
       setBadge(null);
       setLastReport(null);
+      setPreviewLine(null);
+      setOrientation(g.turn());
       setFenError(null);
+      setFenSuccess(true);
+      setTimeout(() => setFenSuccess(false), 2200);
     } catch {
-      setFenError(lang === 'ar' ? 'صيغة FEN غير صالحة' : 'Invalid FEN string');
+      setFenSuccess(false);
+      setFenError(
+        lang === 'ar'
+          ? 'صيغة FEN غير صالحة — تأكد من ترتيب الصفوف والقطع'
+          : 'Invalid FEN string — check piece placement and turn fields'
+      );
+    }
+  };
+
+  const handleCopyFen = async () => {
+    const clean = exportCleanFen(fen);
+    setFenInput(clean);
+    const ok = await copyFenSafely(clean);
+    if (ok) {
+      setCopiedFen(true);
+      setTimeout(() => setCopiedFen(false), 1800);
     }
   };
 
@@ -291,16 +328,30 @@ export const EngineLab: React.FC<EngineLabProps> = ({
           onSubmit={handleLoadFen}
           className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2"
         >
-          <label htmlFor="fen-input" className="block text-xs font-semibold text-slate-600 dark:text-slate-400">
-            FEN
-          </label>
+          <div className="flex items-center justify-between gap-2">
+            <label htmlFor="fen-input" className="block text-xs font-semibold text-slate-600 dark:text-slate-400">
+              FEN
+            </label>
+            <button
+              type="button"
+              onClick={handleCopyFen}
+              className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 hover:text-[#1BA6B8] cursor-pointer"
+            >
+              {copiedFen ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
+              <span>{copiedFen ? (lang === 'ar' ? 'تم النسخ' : 'Copied') : (lang === 'ar' ? 'نسخ FEN' : 'Copy FEN')}</span>
+            </button>
+          </div>
           <div className="flex gap-2">
             <input
               id="fen-input"
               dir="ltr"
               type="text"
               value={fenInput}
-              onChange={(e) => setFenInput(e.target.value)}
+              onChange={(e) => {
+                setFenInput(e.target.value);
+                if (fenError) setFenError(null);
+              }}
+              onFocus={(e) => e.currentTarget.select()}
               placeholder={copy.fenPlaceholder}
               className="flex-1 min-w-0 px-3 py-1.5 rounded-lg text-xs font-mono-tabular bg-slate-50 dark:bg-[#0B0F17] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#1BA6B8]"
             />
@@ -313,6 +364,11 @@ export const EngineLab: React.FC<EngineLabProps> = ({
             </button>
           </div>
           {fenError && <p className="text-xs text-rose-500">{fenError}</p>}
+          {fenSuccess && (
+            <p className="text-xs text-emerald-500">
+              {lang === 'ar' ? 'تم تحميل الموقف بنجاح.' : 'Position loaded successfully.'}
+            </p>
+          )}
         </form>
 
         <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-4">

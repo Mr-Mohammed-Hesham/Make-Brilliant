@@ -4,6 +4,7 @@ import {
   Ban,
   Globe,
   Loader2,
+  Lock,
   LogOut,
   Megaphone,
   Moon,
@@ -23,6 +24,7 @@ import {
   isAdminEmail,
   Language,
   MemberProfile,
+  OnlineMatchRecord,
   Puzzle,
   PuzzleAttemptRecord,
   UserStats,
@@ -37,6 +39,7 @@ import {
   recordMemberPuzzleAttempt,
   updateMemberProfile,
 } from './services/firebaseService';
+import { subscribeMyMatches } from './services/communityService';
 import { useWakeLock } from './hooks/useWakeLock';
 import { audioFx } from './engine/audioFx';
 import {
@@ -48,6 +51,8 @@ import {
 import { GmailAuthGate } from './components/GmailAuthGate';
 import { PuzzleArena } from './components/PuzzleArena';
 import { EngineLab } from './components/EngineLab';
+import { PlayArena } from './components/PlayArena';
+import { ChessSocialHub } from './components/ChessSocialHub';
 import { MemberDashboard } from './components/MemberDashboard';
 import { AdminDashboard } from './components/AdminDashboard';
 import { SacrificeArchive } from './components/SacrificeArchive';
@@ -57,7 +62,7 @@ import { SignOutConfirmModal } from './components/SignOutConfirmModal';
 import { BrandLogo } from './components/BrandLogo';
 import { PWAInstallButton } from './components/PWAInstallButton';
 
-type AppTab = 'puzzles' | 'engine' | 'dashboard' | 'archive' | 'replay' | 'admin';
+type AppTab = 'puzzles' | 'play' | 'social' | 'engine' | 'dashboard' | 'archive' | 'replay' | 'admin';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('puzzles');
@@ -93,6 +98,19 @@ export default function App() {
   const [currentPuzzleIdx, setCurrentPuzzleIdx] = useState<number>(0);
   const [replayPuzzleId, setReplayPuzzleId] = useState<string>(PUZZLES[0].id);
   const [engineLabFen, setEngineLabFen] = useState<string | undefined>(undefined);
+  const [activeOnlineMatch, setActiveOnlineMatch] = useState<OnlineMatchRecord | null>(null);
+  const [antiCheatLockNotice, setAntiCheatLockNotice] = useState<boolean>(false);
+  const [pendingChallengeMember, setPendingChallengeMember] = useState<{
+    uid: string;
+    displayName: string;
+    avatarUrl?: string;
+    rating?: number;
+  } | null>(null);
+  const [pendingDmMember, setPendingDmMember] = useState<{
+    uid: string;
+    displayName: string;
+    avatarUrl?: string;
+  } | null>(null);
 
   // Keep mobile screen awake across the entire application
   useWakeLock(true);
@@ -172,6 +190,23 @@ export default function App() {
     });
     return () => unsub();
   }, []);
+
+  // Track active online PvP matches across the whole app for Fair-Play Anti-Cheat lockout
+  useEffect(() => {
+    if (!profile?.uid) {
+      setActiveOnlineMatch(null);
+      return;
+    }
+    const unsub = subscribeMyMatches(
+      profile.uid,
+      (list) => {
+        const active = list.find((m) => m.status === 'active') || null;
+        setActiveOnlineMatch(active);
+      },
+      () => {}
+    );
+    return () => unsub();
+  }, [profile?.uid]);
 
   const shuffledBuiltInPuzzles: Puzzle[] = useMemo(() => {
     void shuffleVersion;
@@ -349,9 +384,35 @@ export default function App() {
     setProfile(updated);
   };
 
+  const handleSelectTab = (tab: AppTab) => {
+    if (tab === 'engine' && activeOnlineMatch) {
+      setAntiCheatLockNotice(true);
+      return;
+    }
+    setAntiCheatLockNotice(false);
+    setActiveTab(tab);
+  };
+
   const handleOpenInEngineLab = (fen: string) => {
+    if (activeOnlineMatch) {
+      setAntiCheatLockNotice(true);
+      setActiveTab('play');
+      return;
+    }
+    setAntiCheatLockNotice(false);
     setEngineLabFen(fen);
     setActiveTab('engine');
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  };
+
+  const handleChallengeFromCommunity = (member: {
+    uid: string;
+    displayName: string;
+    avatarUrl?: string;
+    rating?: number;
+  }) => {
+    setPendingChallengeMember(member);
+    setActiveTab('play');
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
   };
 
@@ -441,6 +502,8 @@ export default function App() {
 
   const navItems: { id: Exclude<AppTab, 'replay'>; label: string }[] = [
     { id: 'puzzles', label: copy.navPuzzles },
+    { id: 'play', label: lang === 'ar' ? 'العب أون لاين' : 'Play Online' },
+    { id: 'social', label: lang === 'ar' ? 'المجتمع والشات' : 'Social & Chat' },
     { id: 'engine', label: copy.navEngine },
     { id: 'dashboard', label: lang === 'ar' ? 'لوحة العضو' : 'Member Hub' },
     { id: 'archive', label: copy.navArchive },
@@ -450,7 +513,7 @@ export default function App() {
   ];
 
   const isBoardWorkspace =
-    activeTab === 'puzzles' || activeTab === 'engine' || activeTab === 'replay';
+    activeTab === 'puzzles' || activeTab === 'play' || activeTab === 'engine' || activeTab === 'replay';
   const isReplayTab = activeTab === 'replay';
   const announcementText = lang === 'ar' ? appConfig.announcementAr : appConfig.announcementEn;
   const memberRank = getPlayerRank(profile.rating);
@@ -459,34 +522,39 @@ export default function App() {
     <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 flex flex-col">
       {/* Strict 3-Zone Top Bar */}
       <header className="sticky top-0 z-30 bg-[#F8FAFC]/90 dark:bg-[#0B0F17]/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-        <div className="w-full px-4 sm:px-6 h-14 flex items-center justify-between gap-6">
+        <div className="w-full px-3 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
           {/* Zone 1: Brand Wordmark */}
           <button
             type="button"
-            onClick={() => setActiveTab('puzzles')}
-            className="inline-flex items-center gap-2.5 font-display text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 cursor-pointer"
+            onClick={() => handleSelectTab('puzzles')}
+            className="inline-flex items-center gap-2 font-display text-sm sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 cursor-pointer"
           >
             <BrandLogo size="sm" />
             <span>Make a Brilliant</span>
           </button>
 
           {/* Zone 2: Clean Single-Line Nav Links */}
-          <nav className="hidden md:flex items-center gap-6" aria-label="Primary Navigation">
+          <nav className="hidden md:flex items-center gap-4 lg:gap-5" aria-label="Primary Navigation">
             {navItems.map((item) => {
               const isActive = activeTab === item.id;
+              const isLockedEngine = item.id === 'engine' && Boolean(activeOnlineMatch);
               return (
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setActiveTab(item.id)}
-                  className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer flex items-center gap-1.5 ${
+                  onClick={() => handleSelectTab(item.id)}
+                  className={`relative py-2 text-xs lg:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer flex items-center gap-1.5 ${
                     isActive
                       ? 'text-[#0E7490] dark:text-[#22D3EE]'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                   }`}
                 >
                   {item.id === 'admin' && <Shield className="w-3.5 h-3.5 text-amber-500" />}
+                  {isLockedEngine && <Lock className="w-3 h-3 text-rose-500" />}
                   <span>{item.label}</span>
+                  {item.id === 'play' && activeOnlineMatch && (
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  )}
                   {isActive && (
                     <span className="absolute inset-x-0 -bottom-[13px] h-0.5 bg-[#1BA6B8]" />
                   )}
@@ -496,12 +564,12 @@ export default function App() {
           </nav>
 
           {/* Zone 3: Install App + Primary Action */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <PWAInstallButton lang={lang} variant="header" />
             <button
               type="button"
               onClick={handleNextPuzzle}
-              className="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#1BA6B8] hover:bg-[#1793A4] text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-2.5 sm:px-4 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold bg-[#1BA6B8] hover:bg-[#1793A4] text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {copy.nextBrilliant}
             </button>
@@ -511,21 +579,25 @@ export default function App() {
 
       {/* Mobile Compact Nav */}
       <div className="md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] px-4 py-1.5 flex items-center justify-between gap-2 overflow-x-auto">
-        {navItems.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setActiveTab(item.id)}
-            className={`px-3 py-1 rounded-md text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1 ${
-              activeTab === item.id
-                ? 'bg-[#1BA6B8]/15 text-[#0E7490] dark:text-[#22D3EE]'
-                : 'text-slate-600 dark:text-slate-400'
-            }`}
-          >
-            {item.id === 'admin' && <Shield className="w-3 h-3 text-amber-500" />}
-            <span>{item.label}</span>
-          </button>
-        ))}
+        {navItems.map((item) => {
+          const isLockedEngine = item.id === 'engine' && Boolean(activeOnlineMatch);
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => handleSelectTab(item.id)}
+              className={`px-3 py-1 rounded-md text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1 ${
+                activeTab === item.id
+                  ? 'bg-[#1BA6B8]/15 text-[#0E7490] dark:text-[#22D3EE]'
+                  : 'text-slate-600 dark:text-slate-400'
+              }`}
+            >
+              {item.id === 'admin' && <Shield className="w-3 h-3 text-amber-500" />}
+              {isLockedEngine && <Lock className="w-3 h-3 text-rose-500" />}
+              <span>{item.label}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Main Workspace */}
@@ -672,6 +744,30 @@ export default function App() {
           </div>
         )}
 
+        {/* Anti-Cheat Engine Lab Lock Banner */}
+        {!isReplayTab && antiCheatLockNotice && activeOnlineMatch && (
+          <div className="rounded-xl bg-rose-500/15 border border-rose-500/40 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-rose-700 dark:text-rose-200 font-semibold">
+            <div className="flex items-center gap-2">
+              <Lock className="w-4 h-4 shrink-0 text-rose-500" />
+              <span>
+                {lang === 'ar'
+                  ? 'حماية اللعب النظيف: مختبر المحرك مغلق تلقائياً أثناء وجود مباراة أون لاين نشطة.'
+                  : 'Fair-Play Shield: Engine Lab is locked while your online match is in progress.'}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setAntiCheatLockNotice(false);
+                setActiveTab('play');
+              }}
+              className="px-3 py-1 rounded-lg bg-rose-600 text-white font-bold cursor-pointer"
+            >
+              {lang === 'ar' ? 'العودة للمباراة' : 'Return to Match'}
+            </button>
+          </div>
+        )}
+
         {/* Active View */}
         {activeTab === 'puzzles' && (
           <PuzzleArena
@@ -690,6 +786,32 @@ export default function App() {
           />
         )}
 
+        {activeTab === 'play' && (
+          <PlayArena
+            profile={profile}
+            lang={lang}
+            boardTheme={boardTheme}
+            targetOpponent={pendingChallengeMember}
+            onClearTargetOpponent={() => setPendingChallengeMember(null)}
+            onOpenInEngineLab={handleOpenInEngineLab}
+            onActiveMatchChange={setActiveOnlineMatch}
+          />
+        )}
+
+        {activeTab === 'social' && (
+          <ChessSocialHub
+            profile={profile}
+            userEmail={firebaseUser.email}
+            lang={lang}
+            boardTheme={boardTheme}
+            hasActiveOnlineMatch={Boolean(activeOnlineMatch)}
+            targetDmMember={pendingDmMember}
+            onClearTargetDm={() => setPendingDmMember(null)}
+            onOpenInEngineLab={handleOpenInEngineLab}
+            onChallengeMember={handleChallengeFromCommunity}
+          />
+        )}
+
         {activeTab === 'replay' && (
           <MatchReplayView
             key={replayPuzzle.id}
@@ -703,7 +825,7 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'engine' && (
+        {activeTab === 'engine' && !activeOnlineMatch && (
           <EngineLab
             initialFen={engineLabFen}
             lang={lang}

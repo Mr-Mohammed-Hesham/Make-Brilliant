@@ -2,7 +2,9 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Chess, Color, PieceSymbol, Square } from 'chess.js';
 import {
   ArrowRight,
+  Check,
   CheckCircle2,
+  Copy,
   Cpu,
   Eye,
   FlipVertical2,
@@ -31,6 +33,7 @@ import {
   MoveEvaluationReport,
 } from '../engine/chessAnalysisService';
 import { audioFx } from '../engine/audioFx';
+import { copyFenSafely } from '../utils/fenUtils';
 import { BoardArrow, ChessBoard, SquareBadge } from './ChessBoard';
 import { EvalBar } from './EvalBar';
 import { EnginePanel } from './EnginePanel';
@@ -99,6 +102,7 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
   const [showVictoryModal, setShowVictoryModal] = useState(false);
   const [solvedByPlayer, setSolvedByPlayer] = useState(false);
   const [victoryFirstTry, setVictoryFirstTry] = useState(false);
+  const [copiedFen, setCopiedFen] = useState(false);
 
   const startTimeRef = useRef<number>(Date.now());
   const opponentTimerRef = useRef<number | null>(null);
@@ -610,6 +614,21 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
               </div>
 
               <div className="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const ok = await copyFenSafely(fen);
+                    if (ok) {
+                      setCopiedFen(true);
+                      window.setTimeout(() => setCopiedFen(false), 1800);
+                    }
+                  }}
+                  title={lang === 'ar' ? 'نسخ FEN' : 'Copy FEN'}
+                  aria-label={lang === 'ar' ? 'نسخ FEN' : 'Copy FEN'}
+                  className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800/90 hover:text-[#1BA6B8] dark:hover:text-[#22D3EE] text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
+                >
+                  {copiedFen ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
+                </button>
                 <button
                   type="button"
                   onClick={() => setFlipped((f) => !f)}

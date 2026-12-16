@@ -18,6 +18,159 @@ service cloud.firestore {
         );
     }
 
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidOnlineMatch(data) {
+      return data.keys().hasAll([
+          'matchId', 'status', 'timeControlSeconds', 'incrementSeconds',
+          'whiteUid', 'blackUid', 'whiteName', 'blackName', 'whiteAvatar', 'blackAvatar',
+          'whiteRating', 'blackRating', 'targetOpponentUid', 'fen', 'pgnMoves',
+          'lastMove', 'turn', 'whiteTimeMs', 'blackTimeMs', 'lastMoveAtMs',
+          'winner', 'endReason', 'drawOfferBy', 'whiteCheatFlags', 'blackCheatFlags',
+          'cheatNotice', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'matchId', 'status', 'timeControlSeconds', 'incrementSeconds',
+          'whiteUid', 'blackUid', 'whiteName', 'blackName', 'whiteAvatar', 'blackAvatar',
+          'whiteRating', 'blackRating', 'targetOpponentUid', 'fen', 'pgnMoves',
+          'lastMove', 'turn', 'whiteTimeMs', 'blackTimeMs', 'lastMoveAtMs',
+          'winner', 'endReason', 'drawOfferBy', 'whiteCheatFlags', 'blackCheatFlags',
+          'cheatNotice', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.matchId is string && data.matchId.size() >= 1 && data.matchId.size() <= 128
+        && data.status in ['waiting', 'active', 'finished', 'aborted']
+        && data.timeControlSeconds is int && data.timeControlSeconds >= 60 && data.timeControlSeconds <= 3600
+        && data.incrementSeconds is int && data.incrementSeconds >= 0 && data.incrementSeconds <= 60
+        && data.whiteUid is string && data.whiteUid.size() <= 128
+        && data.blackUid is string && data.blackUid.size() <= 128
+        && data.whiteName is string && data.whiteName.size() <= 40
+        && data.blackName is string && data.blackName.size() <= 40
+        && data.whiteAvatar is string && data.whiteAvatar.size() <= 512
+        && data.blackAvatar is string && data.blackAvatar.size() <= 512
+        && data.whiteRating is int && data.whiteRating >= 0 && data.whiteRating <= 4000
+        && data.blackRating is int && data.blackRating >= 0 && data.blackRating <= 4000
+        && data.targetOpponentUid is string && data.targetOpponentUid.size() <= 128
+        && data.fen is string && data.fen.size() >= 15 && data.fen.size() <= 150
+        && data.pgnMoves is list && data.pgnMoves.size() <= 450
+        && (data.pgnMoves.size() == 0 || data.pgnMoves[0] is string)
+        && data.lastMove is string && data.lastMove.size() <= 16
+        && data.turn in ['w', 'b']
+        && data.whiteTimeMs is int && data.whiteTimeMs >= 0 && data.whiteTimeMs <= 7200000
+        && data.blackTimeMs is int && data.blackTimeMs >= 0 && data.blackTimeMs <= 7200000
+        && data.lastMoveAtMs is int && data.lastMoveAtMs >= 0
+        && data.winner in ['w', 'b', 'draw', '']
+        && data.endReason in ['', 'checkmate', 'resign', 'timeout', 'draw_agreement', 'stalemate', 'anticheat_forfeit', 'aborted']
+        && data.drawOfferBy in ['w', 'b', '']
+        && data.whiteCheatFlags is int && data.whiteCheatFlags >= 0 && data.whiteCheatFlags <= 10
+        && data.blackCheatFlags is int && data.blackCheatFlags >= 0 && data.blackCheatFlags <= 10
+        && data.cheatNotice is string && data.cheatNotice.size() <= 200
+        && data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128;
+    }
+
+    function isValidGlobalChatMessage(data) {
+      return data.keys().hasAll([
+          'authorUid', 'authorName', 'authorAvatar', 'authorRating', 'authorLevel', 'text', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'authorUid', 'authorName', 'authorAvatar', 'authorRating', 'authorLevel', 'text', 'createdAt'
+        ])
+        && data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128
+        && data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 40
+        && data.authorAvatar is string && data.authorAvatar.size() <= 512
+        && data.authorRating is int && data.authorRating >= 0 && data.authorRating <= 4000
+        && data.authorLevel is int && data.authorLevel >= 1 && data.authorLevel <= 100
+        && data.text is string && data.text.size() >= 1 && data.text.size() <= 500;
+    }
+
+    function isValidDmThread(data) {
+      return data.keys().hasAll([
+          'participants', 'participantNames', 'participantAvatars',
+          'lastMessage', 'lastSenderUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'participants', 'participantNames', 'participantAvatars',
+          'lastMessage', 'lastSenderUid', 'createdAt', 'updatedAt'
+        ])
+        && data.participants is list && data.participants.size() == 2
+        && data.participants[0] is string && data.participants[1] is string
+        && data.participants[0] != data.participants[1]
+        && data.participantNames is map
+        && data.participantAvatars is map
+        && data.lastMessage is string && data.lastMessage.size() <= 240
+        && data.lastSenderUid is string && data.lastSenderUid.size() <= 128;
+    }
+
+    function isValidDmMessage(data) {
+      return data.keys().hasAll(['senderUid', 'senderName', 'text', 'createdAt'])
+        && data.keys().hasOnly(['senderUid', 'senderName', 'text', 'createdAt'])
+        && data.senderUid is string && data.senderUid.size() >= 1 && data.senderUid.size() <= 128
+        && data.senderName is string && data.senderName.size() >= 2 && data.senderName.size() <= 40
+        && data.text is string && data.text.size() >= 1 && data.text.size() <= 600;
+    }
+
+    function isValidSocialPost(data) {
+      return data.keys().hasAll([
+          'authorUid', 'authorName', 'authorAvatar', 'authorRating', 'authorLevel',
+          'authorTitle', 'caption', 'imageDataUrl', 'attachedFen', 'category',
+          'likesCount', 'commentsCount', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'authorUid', 'authorName', 'authorAvatar', 'authorRating', 'authorLevel',
+          'authorTitle', 'caption', 'imageDataUrl', 'attachedFen', 'category',
+          'likesCount', 'commentsCount', 'createdAt', 'updatedAt'
+        ])
+        && data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128
+        && data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 40
+        && data.authorAvatar is string && data.authorAvatar.size() <= 512
+        && data.authorRating is int && data.authorRating >= 0 && data.authorRating <= 4000
+        && data.authorLevel is int && data.authorLevel >= 1 && data.authorLevel <= 100
+        && data.authorTitle is string && data.authorTitle.size() >= 1 && data.authorTitle.size() <= 32
+        && data.caption is string && data.caption.size() <= 800
+        && data.imageDataUrl is string && data.imageDataUrl.size() <= 140000
+        && (data.imageDataUrl == '' || data.imageDataUrl.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$'))
+        && data.attachedFen is string && data.attachedFen.size() <= 140
+        && (data.caption.size() > 0 || data.imageDataUrl.size() > 0 || data.attachedFen.size() > 0)
+        && data.category in ['brilliancy', 'achievement', 'analysis', 'discussion']
+        && data.likesCount is int && data.likesCount >= 0 && data.likesCount <= 1000000
+        && data.commentsCount is int && data.commentsCount >= 0 && data.commentsCount <= 1000000;
+    }
+
+    function isValidPostComment(data) {
+      return data.keys().hasAll(['authorUid', 'authorName', 'authorAvatar', 'authorRating', 'text', 'createdAt'])
+        && data.keys().hasOnly(['authorUid', 'authorName', 'authorAvatar', 'authorRating', 'text', 'createdAt'])
+        && data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128
+        && data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 40
+        && data.authorAvatar is string && data.authorAvatar.size() <= 512
+        && data.authorRating is int && data.authorRating >= 0 && data.authorRating <= 4000
+        && data.text is string && data.text.size() >= 1 && data.text.size() <= 400;
+    }
+
+    function isValidFriendship(data) {
+      return data.keys().hasAll([
+          'pairId', 'users', 'requesterUid', 'recipientUid',
+          'userNames', 'userAvatars', 'userRatings', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'pairId', 'users', 'requesterUid', 'recipientUid',
+          'userNames', 'userAvatars', 'userRatings', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.pairId is string && data.pairId.size() >= 1 && data.pairId.size() <= 128
+        && data.users is list && data.users.size() == 2
+        && data.users[0] is string && data.users[1] is string
+        && data.users[0] != data.users[1]
+        && data.requesterUid is string && data.requesterUid.size() >= 1 && data.requesterUid.size() <= 128
+        && data.recipientUid is string && data.recipientUid.size() >= 1 && data.recipientUid.size() <= 128
+        && data.requesterUid != data.recipientUid
+        && data.requesterUid in data.users
+        && data.recipientUid in data.users
+        && data.userNames is map
+        && data.userAvatars is map
+        && data.userRatings is map
+        && data.status in ['pending', 'accepted'];
+    }
+
     match /test/{docId} {
       allow get: if docId == 'connection';
     }
@@ -152,6 +305,266 @@ service cloud.firestore {
         && request.resource.data.allowNewSignups is bool
         && request.resource.data.updatedAt == request.time;
       allow delete: if isAdmin();
+    }
+
+    match /online_matches/{matchId} {
+      allow get: if isVerified()
+        && isValidId(matchId)
+        && (
+          resource.data.status == 'waiting'
+          || request.auth.uid == resource.data.whiteUid
+          || request.auth.uid == resource.data.blackUid
+          || isAdmin()
+        );
+      allow list: if isVerified()
+        && (
+          resource.data.status == 'waiting'
+          || request.auth.uid == resource.data.whiteUid
+          || request.auth.uid == resource.data.blackUid
+          || isAdmin()
+        );
+
+      allow create: if isVerified()
+        && isValidId(matchId)
+        && isValidOnlineMatch(request.resource.data)
+        && request.resource.data.matchId == matchId
+        && request.resource.data.status == 'waiting'
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && (
+          (request.resource.data.whiteUid == request.auth.uid && request.resource.data.blackUid == '')
+          || (request.resource.data.blackUid == request.auth.uid && request.resource.data.whiteUid == '')
+        )
+        && request.resource.data.whiteCheatFlags == 0
+        && request.resource.data.blackCheatFlags == 0
+        && request.resource.data.winner == ''
+        && request.resource.data.endReason == '';
+
+      allow update: if isVerified()
+        && isValidId(matchId)
+        && isValidOnlineMatch(request.resource.data)
+        && request.resource.data.matchId == resource.data.matchId
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.timeControlSeconds == resource.data.timeControlSeconds
+        && request.resource.data.incrementSeconds == resource.data.incrementSeconds
+        && request.resource.data.targetOpponentUid == resource.data.targetOpponentUid
+        && request.resource.data.updatedAt == request.time
+        && (
+          // Action 1: Join a waiting match
+          (
+            resource.data.status == 'waiting'
+            && request.resource.data.status == 'active'
+            && (resource.data.targetOpponentUid == '' || resource.data.targetOpponentUid == request.auth.uid)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'status', 'whiteUid', 'whiteName', 'whiteAvatar', 'whiteRating',
+              'blackUid', 'blackName', 'blackAvatar', 'blackRating',
+              'lastMoveAtMs', 'updatedAt'
+            ])
+            && (
+              (
+                resource.data.whiteUid != ''
+                && resource.data.blackUid == ''
+                && request.resource.data.whiteUid == resource.data.whiteUid
+                && request.resource.data.blackUid == request.auth.uid
+                && request.auth.uid != resource.data.whiteUid
+              )
+              || (
+                resource.data.blackUid != ''
+                && resource.data.whiteUid == ''
+                && request.resource.data.blackUid == resource.data.blackUid
+                && request.resource.data.whiteUid == request.auth.uid
+                && request.auth.uid != resource.data.blackUid
+              )
+            )
+          )
+          // Action 2: Creator aborts waiting match
+          || (
+            resource.data.status == 'waiting'
+            && request.resource.data.status == 'aborted'
+            && resource.data.createdBy == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'endReason', 'updatedAt'])
+            && request.resource.data.endReason == 'aborted'
+          )
+          // Action 3: Active match move (strict turn ownership)
+          || (
+            resource.data.status == 'active'
+            && request.resource.data.whiteUid == resource.data.whiteUid
+            && request.resource.data.blackUid == resource.data.blackUid
+            && (
+              (resource.data.turn == 'w' && request.auth.uid == resource.data.whiteUid && request.resource.data.turn == 'b')
+              || (resource.data.turn == 'b' && request.auth.uid == resource.data.blackUid && request.resource.data.turn == 'w')
+            )
+            && request.resource.data.pgnMoves.size() == resource.data.pgnMoves.size() + 1
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'fen', 'pgnMoves', 'lastMove', 'turn', 'whiteTimeMs', 'blackTimeMs',
+              'lastMoveAtMs', 'status', 'winner', 'endReason', 'drawOfferBy', 'updatedAt'
+            ])
+          )
+          // Action 4: Active match non-move control (resign / draw / timeout / anti-cheat telemetry)
+          || (
+            resource.data.status == 'active'
+            && request.resource.data.whiteUid == resource.data.whiteUid
+            && request.resource.data.blackUid == resource.data.blackUid
+            && (request.auth.uid == resource.data.whiteUid || request.auth.uid == resource.data.blackUid)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'status', 'winner', 'endReason', 'drawOfferBy', 'whiteTimeMs', 'blackTimeMs',
+              'whiteCheatFlags', 'blackCheatFlags', 'cheatNotice', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isAdmin() || (isVerified() && isValidId(matchId) && resource.data.status == 'waiting' && resource.data.createdBy == request.auth.uid);
+    }
+
+    match /global_chat/{msgId} {
+      allow get: if isVerified() && isValidId(msgId);
+      allow list: if isVerified() && request.query.limit <= 100;
+      allow create: if isVerified()
+        && isValidId(msgId)
+        && isValidGlobalChatMessage(request.resource.data)
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerified() && isValidId(msgId) && (resource.data.authorUid == request.auth.uid || isAdmin());
+    }
+
+    match /dm_threads/{threadId} {
+      allow get: if isVerified() && isValidId(threadId) && (request.auth.uid in resource.data.participants || isAdmin());
+      allow list: if isVerified() && request.auth.uid in resource.data.participants;
+      allow create: if isVerified()
+        && isValidId(threadId)
+        && isValidDmThread(request.resource.data)
+        && request.auth.uid in request.resource.data.participants
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(threadId)
+        && isValidDmThread(request.resource.data)
+        && request.auth.uid in resource.data.participants
+        && request.resource.data.participants == resource.data.participants
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'participantNames', 'participantAvatars', 'lastMessage', 'lastSenderUid', 'updatedAt'
+        ]);
+      allow delete: if isAdmin();
+
+      match /messages/{msgId} {
+        allow get: if isVerified()
+          && isValidId(threadId)
+          && isValidId(msgId)
+          && (request.auth.uid in get(/databases/$(database)/documents/dm_threads/$(threadId)).data.participants || isAdmin());
+        allow list: if isVerified()
+          && isValidId(threadId)
+          && request.query.limit <= 120
+          && (
+            request.auth.uid in get(/databases/$(database)/documents/dm_threads/$(threadId)).data.participants
+            || isAdmin()
+          );
+        allow create: if isVerified()
+          && isValidId(threadId)
+          && isValidId(msgId)
+          && isValidDmMessage(request.resource.data)
+          && request.resource.data.senderUid == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && request.auth.uid in get(/databases/$(database)/documents/dm_threads/$(threadId)).data.participants;
+        allow update: if false;
+        allow delete: if isVerified() && isValidId(msgId) && (resource.data.senderUid == request.auth.uid || isAdmin());
+      }
+    }
+
+    match /social_posts/{postId} {
+      allow get: if isVerified() && isValidId(postId);
+      allow list: if isVerified() && request.query.limit <= 100;
+      allow create: if isVerified()
+        && isValidId(postId)
+        && isValidSocialPost(request.resource.data)
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.likesCount == 0
+        && request.resource.data.commentsCount == 0
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(postId)
+        && isValidSocialPost(request.resource.data)
+        && request.resource.data.authorUid == resource.data.authorUid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time
+        && (
+          // Author editing caption
+          (
+            resource.data.authorUid == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['caption', 'category', 'updatedAt'])
+          )
+          // Member toggling like counter (+/- 1)
+          || (
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likesCount', 'updatedAt'])
+            && (request.resource.data.likesCount == resource.data.likesCount + 1 || request.resource.data.likesCount == resource.data.likesCount - 1)
+          )
+          // Member updating comments counter (+1 or -1)
+          || (
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['commentsCount', 'updatedAt'])
+            && (request.resource.data.commentsCount == resource.data.commentsCount + 1 || request.resource.data.commentsCount == resource.data.commentsCount - 1)
+          )
+        );
+      allow delete: if isVerified() && isValidId(postId) && (resource.data.authorUid == request.auth.uid || isAdmin());
+
+      match /likes/{likeUid} {
+        allow get: if isVerified() && isValidId(postId) && isValidId(likeUid);
+        allow list: if isVerified() && isValidId(postId) && request.query.limit <= 100;
+        allow create: if isVerified()
+          && isValidId(postId)
+          && isValidId(likeUid)
+          && likeUid == request.auth.uid
+          && request.resource.data.keys().hasAll(['uid', 'createdAt'])
+          && request.resource.data.keys().hasOnly(['uid', 'createdAt'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.createdAt == request.time;
+        allow update: if false;
+        allow delete: if isVerified() && isValidId(postId) && isValidId(likeUid) && likeUid == request.auth.uid;
+      }
+
+      match /comments/{commentId} {
+        allow get: if isVerified() && isValidId(postId) && isValidId(commentId);
+        allow list: if isVerified() && isValidId(postId) && request.query.limit <= 100;
+        allow create: if isVerified()
+          && isValidId(postId)
+          && isValidId(commentId)
+          && isValidPostComment(request.resource.data)
+          && request.resource.data.authorUid == request.auth.uid
+          && request.resource.data.createdAt == request.time;
+        allow update: if false;
+        allow delete: if isVerified() && isValidId(postId) && isValidId(commentId) && (resource.data.authorUid == request.auth.uid || isAdmin());
+      }
+    }
+
+    match /friendships/{pairId} {
+      allow get: if isVerified() && isValidId(pairId) && (resource == null || request.auth.uid in resource.data.users || isAdmin());
+      allow list: if isVerified() && request.auth.uid in resource.data.users;
+      allow create: if isVerified()
+        && isValidId(pairId)
+        && isValidFriendship(request.resource.data)
+        && request.resource.data.pairId == pairId
+        && request.resource.data.status == 'pending'
+        && request.resource.data.requesterUid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(pairId)
+        && isValidFriendship(request.resource.data)
+        && resource.data.status == 'pending'
+        && request.resource.data.status == 'accepted'
+        && request.auth.uid == resource.data.recipientUid
+        && request.resource.data.pairId == resource.data.pairId
+        && request.resource.data.users == resource.data.users
+        && request.resource.data.requesterUid == resource.data.requesterUid
+        && request.resource.data.recipientUid == resource.data.recipientUid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'userNames', 'userAvatars', 'userRatings', 'updatedAt']);
+      allow delete: if isVerified() && isValidId(pairId) && (request.auth.uid in resource.data.users || isAdmin());
     }
   }
 }

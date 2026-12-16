@@ -212,6 +212,160 @@
         "updatedBy",
         "updatedAt"
       ]
+    },
+    "OnlineMatch": {
+      "title": "OnlineMatch",
+      "description": "Real-time multiplayer chess match with anti-cheat telemetry and time control.",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["waiting", "active", "finished", "aborted"] },
+        "timeControlSeconds": { "type": "integer" },
+        "incrementSeconds": { "type": "integer" },
+        "whiteUid": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "blackUid": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "whiteName": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "blackName": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "whiteAvatar": { "type": "string", "minLength": 0, "maxLength": 512 },
+        "blackAvatar": { "type": "string", "minLength": 0, "maxLength": 512 },
+        "whiteRating": { "type": "integer" },
+        "blackRating": { "type": "integer" },
+        "targetOpponentUid": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "fen": { "type": "string", "minLength": 15, "maxLength": 150 },
+        "pgnMoves": { "type": "array" },
+        "lastMove": { "type": "string", "minLength": 0, "maxLength": 16 },
+        "turn": { "type": "string", "enum": ["w", "b"] },
+        "whiteTimeMs": { "type": "integer" },
+        "blackTimeMs": { "type": "integer" },
+        "lastMoveAtMs": { "type": "integer" },
+        "winner": { "type": "string", "enum": ["w", "b", "draw", ""] },
+        "endReason": { "type": "string", "enum": ["", "checkmate", "resign", "timeout", "draw_agreement", "stalemate", "anticheat_forfeit", "aborted"] },
+        "drawOfferBy": { "type": "string", "enum": ["w", "b", ""] },
+        "whiteCheatFlags": { "type": "integer" },
+        "blackCheatFlags": { "type": "integer" },
+        "cheatNotice": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "matchId", "status", "timeControlSeconds", "incrementSeconds",
+        "whiteUid", "blackUid", "whiteName", "blackName", "whiteAvatar", "blackAvatar",
+        "whiteRating", "blackRating", "targetOpponentUid", "fen", "pgnMoves",
+        "lastMove", "turn", "whiteTimeMs", "blackTimeMs", "lastMoveAtMs",
+        "winner", "endReason", "drawOfferBy", "whiteCheatFlags", "blackCheatFlags",
+        "cheatNotice", "createdBy", "createdAt", "updatedAt"
+      ]
+    },
+    "GlobalChatMessage": {
+      "title": "GlobalChatMessage",
+      "description": "Public message in the global chess members chat.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "authorAvatar": { "type": "string", "minLength": 0, "maxLength": 512 },
+        "authorRating": { "type": "integer" },
+        "authorLevel": { "type": "integer" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "authorAvatar", "authorRating", "authorLevel", "text", "createdAt"]
+    },
+    "DmThread": {
+      "title": "DmThread",
+      "description": "Private 1-on-1 direct chat thread metadata between two members.",
+      "type": "object",
+      "properties": {
+        "participants": { "type": "array" },
+        "participantNames": { "type": "object" },
+        "participantAvatars": { "type": "object" },
+        "lastMessage": { "type": "string", "minLength": 0, "maxLength": 240 },
+        "lastSenderUid": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participants", "participantNames", "participantAvatars", "lastMessage", "lastSenderUid", "createdAt", "updatedAt"]
+    },
+    "DmMessage": {
+      "title": "DmMessage",
+      "description": "Private message inside a direct message thread.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "senderName", "text", "createdAt"]
+    },
+    "SocialPost": {
+      "title": "SocialPost",
+      "description": "Community chess social post with optional compressed image and FEN position.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "authorAvatar": { "type": "string", "minLength": 0, "maxLength": 512 },
+        "authorRating": { "type": "integer" },
+        "authorLevel": { "type": "integer" },
+        "authorTitle": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "caption": { "type": "string", "minLength": 0, "maxLength": 800 },
+        "imageDataUrl": { "type": "string", "minLength": 0, "maxLength": 140000 },
+        "attachedFen": { "type": "string", "minLength": 0, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["brilliancy", "achievement", "analysis", "discussion"] },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "authorUid", "authorName", "authorAvatar", "authorRating", "authorLevel",
+        "authorTitle", "caption", "imageDataUrl", "attachedFen", "category",
+        "likesCount", "commentsCount", "createdAt", "updatedAt"
+      ]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Like marker on a social post.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment on a community social post.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "authorAvatar": { "type": "string", "minLength": 0, "maxLength": 512 },
+        "authorRating": { "type": "integer" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "authorAvatar", "authorRating", "text", "createdAt"]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Friend request or confirmed friendship between two members.",
+      "type": "object",
+      "properties": {
+        "pairId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "users": { "type": "array" },
+        "requesterUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userNames": { "type": "object" },
+        "userAvatars": { "type": "object" },
+        "userRatings": { "type": "object" },
+        "status": { "type": "string", "enum": ["pending", "accepted"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pairId", "users", "requesterUid", "recipientUid", "userNames", "userAvatars", "userRatings", "status", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -238,6 +392,38 @@
     "/appConfig/{configId}": {
       "schema": { "$ref": "#/entities/AppConfig" },
       "description": "Admin-managed global announcements and featured puzzle configuration."
+    },
+    "/online_matches/{matchId}": {
+      "schema": { "$ref": "#/entities/OnlineMatch" },
+      "description": "Real-time multiplayer chess matches and anti-cheat telemetry."
+    },
+    "/global_chat/{msgId}": {
+      "schema": { "$ref": "#/entities/GlobalChatMessage" },
+      "description": "Global real-time chat stream for all verified members."
+    },
+    "/dm_threads/{threadId}": {
+      "schema": { "$ref": "#/entities/DmThread" },
+      "description": "Private 1-on-1 direct message threads between two players."
+    },
+    "/dm_threads/{threadId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/DmMessage" },
+      "description": "Private messages within a 1-on-1 DM thread."
+    },
+    "/social_posts/{postId}": {
+      "schema": { "$ref": "#/entities/SocialPost" },
+      "description": "Chess community social feed posts with photos and FEN positions."
+    },
+    "/social_posts/{postId}/likes/{likeUid}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Per-user like record for a social post."
+    },
+    "/social_posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments on a chess social post."
+    },
+    "/friendships/{pairId}": {
+      "schema": { "$ref": "#/entities/Friendship" },
+      "description": "Real-time friend requests and confirmed friendships between members."
     }
   }
 }

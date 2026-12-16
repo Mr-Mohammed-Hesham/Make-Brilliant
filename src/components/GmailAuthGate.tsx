@@ -106,14 +106,14 @@ export const GmailAuthGate: React.FC<GmailAuthGateProps> = ({
   return (
     <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 flex flex-col">
       {/* Top Bar */}
-      <header className="px-5 h-14 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
-        <div className="flex items-center gap-2.5">
+      <header className="px-3 sm:px-5 h-14 flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800">
+        <div className="flex items-center gap-2 min-w-0">
           <BrandLogo size="sm" />
-          <span className="font-display text-lg font-extrabold tracking-tight">
+          <span className="font-display text-sm sm:text-lg font-extrabold tracking-tight truncate">
             Make a Brilliant
           </span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <PWAInstallButton lang={lang} variant="header" />
           <button
             type="button"
@@ -126,7 +126,7 @@ export const GmailAuthGate: React.FC<GmailAuthGateProps> = ({
           <button
             type="button"
             onClick={onToggleLang}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-xs font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-xs font-semibold cursor-pointer"
           >
             <Globe className="w-3.5 h-3.5" />
             <span>{lang === 'ar' ? 'EN' : 'AR'}</span>

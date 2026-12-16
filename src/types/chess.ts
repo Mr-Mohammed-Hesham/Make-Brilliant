@@ -183,3 +183,118 @@ export interface AppConfig {
   allowNewSignups: boolean;
   updatedBy: string;
 }
+
+export type OnlineMatchStatus = 'waiting' | 'active' | 'finished' | 'aborted';
+export type OnlineMatchEndReason =
+  | ''
+  | 'checkmate'
+  | 'resign'
+  | 'timeout'
+  | 'draw_agreement'
+  | 'stalemate'
+  | 'anticheat_forfeit'
+  | 'aborted';
+
+export interface OnlineMatchRecord {
+  matchId: string;
+  status: OnlineMatchStatus;
+  timeControlSeconds: number;
+  incrementSeconds: number;
+  whiteUid: string;
+  blackUid: string;
+  whiteName: string;
+  blackName: string;
+  whiteAvatar: string;
+  blackAvatar: string;
+  whiteRating: number;
+  blackRating: number;
+  targetOpponentUid: string;
+  fen: string;
+  pgnMoves: string[];
+  lastMove: string;
+  turn: 'w' | 'b';
+  whiteTimeMs: number;
+  blackTimeMs: number;
+  lastMoveAtMs: number;
+  winner: 'w' | 'b' | 'draw' | '';
+  endReason: OnlineMatchEndReason;
+  drawOfferBy: 'w' | 'b' | '';
+  whiteCheatFlags: number;
+  blackCheatFlags: number;
+  cheatNotice: string;
+  createdBy: string;
+  updatedAtMs: number;
+}
+
+export interface GlobalChatMessage {
+  id: string;
+  authorUid: string;
+  authorName: string;
+  authorAvatar: string;
+  authorRating: number;
+  authorLevel: number;
+  text: string;
+  timestamp: number;
+}
+
+export interface DmThread {
+  id: string;
+  participants: string[];
+  participantNames: Record<string, string>;
+  participantAvatars: Record<string, string>;
+  lastMessage: string;
+  lastSenderUid: string;
+  updatedAtMs: number;
+}
+
+export interface DmMessage {
+  id: string;
+  senderUid: string;
+  senderName: string;
+  text: string;
+  timestamp: number;
+}
+
+export type SocialPostCategory = 'brilliancy' | 'achievement' | 'analysis' | 'discussion';
+
+export interface SocialPost {
+  id: string;
+  authorUid: string;
+  authorName: string;
+  authorAvatar: string;
+  authorRating: number;
+  authorLevel: number;
+  authorTitle: string;
+  caption: string;
+  imageDataUrl: string;
+  attachedFen: string;
+  category: SocialPostCategory;
+  likesCount: number;
+  commentsCount: number;
+  timestamp: number;
+}
+
+export interface SocialComment {
+  id: string;
+  authorUid: string;
+  authorName: string;
+  authorAvatar: string;
+  authorRating: number;
+  text: string;
+  timestamp: number;
+}
+
+export type FriendshipStatus = 'pending' | 'accepted';
+
+export interface FriendshipRecord {
+  pairId: string;
+  users: string[];
+  requesterUid: string;
+  recipientUid: string;
+  userNames: Record<string, string>;
+  userAvatars: Record<string, string>;
+  userRatings: Record<string, number>;
+  status: FriendshipStatus;
+  updatedAtMs: number;
+}
+

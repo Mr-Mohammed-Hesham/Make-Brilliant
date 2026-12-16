@@ -6,10 +6,29 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
+  const hmrDisabled = process.env.DISABLE_HMR === 'true';
+
   return {
     plugins: [
       react(),
       tailwindcss(),
+      ...(hmrDisabled
+        ? [
+            {
+              name: 'pwa-no-hmr-dev-sw-bridge',
+              apply: 'serve' as const,
+              load(id: string) {
+                if (
+                  id === '\0/@vite-plugin-pwa/pwa-entry-point-loaded' ||
+                  id === '/@vite-plugin-pwa/pwa-entry-point-loaded'
+                ) {
+                  return 'export default function registerDevSW() {}\n';
+                }
+                return undefined;
+              },
+            },
+          ]
+        : []),
       VitePWA({
         registerType: 'autoUpdate',
         includeAssets: ['icon.svg', 'favicon-32x32.png', 'apple-touch-icon.png'],
@@ -47,7 +66,7 @@ export default defineConfig(() => {
         },
         workbox: {
           maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
-          globIgnores: ['screenshots/**'],
+          globIgnores: ['screenshots/**', 'engine/**'],
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           runtimeCaching: [
             {
