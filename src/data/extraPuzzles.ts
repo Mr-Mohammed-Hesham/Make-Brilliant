@@ -8750,25 +8750,27 @@ export const EXTRA_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "deflection",
     "sacrificedPiece": "Q",
-    "fen": "5rkr/p1q2ppp/8/8/3N4/Q7/P4PPP/6K1 w - - 0 1",
+    "fen": "5rk1/p1q3pp/8/8/3N4/Q7/P4PPP/6K1 w - - 0 1",
     "solution": [
       "Qxf8+",
       "Kxf8",
-      "Ne6+"
+      "Ne6+",
+      "Kg8",
+      "Nxc7"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+5.4",
-    "explanationAr": "تضحية الوزير (Qxf8+!!) تجذب الملك الأسود إلى خانة الشوكة الملكية المميتة (Ne6+) التي تكسب الرخ والوزير.",
-    "explanationEn": "Qxf8+!! lures the black king onto f8 for the devastating knight fork Ne6+, winning a full rook.",
+    "evalLabel": "+4.5",
+    "explanationAr": "تضحية الوزير (Qxf8+!!) تجذب الملك الأسود إلى خانة الشوكة الملكية المميتة (Ne6+) التي تفرض كسب الوزير الأسود عبر Nxc7.",
+    "explanationEn": "Qxf8+!! lures the black king onto f8 for the devastating knight fork Ne6+, winning the black queen with Nxc7.",
     "hint1Ar": "الخانة e6 تمثل نقطة شوكة قاتلة بين f8 وموقع الوزير الأسود.",
     "hint1En": "Look at the royal fork available on e6 once the black king stands on f8.",
-    "hint2Ar": "ضحِّ بالوزير على f8 (Qxf8+!!) ثم العب Ne6+.",
-    "hint2En": "Sacrifice the queen on f8 (Qxf8+!!), then play Ne6+."
+    "hint2Ar": "ضحِّ بالوزير على f8 (Qxf8+!!) ثم العب Ne6+ والتقط الوزير Nxc7.",
+    "hint2En": "Sacrifice the queen on f8 (Qxf8+!!), then play Ne6+ and capture with Nxc7."
   },
   {
     "id": "decoy-fork-qf8-c7-a3-g1-blk",
-    "titleAr": "شوكة الجذب الملكية — تضحية الوزير (Qxf8+!!) (دور الأسود)",
-    "titleEn": "Royal Fork Decoy — Queen Sac (Qxf8+!!) (Black to Move)",
+    "titleAr": "شوكة الجذب الملكية — تضحية الوزير (Qxf1+!!) (دور الأسود)",
+    "titleEn": "Royal Fork Decoy — Queen Sac (Qxf1+!!) (Black to Move)",
     "playerWhite": "Overextended Queen",
     "playerBlack": "Tactical Specialist",
     "event": "Grand Sacrifice Anthology",
@@ -8777,20 +8779,22 @@ export const EXTRA_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "deflection",
     "sacrificedPiece": "Q",
-    "fen": "6k1/p4ppp/q7/3n4/8/8/P1Q2PPP/5RKR b - - 0 1",
+    "fen": "6k1/p4ppp/q7/3n4/8/8/P1Q3PP/5RK1 b - - 0 1",
     "solution": [
       "Qxf1+",
       "Kxf1",
-      "Ne3+"
+      "Ne3+",
+      "Kg1",
+      "Nxc2"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+5.4",
-    "explanationAr": "تضحية عبقرية حاسمة (Qxf1+!!) تحطم دفاع الأبيض وتفرض النهاية الإجبارية (Qxf1+ Kxf1 Ne3+).",
-    "explanationEn": "The brilliant sacrifice Qxf1+!! shatters White’s defense and forces Qxf1+ Kxf1 Ne3+.",
-    "hint1Ar": "الخانة e6 تمثل نقطة شوكة قاتلة بين f8 وموقع الوزير الأسود.",
-    "hint1En": "Look at the royal fork available on e6 once the black king stands on f8.",
-    "hint2Ar": "العب التضحية Qxf1+!! لتنفيذ تسلسل Qxf1+ Kxf1 Ne3+.",
-    "hint2En": "Play Qxf1+!! to force Qxf1+ Kxf1 Ne3+."
+    "evalLabel": "+4.5",
+    "explanationAr": "تضحية عبقرية حاسمة (Qxf1+!!) تجذب الملك لشوكة الحصان (Ne3+) وتحسم التفوق باقتناص الوزير Nxc2.",
+    "explanationEn": "The brilliant sacrifice Qxf1+!! lures the king into the fork Ne3+ and wins the queen with Nxc2.",
+    "hint1Ar": "الخانة e3 تمثل نقطة شوكة قاتلة بين f1 وموقع الوزير الأبيض.",
+    "hint1En": "Look at the royal fork available on e3 once the white king stands on f1.",
+    "hint2Ar": "العب التضحية Qxf1+!! ثم Ne3+ والتقط الوزير بـ Nxc2.",
+    "hint2En": "Play Qxf1+!!, then Ne3+, and capture the queen with Nxc2."
   },
   {
     "id": "decoy-fork-qf8-c7-a3-h1",
@@ -8804,25 +8808,27 @@ export const EXTRA_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "deflection",
     "sacrificedPiece": "Q",
-    "fen": "5rkr/p1q2ppp/8/8/3N4/Q7/P4PPP/7K w - - 0 1",
+    "fen": "5rk1/p1q3pp/8/8/3N4/Q7/P4PPP/7K w - - 0 1",
     "solution": [
       "Qxf8+",
       "Kxf8",
-      "Ne6+"
+      "Ne6+",
+      "Kg8",
+      "Nxc7"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+5.4",
-    "explanationAr": "تضحية الوزير (Qxf8+!!) تجذب الملك الأسود إلى خانة الشوكة الملكية المميتة (Ne6+) التي تكسب الرخ والوزير.",
-    "explanationEn": "Qxf8+!! lures the black king onto f8 for the devastating knight fork Ne6+, winning a full rook.",
+    "evalLabel": "+4.5",
+    "explanationAr": "تضحية الوزير (Qxf8+!!) تجذب الملك الأسود إلى خانة الشوكة الملكية المميتة (Ne6+) وتنتهي باقتناص الوزير Nxc7.",
+    "explanationEn": "Qxf8+!! lures the black king onto f8 for the devastating knight fork Ne6+, winning the black queen with Nxc7.",
     "hint1Ar": "الخانة e6 تمثل نقطة شوكة قاتلة بين f8 وموقع الوزير الأسود.",
     "hint1En": "Look at the royal fork available on e6 once the black king stands on f8.",
-    "hint2Ar": "ضحِّ بالوزير على f8 (Qxf8+!!) ثم العب Ne6+.",
-    "hint2En": "Sacrifice the queen on f8 (Qxf8+!!), then play Ne6+."
+    "hint2Ar": "ضحِّ بالوزير على f8 (Qxf8+!!) ثم العب Ne6+ والتقط الوزير Nxc7.",
+    "hint2En": "Sacrifice the queen on f8 (Qxf8+!!), then play Ne6+ and Nxc7."
   },
   {
     "id": "decoy-fork-qf8-c7-a3-h1-blk",
-    "titleAr": "شوكة الجذب الملكية — تضحية الوزير (Qxf8+!!) (دور الأسود)",
-    "titleEn": "Royal Fork Decoy — Queen Sac (Qxf8+!!) (Black to Move)",
+    "titleAr": "شوكة الجذب الملكية — تضحية الوزير (Qxf1+!!) (دور الأسود)",
+    "titleEn": "Royal Fork Decoy — Queen Sac (Qxf1+!!) (Black to Move)",
     "playerWhite": "Overextended Queen",
     "playerBlack": "Tactical Specialist",
     "event": "Grand Sacrifice Anthology",
@@ -8831,20 +8837,22 @@ export const EXTRA_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "deflection",
     "sacrificedPiece": "Q",
-    "fen": "7k/p4ppp/q7/3n4/8/8/P1Q2PPP/5RKR b - - 0 1",
+    "fen": "7k/p4ppp/q7/3n4/8/8/P1Q3PP/5RK1 b - - 0 1",
     "solution": [
       "Qxf1+",
       "Kxf1",
-      "Ne3+"
+      "Ne3+",
+      "Kg1",
+      "Nxc2"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+5.4",
-    "explanationAr": "تضحية عبقرية حاسمة (Qxf1+!!) تحطم دفاع الأبيض وتفرض النهاية الإجبارية (Qxf1+ Kxf1 Ne3+).",
-    "explanationEn": "The brilliant sacrifice Qxf1+!! shatters White’s defense and forces Qxf1+ Kxf1 Ne3+.",
-    "hint1Ar": "الخانة e6 تمثل نقطة شوكة قاتلة بين f8 وموقع الوزير الأسود.",
-    "hint1En": "Look at the royal fork available on e6 once the black king stands on f8.",
-    "hint2Ar": "العب التضحية Qxf1+!! لتنفيذ تسلسل Qxf1+ Kxf1 Ne3+.",
-    "hint2En": "Play Qxf1+!! to force Qxf1+ Kxf1 Ne3+."
+    "evalLabel": "+4.5",
+    "explanationAr": "تضحية عبقرية حاسمة (Qxf1+!!) تجذب الملك لشوكة الحصان (Ne3+) وتحسم الموقف باقتناص الوزير Nxc2.",
+    "explanationEn": "The brilliant sacrifice Qxf1+!! lures the king into Ne3+ and wins the queen with Nxc2.",
+    "hint1Ar": "الخانة e3 تمثل نقطة شوكة قاتلة بين f1 وموقع الوزير الأبيض.",
+    "hint1En": "Look at the royal fork available on e3 once the white king stands on f1.",
+    "hint2Ar": "العب التضحية Qxf1+!! ثم Ne3+ والتقط الوزير بـ Nxc2.",
+    "hint2En": "Play Qxf1+!!, then Ne3+, and capture Nxc2."
   },
   {
     "id": "decoy-fork-qf8-g5-a3-g1",
@@ -8858,25 +8866,27 @@ export const EXTRA_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "deflection",
     "sacrificedPiece": "Q",
-    "fen": "5rkr/p4ppp/8/6q1/3N4/Q7/P4PPP/6K1 w - - 0 1",
+    "fen": "5rk1/p5pp/8/6q1/3N4/Q7/P4PPP/6K1 w - - 0 1",
     "solution": [
       "Qxf8+",
       "Kxf8",
-      "Ne6+"
+      "Ne6+",
+      "Kg8",
+      "Nxg5"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+5.4",
-    "explanationAr": "تضحية الوزير (Qxf8+!!) تجذب الملك الأسود إلى خانة الشوكة الملكية المميتة (Ne6+) التي تكسب الرخ والوزير.",
-    "explanationEn": "Qxf8+!! lures the black king onto f8 for the devastating knight fork Ne6+, winning a full rook.",
-    "hint1Ar": "الخانة e6 تمثل نقطة شوكة قاتلة بين f8 وموقع الوزير الأسود.",
+    "evalLabel": "+4.5",
+    "explanationAr": "تضحية الوزير (Qxf8+!!) تجذب الملك الأسود إلى خانة الشوكة الملكية المميتة (Ne6+) التي تكسب الوزير عبر Nxg5.",
+    "explanationEn": "Qxf8+!! lures the black king onto f8 for the devastating knight fork Ne6+, winning the black queen with Nxg5.",
+    "hint1Ar": "الخانة e6 تمثل نقطة شوكة قاتلة بين f8 وموقع الوزير الأسود على g5.",
     "hint1En": "Look at the royal fork available on e6 once the black king stands on f8.",
-    "hint2Ar": "ضحِّ بالوزير على f8 (Qxf8+!!) ثم العب Ne6+.",
-    "hint2En": "Sacrifice the queen on f8 (Qxf8+!!), then play Ne6+."
+    "hint2Ar": "ضحِّ بالوزير على f8 (Qxf8+!!) ثم العب Ne6+ والتقط الوزير Nxg5.",
+    "hint2En": "Sacrifice the queen on f8 (Qxf8+!!), then play Ne6+ and Nxg5."
   },
   {
     "id": "decoy-fork-qf8-g5-a3-g1-blk",
-    "titleAr": "شوكة الجذب الملكية — تضحية الوزير (Qxf8+!!) (دور الأسود)",
-    "titleEn": "Royal Fork Decoy — Queen Sac (Qxf8+!!) (Black to Move)",
+    "titleAr": "شوكة الجذب الملكية — تضحية الوزير (Qxf1+!!) (دور الأسود)",
+    "titleEn": "Royal Fork Decoy — Queen Sac (Qxf1+!!) (Black to Move)",
     "playerWhite": "Overextended Queen",
     "playerBlack": "Tactical Specialist",
     "event": "Grand Sacrifice Anthology",
@@ -8885,20 +8895,22 @@ export const EXTRA_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "deflection",
     "sacrificedPiece": "Q",
-    "fen": "6k1/p4ppp/q7/3n4/6Q1/8/P4PPP/5RKR b - - 0 1",
+    "fen": "6k1/p4ppp/q7/3n4/6Q1/8/P5PP/5RK1 b - - 0 1",
     "solution": [
       "Qxf1+",
       "Kxf1",
-      "Ne3+"
+      "Ne3+",
+      "Kg1",
+      "Nxg4"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+5.4",
-    "explanationAr": "تضحية عبقرية حاسمة (Qxf1+!!) تحطم دفاع الأبيض وتفرض النهاية الإجبارية (Qxf1+ Kxf1 Ne3+).",
-    "explanationEn": "The brilliant sacrifice Qxf1+!! shatters White’s defense and forces Qxf1+ Kxf1 Ne3+.",
-    "hint1Ar": "الخانة e6 تمثل نقطة شوكة قاتلة بين f8 وموقع الوزير الأسود.",
-    "hint1En": "Look at the royal fork available on e6 once the black king stands on f8.",
-    "hint2Ar": "العب التضحية Qxf1+!! لتنفيذ تسلسل Qxf1+ Kxf1 Ne3+.",
-    "hint2En": "Play Qxf1+!! to force Qxf1+ Kxf1 Ne3+."
+    "evalLabel": "+4.5",
+    "explanationAr": "تضحية عبقرية حاسمة (Qxf1+!!) تجذب الملك إلى خانة الشوكة (Ne3+) وتحسم الموقف باقتناص الوزير Nxg4.",
+    "explanationEn": "The brilliant sacrifice Qxf1+!! lures the king into Ne3+ and wins the queen with Nxg4.",
+    "hint1Ar": "الخانة e3 تمثل نقطة شوكة قاتلة بين f1 وموقع الوزير الأبيض.",
+    "hint1En": "Look at the royal fork available on e3 once the white king stands on f1.",
+    "hint2Ar": "العب التضحية Qxf1+!! ثم Ne3+ والتقط الوزير بـ Nxg4.",
+    "hint2En": "Play Qxf1+!!, then Ne3+, and capture Nxg4."
   },
   {
     "id": "decoy-fork-qf8-g5-a3-h1",
@@ -8912,25 +8924,27 @@ export const EXTRA_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "deflection",
     "sacrificedPiece": "Q",
-    "fen": "5rkr/p4ppp/8/6q1/3N4/Q7/P4PPP/7K w - - 0 1",
+    "fen": "5rk1/p5pp/8/6q1/3N4/Q7/P4PPP/7K w - - 0 1",
     "solution": [
       "Qxf8+",
       "Kxf8",
-      "Ne6+"
+      "Ne6+",
+      "Kg8",
+      "Nxg5"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+5.4",
-    "explanationAr": "تضحية الوزير (Qxf8+!!) تجذب الملك الأسود إلى خانة الشوكة الملكية المميتة (Ne6+) التي تكسب الرخ والوزير.",
-    "explanationEn": "Qxf8+!! lures the black king onto f8 for the devastating knight fork Ne6+, winning a full rook.",
-    "hint1Ar": "الخانة e6 تمثل نقطة شوكة قاتلة بين f8 وموقع الوزير الأسود.",
+    "evalLabel": "+4.5",
+    "explanationAr": "تضحية الوزير (Qxf8+!!) تجذب الملك الأسود إلى خانة الشوكة الملكية (Ne6+) لتنتهي بكسب الوزير Nxg5.",
+    "explanationEn": "Qxf8+!! lures the black king onto f8 for the devastating knight fork Ne6+, winning the black queen with Nxg5.",
+    "hint1Ar": "الخانة e6 تمثل نقطة شوكة قاتلة بين f8 وموقع الوزير الأسود على g5.",
     "hint1En": "Look at the royal fork available on e6 once the black king stands on f8.",
-    "hint2Ar": "ضحِّ بالوزير على f8 (Qxf8+!!) ثم العب Ne6+.",
-    "hint2En": "Sacrifice the queen on f8 (Qxf8+!!), then play Ne6+."
+    "hint2Ar": "ضحِّ بالوزير على f8 (Qxf8+!!) ثم العب Ne6+ والتقط الوزير Nxg5.",
+    "hint2En": "Sacrifice the queen on f8 (Qxf8+!!), then play Ne6+ and Nxg5."
   },
   {
     "id": "decoy-fork-qf8-g5-a3-h1-blk",
-    "titleAr": "شوكة الجذب الملكية — تضحية الوزير (Qxf8+!!) (دور الأسود)",
-    "titleEn": "Royal Fork Decoy — Queen Sac (Qxf8+!!) (Black to Move)",
+    "titleAr": "شوكة الجذب الملكية — تضحية الوزير (Qxf1+!!) (دور الأسود)",
+    "titleEn": "Royal Fork Decoy — Queen Sac (Qxf1+!!) (Black to Move)",
     "playerWhite": "Overextended Queen",
     "playerBlack": "Tactical Specialist",
     "event": "Grand Sacrifice Anthology",
@@ -8939,19 +8953,21 @@ export const EXTRA_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "deflection",
     "sacrificedPiece": "Q",
-    "fen": "7k/p4ppp/q7/3n4/6Q1/8/P4PPP/5RKR b - - 0 1",
+    "fen": "7k/p4ppp/q7/3n4/6Q1/8/P5PP/5RK1 b - - 0 1",
     "solution": [
       "Qxf1+",
       "Kxf1",
-      "Ne3+"
+      "Ne3+",
+      "Kg1",
+      "Nxg4"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+5.4",
-    "explanationAr": "تضحية عبقرية حاسمة (Qxf1+!!) تحطم دفاع الأبيض وتفرض النهاية الإجبارية (Qxf1+ Kxf1 Ne3+).",
-    "explanationEn": "The brilliant sacrifice Qxf1+!! shatters White’s defense and forces Qxf1+ Kxf1 Ne3+.",
-    "hint1Ar": "الخانة e6 تمثل نقطة شوكة قاتلة بين f8 وموقع الوزير الأسود.",
-    "hint1En": "Look at the royal fork available on e6 once the black king stands on f8.",
-    "hint2Ar": "العب التضحية Qxf1+!! لتنفيذ تسلسل Qxf1+ Kxf1 Ne3+.",
-    "hint2En": "Play Qxf1+!! to force Qxf1+ Kxf1 Ne3+."
+    "evalLabel": "+4.5",
+    "explanationAr": "تضحية عبقرية حاسمة (Qxf1+!!) تجذب الملك لشوكة الحصان (Ne3+) وتحسم الموقف باقتناص الوزير Nxg4.",
+    "explanationEn": "The brilliant sacrifice Qxf1+!! lures the king into Ne3+ and wins the queen with Nxg4.",
+    "hint1Ar": "الخانة e3 تمثل نقطة شوكة قاتلة بين f1 وموقع الوزير الأبيض.",
+    "hint1En": "Look at the royal fork available on e3 once the white king stands on f1.",
+    "hint2Ar": "العب التضحية Qxf1+!! ثم Ne3+ والتقط الوزير بـ Nxg4.",
+    "hint2En": "Play Qxf1+!!, then Ne3+, and capture Nxg4."
   }
 ];

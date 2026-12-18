@@ -171,6 +171,52 @@ service cloud.firestore {
         && data.status in ['pending', 'accepted'];
     }
 
+    function isOnlineMatchParticipant(matchId) {
+      return exists(/databases/$(database)/documents/online_matches/$(matchId))
+        && (
+          request.auth.uid == get(/databases/$(database)/documents/online_matches/$(matchId)).data.whiteUid
+          || request.auth.uid == get(/databases/$(database)/documents/online_matches/$(matchId)).data.blackUid
+        );
+    }
+
+    function isValidMatchChatMessage(data) {
+      return data.keys().hasAll(['senderUid', 'senderName', 'text', 'createdAt'])
+        && data.keys().hasOnly(['senderUid', 'senderName', 'text', 'createdAt'])
+        && data.senderUid is string && data.senderUid.size() >= 1 && data.senderUid.size() <= 128
+        && data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 40
+        && data.text is string && data.text.size() >= 1 && data.text.size() <= 500;
+    }
+
+    function isValidAntiCheatAlert(data) {
+      return data.keys().hasAll([
+          'alertId', 'matchId', 'violatorUid', 'violatorName', 'violatorEmail',
+          'opponentUid', 'opponentName', 'reasonAr', 'reasonEn', 'source',
+          'strikeCount', 'forfeited', 'fen', 'status', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'alertId', 'matchId', 'violatorUid', 'violatorName', 'violatorEmail',
+          'opponentUid', 'opponentName', 'reasonAr', 'reasonEn', 'source',
+          'strikeCount', 'forfeited', 'fen', 'status', 'createdAt'
+        ])
+        && data.alertId is string && data.alertId.size() >= 1 && data.alertId.size() <= 128
+        && data.matchId is string && data.matchId.size() >= 1 && data.matchId.size() <= 128
+        && data.violatorUid is string && data.violatorUid.size() >= 1 && data.violatorUid.size() <= 128
+        && data.violatorName is string && data.violatorName.size() >= 1 && data.violatorName.size() <= 40
+        && data.violatorEmail is string && data.violatorEmail.size() <= 160
+        && data.opponentUid is string && data.opponentUid.size() <= 128
+        && data.opponentName is string && data.opponentName.size() <= 40
+        && data.reasonAr is string && data.reasonAr.size() >= 1 && data.reasonAr.size() <= 240
+        && data.reasonEn is string && data.reasonEn.size() >= 1 && data.reasonEn.size() <= 240
+        && data.source in [
+          'tab_switch', 'window_blur', 'attempt_engine_lab',
+          'attempt_vs_engine', 'attempt_copy_fen', 'attempt_devtools'
+        ]
+        && data.strikeCount is int && data.strikeCount >= 1 && data.strikeCount <= 10
+        && data.forfeited is bool
+        && data.fen is string && data.fen.size() <= 150
+        && data.status in ['unread', 'reviewed'];
+    }
+
     match /test/{docId} {
       allow get: if docId == 'connection';
     }
@@ -402,7 +448,7 @@ service cloud.firestore {
               'lastMoveAtMs', 'status', 'winner', 'endReason', 'drawOfferBy', 'updatedAt'
             ])
           )
-          // Action 4: Active match non-move control (resign / draw / timeout / anti-cheat telemetry)
+          // Action 4: Active match non-move control (resign / draw / timeout) OR self-reported anti-cheat strike
           || (
             resource.data.status == 'active'
             && request.resource.data.whiteUid == resource.data.whiteUid
@@ -412,10 +458,95 @@ service cloud.firestore {
               'status', 'winner', 'endReason', 'drawOfferBy', 'whiteTimeMs', 'blackTimeMs',
               'whiteCheatFlags', 'blackCheatFlags', 'cheatNotice', 'updatedAt'
             ])
+            && (
+              // Non-cheat game controls (resign / draw / timeout) leave cheat flags untouched
+              (
+                request.resource.data.whiteCheatFlags == resource.data.whiteCheatFlags
+                && request.resource.data.blackCheatFlags == resource.data.blackCheatFlags
+                && request.resource.data.cheatNotice == resource.data.cheatNotice
+              )
+              // White self-strike
+              || (
+                request.auth.uid == resource.data.whiteUid
+                && request.resource.data.whiteCheatFlags == resource.data.whiteCheatFlags + 1
+                && request.resource.data.blackCheatFlags == resource.data.blackCheatFlags
+                && (
+                  (
+                    request.resource.data.whiteCheatFlags >= 3
+                    && request.resource.data.status == 'finished'
+                    && request.resource.data.winner == 'b'
+                    && request.resource.data.endReason == 'anticheat_forfeit'
+                  )
+                  || (
+                    request.resource.data.whiteCheatFlags < 3
+                    && request.resource.data.status == 'active'
+                    && request.resource.data.winner == ''
+                    && request.resource.data.endReason == ''
+                  )
+                )
+              )
+              // Black self-strike
+              || (
+                request.auth.uid == resource.data.blackUid
+                && request.resource.data.blackCheatFlags == resource.data.blackCheatFlags + 1
+                && request.resource.data.whiteCheatFlags == resource.data.whiteCheatFlags
+                && (
+                  (
+                    request.resource.data.blackCheatFlags >= 3
+                    && request.resource.data.status == 'finished'
+                    && request.resource.data.winner == 'w'
+                    && request.resource.data.endReason == 'anticheat_forfeit'
+                  )
+                  || (
+                    request.resource.data.blackCheatFlags < 3
+                    && request.resource.data.status == 'active'
+                    && request.resource.data.winner == ''
+                    && request.resource.data.endReason == ''
+                  )
+                )
+              )
+            )
           )
         );
 
       allow delete: if isAdmin() || (isVerified() && isValidId(matchId) && resource.data.status == 'waiting' && resource.data.createdBy == request.auth.uid);
+
+      match /chat/{msgId} {
+        allow get: if isVerified()
+          && isValidId(matchId)
+          && isValidId(msgId)
+          && (isOnlineMatchParticipant(matchId) || isAdmin());
+        allow list: if isVerified()
+          && isValidId(matchId)
+          && request.query.limit <= 100
+          && (isOnlineMatchParticipant(matchId) || isAdmin());
+        allow create: if isVerified()
+          && isValidId(matchId)
+          && isValidId(msgId)
+          && isValidMatchChatMessage(request.resource.data)
+          && request.resource.data.senderUid == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && isOnlineMatchParticipant(matchId);
+        allow update: if false;
+        allow delete: if isAdmin();
+      }
+    }
+
+    match /anticheat_alerts/{alertId} {
+      allow get, list: if isAdmin();
+      allow create: if isVerified()
+        && isValidId(alertId)
+        && isValidAntiCheatAlert(request.resource.data)
+        && request.resource.data.alertId == alertId
+        && request.resource.data.violatorUid == request.auth.uid
+        && request.resource.data.status == 'unread'
+        && request.resource.data.createdAt == request.time
+        && isOnlineMatchParticipant(request.resource.data.matchId);
+      allow update: if isAdmin()
+        && isValidId(alertId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['unread', 'reviewed'];
+      allow delete: if isAdmin() && isValidId(alertId);
     }
 
     match /global_chat/{msgId} {

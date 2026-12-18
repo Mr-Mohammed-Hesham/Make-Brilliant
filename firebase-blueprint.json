@@ -366,6 +366,48 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["pairId", "users", "requesterUid", "recipientUid", "userNames", "userAvatars", "userRatings", "status", "createdAt", "updatedAt"]
+    },
+    "AntiCheatAlert": {
+      "title": "AntiCheatAlert",
+      "description": "Fair-play violation alert sent automatically to platform admins during online PvP matches.",
+      "type": "object",
+      "properties": {
+        "alertId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "matchId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "violatorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "violatorName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "violatorEmail": { "type": "string", "maxLength": 160 },
+        "opponentUid": { "type": "string", "maxLength": 128 },
+        "opponentName": { "type": "string", "maxLength": 40 },
+        "reasonAr": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "reasonEn": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "source": {
+          "type": "string",
+          "enum": ["tab_switch", "window_blur", "attempt_engine_lab", "attempt_vs_engine", "attempt_copy_fen", "attempt_devtools"]
+        },
+        "strikeCount": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "forfeited": { "type": "boolean" },
+        "fen": { "type": "string", "maxLength": 150 },
+        "status": { "type": "string", "enum": ["unread", "reviewed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "alertId", "matchId", "violatorUid", "violatorName", "violatorEmail",
+        "opponentUid", "opponentName", "reasonAr", "reasonEn", "source",
+        "strikeCount", "forfeited", "fen", "status", "createdAt"
+      ]
+    },
+    "MatchChatMessage": {
+      "title": "MatchChatMessage",
+      "description": "Private real-time chat message strictly between the two players in an online PvP match.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "senderName", "text", "createdAt"]
     }
   },
   "firestore": {
@@ -396,6 +438,14 @@
     "/online_matches/{matchId}": {
       "schema": { "$ref": "#/entities/OnlineMatch" },
       "description": "Real-time multiplayer chess matches and anti-cheat telemetry."
+    },
+    "/online_matches/{matchId}/chat/{msgId}": {
+      "schema": { "$ref": "#/entities/MatchChatMessage" },
+      "description": "Private chat stream accessible strictly to the two online match players and admins."
+    },
+    "/anticheat_alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/AntiCheatAlert" },
+      "description": "Admin-only inbox of Fair-Play violation alerts triggered during online PvP matches."
     },
     "/global_chat/{msgId}": {
       "schema": { "$ref": "#/entities/GlobalChatMessage" },

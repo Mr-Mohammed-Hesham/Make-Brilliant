@@ -494,14 +494,13 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
   ).padStart(2, '0')}`;
 
   return (
-    <div className="flex flex-col lg:flex-row gap-4 lg:h-[calc(100dvh-108px)] lg:min-h-[600px]">
-      {/* Left/Center Full-Viewport Board Stage (Chess.com / Lichess style) */}
+    <div className="flex flex-col lg:flex-row gap-4 lg:h-[calc(100dvh-108px)] lg:min-h-[520px]">
+      {/* Left/Center Full-Viewport Board Stage */}
       <div className="flex-1 min-w-0 flex flex-col items-center justify-center">
         <div className="w-full h-full flex flex-col items-center justify-center">
-          {/* Square-locked container driven by available viewport height */}
+          {/* Square-locked container driven by available viewport height on desktop, full width on mobile */}
           <div
-            className="flex flex-col justify-between gap-1.5 w-full"
-            style={{ maxWidth: 'min(100%, calc(100dvh - 242px))' }}
+            className="flex flex-col justify-between gap-1.5 w-full max-w-[min(100%,520px)] lg:max-w-[min(100%,max(320px,calc(100dvh-270px)))]"
           >
             {/* Opponent Player Bar (Top) */}
             <PlayerBar
@@ -654,7 +653,7 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
       </div>
 
       {/* Right Scrollable Analysis & Tactical Sidebar */}
-      <aside className="w-full lg:w-[400px] xl:w-[430px] shrink-0 flex flex-col gap-3 lg:h-full lg:overflow-y-auto pb-2">
+      <aside className="w-full lg:w-[380px] xl:w-[430px] shrink-0 flex flex-col gap-3 lg:h-full lg:overflow-y-auto pb-2">
         {/* Puzzle Header & Live Status */}
         <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-4">
           <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mb-1.5">

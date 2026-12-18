@@ -298,3 +298,36 @@ export interface FriendshipRecord {
   updatedAtMs: number;
 }
 
+export type AntiCheatSource =
+  | 'tab_switch'
+  | 'window_blur'
+  | 'attempt_engine_lab'
+  | 'attempt_vs_engine'
+  | 'attempt_copy_fen'
+  | 'attempt_devtools';
+
+export interface AntiCheatAlertRecord {
+  alertId: string;
+  matchId: string;
+  violatorUid: string;
+  violatorName: string;
+  violatorEmail: string;
+  opponentUid: string;
+  opponentName: string;
+  reasonAr: string;
+  reasonEn: string;
+  source: AntiCheatSource;
+  strikeCount: number;
+  forfeited: boolean;
+  fen: string;
+  status: 'unread' | 'reviewed';
+  createdAtMs: number;
+}
+
+export interface OnlineMatchChatMessage {
+  id: string;
+  senderUid: string;
+  senderName: string;
+  text: string;
+  timestamp: number;
+}

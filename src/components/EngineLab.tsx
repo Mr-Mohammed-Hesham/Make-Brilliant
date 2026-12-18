@@ -210,12 +210,11 @@ export const EngineLab: React.FC<EngineLabProps> = ({
   const bottomSide: Color = orientation;
 
   return (
-    <div className="flex flex-col lg:flex-row gap-4 lg:h-[calc(100dvh-108px)] lg:min-h-[600px]">
+    <div className="flex flex-col lg:flex-row gap-4 lg:h-[calc(100dvh-108px)] lg:min-h-[520px]">
       {/* Full-Viewport Board Stage */}
       <div className="flex-1 min-w-0 flex flex-col items-center justify-center">
         <div
-          className="flex flex-col justify-between gap-1.5 w-full"
-          style={{ maxWidth: 'min(100%, calc(100dvh - 196px))' }}
+          className="flex flex-col justify-between gap-1.5 w-full max-w-[min(100%,520px)] lg:max-w-[min(100%,max(320px,calc(100dvh-236px)))]"
         >
           <PlayerBar
             fen={fen}
@@ -287,7 +286,7 @@ export const EngineLab: React.FC<EngineLabProps> = ({
       </div>
 
       {/* Right Engine Sidebar */}
-      <aside className="w-full lg:w-[400px] xl:w-[430px] shrink-0 flex flex-col gap-3 lg:h-full lg:overflow-y-auto pb-2">
+      <aside className="w-full lg:w-[380px] xl:w-[430px] shrink-0 flex flex-col gap-3 lg:h-full lg:overflow-y-auto pb-2">
         <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-4">
           <h1 className="text-base font-bold text-slate-900 dark:text-slate-100">
             {copy.engineLabTitle}

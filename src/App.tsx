@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged, signOut, User } from 'firebase/auth';
 import {
   Ban,
@@ -17,6 +17,7 @@ import {
 import { auth } from './firebase';
 import { PUZZLES } from './data/puzzles';
 import {
+  AntiCheatAlertRecord,
   AppConfig,
   BoardTheme,
   CustomPuzzleRecord,
@@ -39,7 +40,11 @@ import {
   recordMemberPuzzleAttempt,
   updateMemberProfile,
 } from './services/firebaseService';
-import { subscribeMyMatches } from './services/communityService';
+import {
+  reportOnlineAntiCheatStrike,
+  subscribeAntiCheatAlerts,
+  subscribeMyMatches,
+} from './services/communityService';
 import { useWakeLock } from './hooks/useWakeLock';
 import { audioFx } from './engine/audioFx';
 import {
@@ -100,6 +105,8 @@ export default function App() {
   const [engineLabFen, setEngineLabFen] = useState<string | undefined>(undefined);
   const [activeOnlineMatch, setActiveOnlineMatch] = useState<OnlineMatchRecord | null>(null);
   const [antiCheatLockNotice, setAntiCheatLockNotice] = useState<boolean>(false);
+  const [antiCheatAlerts, setAntiCheatAlerts] = useState<AntiCheatAlertRecord[]>([]);
+  const lastEngineLabStrikeRef = useRef<number>(0);
   const [pendingChallengeMember, setPendingChallengeMember] = useState<{
     uid: string;
     displayName: string;
@@ -282,6 +289,23 @@ export default function App() {
 
   const userIsAdmin = isAdminEmail(firebaseUser?.email);
 
+  useEffect(() => {
+    if (!userIsAdmin || !profile?.uid) {
+      setAntiCheatAlerts([]);
+      return;
+    }
+    const unsub = subscribeAntiCheatAlerts(
+      (alerts) => setAntiCheatAlerts(alerts),
+      () => {}
+    );
+    return () => unsub();
+  }, [userIsAdmin, profile?.uid]);
+
+  const unreadAlertCount = useMemo(
+    () => antiCheatAlerts.filter((a) => a.status === 'unread').length,
+    [antiCheatAlerts]
+  );
+
   const handleNextPuzzle = () => {
     setActiveTab('puzzles');
     setCurrentPuzzleIdx((prev) => {
@@ -384,9 +408,31 @@ export default function App() {
     setProfile(updated);
   };
 
+  const reportEngineLabAttemptDuringMatch = () => {
+    if (!activeOnlineMatch || !profile) return;
+    const now = Date.now();
+    if (now - lastEngineLabStrikeRef.current < 3000) return;
+    lastEngineLabStrikeRef.current = now;
+    const reasonAr = `${profile.displayName}: محاولة فتح مختبر المحرك أثناء مباراة أون لاين نشطة`;
+    const reasonEn = `${profile.displayName}: Attempted to open Engine Lab during active online match`;
+    void reportOnlineAntiCheatStrike(
+      activeOnlineMatch.matchId,
+      profile.uid,
+      lang === 'ar' ? reasonAr : reasonEn,
+      {
+        violatorName: profile.displayName,
+        violatorEmail: profile.email,
+        reasonAr,
+        reasonEn,
+        source: 'attempt_engine_lab',
+      }
+    );
+  };
+
   const handleSelectTab = (tab: AppTab) => {
     if (tab === 'engine' && activeOnlineMatch) {
       setAntiCheatLockNotice(true);
+      reportEngineLabAttemptDuringMatch();
       return;
     }
     setAntiCheatLockNotice(false);
@@ -396,6 +442,7 @@ export default function App() {
   const handleOpenInEngineLab = (fen: string) => {
     if (activeOnlineMatch) {
       setAntiCheatLockNotice(true);
+      reportEngineLabAttemptDuringMatch();
       setActiveTab('play');
       return;
     }
@@ -469,8 +516,8 @@ export default function App() {
   // Suspended Member Gate
   if (profile.status === 'suspended' && !userIsAdmin) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 flex items-center justify-center p-6">
-        <div className="max-w-md w-full rounded-2xl bg-white dark:bg-[#111827] border border-rose-500/30 p-7 text-center space-y-4">
+      <div className="min-h-screen overflow-x-clip bg-[#F8FAFC] dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 flex items-center justify-center p-4 sm:p-6">
+        <div className="max-w-md w-full rounded-2xl bg-white dark:bg-[#111827] border border-rose-500/30 p-5 sm:p-7 text-center space-y-4">
           <Ban className="w-10 h-10 text-rose-500 mx-auto" />
           <h1 className="text-lg font-bold">
             {lang === 'ar' ? 'الحساب موقوف مؤقتاً من الإدارة' : 'Account Temporarily Suspended'}
@@ -519,7 +566,7 @@ export default function App() {
   const memberRank = getPlayerRank(profile.rating);
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 flex flex-col">
+    <div className="min-h-screen overflow-x-clip bg-[#F8FAFC] dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 flex flex-col">
       {/* Strict 3-Zone Top Bar */}
       <header className="sticky top-0 z-30 bg-[#F8FAFC]/90 dark:bg-[#0B0F17]/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
         <div className="w-full px-3 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
@@ -527,14 +574,14 @@ export default function App() {
           <button
             type="button"
             onClick={() => handleSelectTab('puzzles')}
-            className="inline-flex items-center gap-2 font-display text-sm sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 cursor-pointer"
+            className="min-w-0 inline-flex items-center gap-1.5 sm:gap-2 font-display text-sm sm:text-lg xl:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white whitespace-nowrap cursor-pointer"
           >
             <BrandLogo size="sm" />
-            <span>Make a Brilliant</span>
+            <span className="truncate max-w-[125px] sm:max-w-none">Make a Brilliant</span>
           </button>
 
           {/* Zone 2: Clean Single-Line Nav Links */}
-          <nav className="hidden md:flex items-center gap-4 lg:gap-5" aria-label="Primary Navigation">
+          <nav className="hidden lg:flex items-center gap-3 xl:gap-5" aria-label="Primary Navigation">
             {navItems.map((item) => {
               const isActive = activeTab === item.id;
               const isLockedEngine = item.id === 'engine' && Boolean(activeOnlineMatch);
@@ -543,7 +590,7 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => handleSelectTab(item.id)}
-                  className={`relative py-2 text-xs lg:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer flex items-center gap-1.5 ${
+                  className={`relative py-2 text-xs xl:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer flex items-center gap-1.5 ${
                     isActive
                       ? 'text-[#0E7490] dark:text-[#22D3EE]'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
@@ -552,6 +599,11 @@ export default function App() {
                   {item.id === 'admin' && <Shield className="w-3.5 h-3.5 text-amber-500" />}
                   {isLockedEngine && <Lock className="w-3 h-3 text-rose-500" />}
                   <span>{item.label}</span>
+                  {item.id === 'admin' && unreadAlertCount > 0 && (
+                    <span className="px-1.5 py-0.2 rounded-md bg-rose-600 text-white text-[10px] font-bold font-mono-tabular">
+                      {unreadAlertCount}
+                    </span>
+                  )}
                   {item.id === 'play' && activeOnlineMatch && (
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   )}
@@ -569,7 +621,7 @@ export default function App() {
             <button
               type="button"
               onClick={handleNextPuzzle}
-              className="px-2.5 sm:px-4 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold bg-[#1BA6B8] hover:bg-[#1793A4] text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-2.5 sm:px-3.5 py-1.5 min-h-[34px] rounded-lg text-[11px] sm:text-xs xl:text-sm font-semibold bg-[#1BA6B8] hover:bg-[#1793A4] text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {copy.nextBrilliant}
             </button>
@@ -577,8 +629,8 @@ export default function App() {
         </div>
       </header>
 
-      {/* Mobile Compact Nav */}
-      <div className="md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] px-4 py-1.5 flex items-center justify-between gap-2 overflow-x-auto">
+      {/* Mobile & Tablet Compact Nav */}
+      <div className="lg:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] px-3 sm:px-4 py-1.5 flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2 overflow-x-auto">
         {navItems.map((item) => {
           const isLockedEngine = item.id === 'engine' && Boolean(activeOnlineMatch);
           return (
@@ -586,7 +638,7 @@ export default function App() {
               key={item.id}
               type="button"
               onClick={() => handleSelectTab(item.id)}
-              className={`px-3 py-1 rounded-md text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1 ${
+              className={`px-3 py-1.5 min-h-[36px] rounded-md text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1 ${
                 activeTab === item.id
                   ? 'bg-[#1BA6B8]/15 text-[#0E7490] dark:text-[#22D3EE]'
                   : 'text-slate-600 dark:text-slate-400'
@@ -595,6 +647,11 @@ export default function App() {
               {item.id === 'admin' && <Shield className="w-3 h-3 text-amber-500" />}
               {isLockedEngine && <Lock className="w-3 h-3 text-rose-500" />}
               <span>{item.label}</span>
+              {item.id === 'admin' && unreadAlertCount > 0 && (
+                <span className="px-1 rounded bg-rose-600 text-white text-[10px] font-bold font-mono-tabular">
+                  {unreadAlertCount}
+                </span>
+              )}
             </button>
           );
         })}
@@ -865,6 +922,7 @@ export default function App() {
             lang={lang}
             appConfig={appConfig}
             builtInPuzzleCount={PUZZLES.length}
+            antiCheatAlerts={antiCheatAlerts}
             onConfigUpdated={setAppConfig}
             onCustomPuzzlesUpdated={setCustomPuzzles}
             onSelectPuzzleById={handleSelectPuzzleById}

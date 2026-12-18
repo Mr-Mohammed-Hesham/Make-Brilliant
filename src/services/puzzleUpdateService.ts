@@ -57,6 +57,40 @@ function stripExternalSiteMentions(text: string): string {
     .replace(/lichess/gi, 'International Masters Archive');
 }
 
+const MAT_VAL: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+
+function computeSideMaterial(g: Chess, side: 'w' | 'b'): number {
+  let score = 0;
+  for (const row of g.board()) {
+    for (const cell of row) {
+      if (!cell) continue;
+      score += (cell.color === side ? 1 : -1) * (MAT_VAL[cell.type] || 0);
+    }
+  }
+  return score;
+}
+
+export function isCompleteWinningPuzzle(p: Partial<Puzzle>): boolean {
+  if (!p?.fen || !Array.isArray(p.solution) || p.solution.length < 1) return false;
+  try {
+    const g = new Chess(p.fen);
+    const side = g.turn();
+    const startMat = computeSideMaterial(g, side);
+    for (const m of p.solution) {
+      const mv = g.move(m);
+      if (!mv || mv.san !== m) return false;
+    }
+    const brIdx = typeof p.brilliantMoveIndex === 'number' ? p.brilliantMoveIndex : 0;
+    if (brIdx < 0 || brIdx >= p.solution.length) return false;
+    if (g.isCheckmate()) return true;
+    const endMat = computeSideMaterial(g, side);
+    const delta = endMat - startMat;
+    return delta >= 2 && endMat >= 2 && !g.inCheck() && brIdx < p.solution.length - 1;
+  } catch {
+    return false;
+  }
+}
+
 export function loadImportedLivePuzzles(): Puzzle[] {
   try {
     const raw =
@@ -64,17 +98,19 @@ export function loadImportedLivePuzzles(): Puzzle[] {
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed.map((p) => ({
-      ...p,
-      titleAr: stripExternalSiteMentions(String(p.titleAr || '')),
-      titleEn: stripExternalSiteMentions(String(p.titleEn || '')),
-      event: stripExternalSiteMentions(String(p.event || 'Grand Tactical Archive')),
-      location: p.location ? stripExternalSiteMentions(String(p.location)) : undefined,
-      explanationAr: stripExternalSiteMentions(String(p.explanationAr || '')),
-      explanationEn: stripExternalSiteMentions(String(p.explanationEn || '')),
-      storyAr: p.storyAr ? stripExternalSiteMentions(String(p.storyAr)) : undefined,
-      storyEn: p.storyEn ? stripExternalSiteMentions(String(p.storyEn)) : undefined,
-    }));
+    return parsed
+      .filter((p) => isCompleteWinningPuzzle(p))
+      .map((p) => ({
+        ...p,
+        titleAr: stripExternalSiteMentions(String(p.titleAr || '')),
+        titleEn: stripExternalSiteMentions(String(p.titleEn || '')),
+        event: stripExternalSiteMentions(String(p.event || 'Grand Tactical Archive')),
+        location: p.location ? stripExternalSiteMentions(String(p.location)) : undefined,
+        explanationAr: stripExternalSiteMentions(String(p.explanationAr || '')),
+        explanationEn: stripExternalSiteMentions(String(p.explanationEn || '')),
+        storyAr: p.storyAr ? stripExternalSiteMentions(String(p.storyAr)) : undefined,
+        storyEn: p.storyEn ? stripExternalSiteMentions(String(p.storyEn)) : undefined,
+      }));
   } catch {
     return [];
   }
@@ -121,6 +157,8 @@ function convertDailyPayload(
   if (verboseMoves.length < 2 || verboseMoves.length > 16) return null;
 
   const verify = new Chess(data.fen);
+  const side = verify.turn();
+  const startMat = computeSideMaterial(verify, side);
   const sans: string[] = [];
   let brIdx = 0;
   let sacPiece: 'Q' | 'R' | 'B' | 'N' | 'P' = 'Q';
@@ -136,12 +174,19 @@ function convertDailyPayload(
         verify.isAttacked(mv.to, verify.turn()) &&
         val > (mv.captured ? PIECE_VAL[mv.captured] : 0);
       const score = (isSac ? 20 : 0) + val;
-      if (score > bestScore) {
+      if (score > bestScore && (i < verboseMoves.length - 1 || verify.isCheckmate())) {
         bestScore = score;
         brIdx = i;
         sacPiece = PIECE_UPPER[mv.piece] || 'Q';
       }
     }
+  }
+
+  const endsMate = verify.isCheckmate();
+  const endMat = computeSideMaterial(verify, side);
+  const delta = endMat - startMat;
+  if (!endsMate && (delta < 2 || endMat < 2 || verify.inCheck() || brIdx >= sans.length - 1)) {
+    return null;
   }
 
   const slug = (data.url || data.title || `live-${Date.now()}`)
@@ -156,7 +201,6 @@ function convertDailyPayload(
   const blackName = stripExternalSiteMentions(parsePgnTag(data.pgn, 'Black') || 'Master Defense');
   const dateStr = parsePgnTag(data.pgn, 'Date') || '2026';
   const yearNum = parseInt(dateStr.slice(0, 4), 10) || 2026;
-  const endsMate = sans[sans.length - 1].includes('#');
   const brMove = sans[brIdx] || sans[0];
   const cleanTitle = stripExternalSiteMentions(data.title || brMove);
 
@@ -179,13 +223,13 @@ function convertDailyPayload(
     fen: data.fen,
     solution: sans,
     brilliantMoveIndex: brIdx,
-    evalLabel: endsMate ? `#${Math.ceil(sans.length / 2)}` : '+4.8',
-    explanationAr: `النقلة الحاسمة (${brMove}!!) تطلق التسلسل التكتيكي الإجباري (${sans.join(' ')}) وتكسر دفاع الخصم.`,
-    explanationEn: `${brMove}!! launches the forced winning sequence (${sans.join(' ')}).`,
+    evalLabel: endsMate ? `#${Math.ceil(sans.length / 2)}` : `+${Math.max(4.5, delta).toFixed(1)}`,
+    explanationAr: `النقلة الحاسمة (${brMove}!!) تطلق التسلسل التكتيكي الإجباري حتى حسم الموقف الفائز عبر (${sans.join(' ')}).`,
+    explanationEn: `${brMove}!! launches the forced winning sequence leading through (${sans.join(' ')}).`,
     hint1Ar: 'ابحث عن نقلة إجبارية أو تضحية تقلب الموقف.',
     hint1En: 'Look for a forcing sacrifice that breaks the opponent’s defense.',
-    hint2Ar: `ابدأ بالنقلة ${sans[0]} واستعد للضربة ${brMove}!!.`,
-    hint2En: `Start with ${sans[0]} and prepare ${brMove}!!.`,
+    hint2Ar: `ابدأ بالنقلة ${sans[0]} وتابع التسلسل حتى ${sans[sans.length - 1]}.`,
+    hint2En: `Start with ${sans[0]} and play through ${sans[sans.length - 1]}.`,
   };
 }
 
@@ -310,39 +354,74 @@ function extractSacrificeFromGame(
   }
 
   if (!candidate && (resTag === '1-0' || resTag === '0-1')) {
-    for (let ply = 12; ply < hist.length - 4; ply++) {
-      const mv = hist[ply];
-      if (mv.color === 'w' && resTag !== '1-0') continue;
-      if (mv.color === 'b' && resTag !== '0-1') continue;
-      if (!['q', 'r', 'b', 'n'].includes(mv.piece)) continue;
-      const val = PIECE_VAL[mv.piece] || 1;
-      const capVal = mv.captured ? PIECE_VAL[mv.captured] : 0;
-      const startFen = mv.before;
+    for (let ply = 12; ply < hist.length - 4 && !candidate; ply++) {
+      const mv0 = hist[ply];
+      if (mv0.color === 'w' && resTag !== '1-0') continue;
+      if (mv0.color === 'b' && resTag !== '0-1') continue;
+      if (!['q', 'r', 'b', 'n'].includes(mv0.piece)) continue;
+      const startFen = mv0.before;
       if (seenFens.has(startFen)) continue;
 
       const sim = new Chess(startFen);
-      const m1 = sim.move(mv.san);
-      if (!m1) continue;
-      if (!sim.isAttacked(m1.to, sim.turn()) || val <= capVal) continue;
-      const gaveCheck = sim.inCheck();
-      if (gaveCheck && sim.moves().length > 2) continue;
+      const side = sim.turn();
+      const startMat = computeSideMaterial(sim, side);
+      const sol: string[] = [];
+      let sacIdx = -1;
+      let bestScore = -1;
+      let sacPiece: 'Q' | 'R' | 'B' | 'N' | 'P' = 'Q';
 
-      const m2 = sim.move(hist[ply + 1].san);
-      if (!m2) continue;
-      if (!gaveCheck && m2.to !== m1.to) continue;
+      for (let k = 0; k < 9 && ply + k < hist.length; k++) {
+        const curMoves = sim.moves().length;
+        const wasCheck = sim.inCheck();
+        const prevMv = k > 0 ? hist[ply + k - 1] : null;
+        const mv = sim.move(hist[ply + k].san);
+        if (!mv) break;
+        sol.push(mv.san);
 
-      const m3 = sim.move(hist[ply + 2].san);
-      if (!m3 || (!sim.inCheck() && !m3.captured)) continue;
+        if (k % 2 === 0) {
+          const val = PIECE_VAL[mv.piece] || 1;
+          const capVal = mv.captured ? PIECE_VAL[mv.captured] : 0;
+          const isSac =
+            ['q', 'r', 'b', 'n'].includes(mv.piece) &&
+            val > capVal &&
+            sim.isAttacked(mv.to, sim.turn());
+          const isCheckOrPromo = sim.inCheck() || !!mv.promotion;
+          if (k === 0 && !isSac) break;
+          if (k > 0 && !isCheckOrPromo && !mv.captured) break;
 
-      candidate = {
-        startPly: ply,
-        startFen,
-        sol: [m1.san, m2.san, m3.san],
-        brIdx: 0,
-        sacPiece: PIECE_UPPER[mv.piece] || 'Q',
-        evalLabel: sim.isCheckmate() ? '#2' : '+4.8',
-      };
-      break;
+          if (isSac) {
+            const score = val * 10 + (k === 0 ? 5 : 0);
+            if (score > bestScore) {
+              bestScore = score;
+              sacIdx = k;
+              sacPiece = PIECE_UPPER[mv.piece] || 'Q';
+            }
+          }
+
+          const endMat = computeSideMaterial(sim, side);
+          const delta = endMat - startMat;
+          const mate = sim.isCheckmate();
+          if (
+            k >= 2 &&
+            sacIdx >= 0 &&
+            (mate || (delta >= 2 && endMat >= 2 && !sim.inCheck() && sacIdx < sol.length - 1))
+          ) {
+            candidate = {
+              startPly: ply,
+              startFen,
+              sol,
+              brIdx: sacIdx,
+              sacPiece,
+              evalLabel: mate ? `#${Math.ceil(sol.length / 2)}` : `+${Math.max(4.5, delta).toFixed(1)}`,
+            };
+            break;
+          }
+        } else {
+          const isRecapture = prevMv && mv.to === prevMv.to;
+          if (!wasCheck && !mv.captured && !isRecapture) break;
+          if (wasCheck && curMoves > 4) break;
+        }
+      }
     }
   }
 

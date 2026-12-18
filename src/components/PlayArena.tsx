@@ -13,9 +13,11 @@ import {
   Lightbulb,
   Loader2,
   Lock,
+  MessageCircle,
   Plus,
   RefreshCw,
   RotateCcw,
+  Send,
   ShieldAlert,
   ShieldCheck,
   Swords,
@@ -26,9 +28,11 @@ import {
   X,
 } from 'lucide-react';
 import {
+  AntiCheatSource,
   BoardTheme,
   Language,
   MemberProfile,
+  OnlineMatchChatMessage,
   OnlineMatchRecord,
   PublicLeaderboardEntry,
 } from '../types/chess';
@@ -49,7 +53,9 @@ import {
   offerOrRespondDraw,
   reportOnlineAntiCheatStrike,
   resignOnlineMatch,
+  sendMatchChatMessage,
   submitOnlineMatchMove,
+  subscribeMatchChat,
   subscribeMyMatches,
   subscribeOpenMatches,
   subscribeSingleMatch,
@@ -146,6 +152,10 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
   const [pvpError, setPvpError] = useState<string | null>(null);
   const [antiCheatToast, setAntiCheatToast] = useState<string | null>(null);
   const [clockNowMs, setClockNowMs] = useState<number>(() => Date.now());
+  const [matchChatMessages, setMatchChatMessages] = useState<OnlineMatchChatMessage[]>([]);
+  const [matchChatText, setMatchChatText] = useState('');
+  const [sendingMatchChat, setSendingMatchChat] = useState(false);
+  const matchChatScrollRef = useRef<HTMLDivElement | null>(null);
   const prevPvpMoveCountRef = useRef<number>(0);
   const lastStrikeAtRef = useRef<number>(0);
 
@@ -220,7 +230,33 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
 
   useEffect(() => {
     onActiveMatchChange(activePvpMatch);
-  }, [activePvpMatch, onActiveMatchChange]);
+    if (activePvpMatch && mode === 'engine') {
+      setMode('pvp');
+    }
+  }, [activePvpMatch, mode, onActiveMatchChange]);
+
+  const isLiveMatchParticipant = Boolean(
+    liveMatch && (liveMatch.whiteUid === profile.uid || liveMatch.blackUid === profile.uid)
+  );
+
+  // Subscribe to private in-match chat strictly between the two players
+  useEffect(() => {
+    if (!liveMatch || !isLiveMatchParticipant) {
+      setMatchChatMessages([]);
+      return;
+    }
+    const unsub = subscribeMatchChat(
+      liveMatch.matchId,
+      (msgs) => setMatchChatMessages(msgs),
+      () => {}
+    );
+    return () => unsub();
+  }, [liveMatch?.matchId, isLiveMatchParticipant]);
+
+  useEffect(() => {
+    if (!matchChatScrollRef.current) return;
+    matchChatScrollRef.current.scrollTop = matchChatScrollRef.current.scrollHeight;
+  }, [matchChatMessages]);
 
   // Live clock tick for PvP
   useEffect(() => {
@@ -229,56 +265,116 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
     return () => window.clearInterval(timer);
   }, [liveMatch]);
 
-  // Anti-Cheat Shield: Tab switch / window blur monitoring during active online PvP match
+  const triggerFairPlayViolation = (
+    source: AntiCheatSource,
+    reasonAr: string,
+    reasonEn: string
+  ) => {
+    if (!activePvpMatch || activePvpMatch.status !== 'active') return;
+    const now = Date.now();
+    if (now - lastStrikeAtRef.current < 3000) return;
+    lastStrikeAtRef.current = now;
+
+    const fullReasonAr = `${profile.displayName}: ${reasonAr}`;
+    const fullReasonEn = `${profile.displayName}: ${reasonEn}`;
+    const notice = lang === 'ar' ? fullReasonAr : fullReasonEn;
+
+    void reportOnlineAntiCheatStrike(activePvpMatch.matchId, profile.uid, notice, {
+      violatorName: profile.displayName,
+      violatorEmail: profile.email,
+      reasonAr: fullReasonAr,
+      reasonEn: fullReasonEn,
+      source,
+    }).then((res) => {
+      if (res.forfeited) {
+        setAntiCheatToast(
+          lang === 'ar'
+            ? 'تم إنهاء المباراة تلقائياً لمخالفة قواعد اللعب النظيف وتم إرسال تقرير للأدمن.'
+            : 'Match forfeited automatically by Fair-Play Shield and reported to the admin.'
+        );
+      } else if (res.flags > 0) {
+        setAntiCheatToast(
+          lang === 'ar'
+            ? `تنبيه اللعب النظيف (${res.flags}/3): ${reasonAr} — تم إرسال إشعار فوري للأدمن.`
+            : `Fair-Play Warning (${res.flags}/3): ${reasonEn} — Admin has been notified.`
+        );
+      }
+    });
+  };
+
+  // Anti-Cheat Shield: Tab switch, window blur, copy shortcut & DevTools monitoring during active PvP match
   useEffect(() => {
     if (!activePvpMatch || activePvpMatch.status !== 'active') return;
 
-    const triggerStrike = (reasonAr: string, reasonEn: string) => {
-      const now = Date.now();
-      if (now - lastStrikeAtRef.current < 3000) return;
-      lastStrikeAtRef.current = now;
-
-      const notice = lang === 'ar' ? reasonAr : reasonEn;
-      void reportOnlineAntiCheatStrike(activePvpMatch.matchId, profile.uid, notice).then((res) => {
-        if (res.forfeited) {
-          setAntiCheatToast(
-            lang === 'ar'
-              ? 'تم إنهاء المباراة تلقائياً لمخالفة قواعد اللعب النظيف (مغادرة متكررة أثناء المباراة).'
-              : 'Match forfeited automatically by Anti-Cheat Shield (repeated tab/window switches).'
-          );
-        } else if (res.flags > 0) {
-          setAntiCheatToast(
-            lang === 'ar'
-              ? `تنبيه اللعب النظيف (${res.flags}/3): يُحظر مغادرة نافذة المباراة أثناء اللعب المباشر.`
-              : `Fair-Play Warning (${res.flags}/3): Leaving the match window during live play is prohibited.`
-          );
-        }
-      });
-    };
-
     const handleVisibility = () => {
       if (document.hidden) {
-        triggerStrike(
-          `${profile.displayName}: تم رصد مغادرة التبويب أثناء المباراة`,
-          `${profile.displayName}: Tab switch detected during live match`
+        triggerFairPlayViolation(
+          'tab_switch',
+          'تم رصد مغادرة تبويب المباراة أثناء اللعب المباشر',
+          'Tab switch detected during live match'
         );
       }
     };
 
     const handleBlur = () => {
-      triggerStrike(
-        `${profile.displayName}: تم رصد فقدان تركيز النافذة أثناء المباراة`,
-        `${profile.displayName}: Window focus loss detected during live match`
+      triggerFairPlayViolation(
+        'window_blur',
+        'تم رصد فقدان تركيز نافذة المباراة أو فتح تطبيق خارجي',
+        'Window focus loss detected during live match'
       );
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const key = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && key === 'c') {
+        const activeEl = document.activeElement as HTMLElement | null;
+        const inChatInput = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA');
+        if (!inChatInput) {
+          e.preventDefault();
+          triggerFairPlayViolation(
+            'attempt_copy_fen',
+            'محاولة نسخ الرقعة أو FEN أثناء مباراة أون لاين نشطة',
+            'Attempted to copy board/FEN during active online match'
+          );
+        }
+      } else if (
+        e.key === 'F12' ||
+        ((e.ctrlKey || e.metaKey) && e.shiftKey && (key === 'i' || key === 'j' || key === 'c'))
+      ) {
+        e.preventDefault();
+        triggerFairPlayViolation(
+          'attempt_devtools',
+          'محاولة فتح أدوات المطور أثناء مباراة أون لاين نشطة',
+          'Attempted to open developer tools during active online match'
+        );
+      }
     };
 
     document.addEventListener('visibilitychange', handleVisibility);
     window.addEventListener('blur', handleBlur);
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.removeEventListener('visibilitychange', handleVisibility);
       window.removeEventListener('blur', handleBlur);
+      window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [activePvpMatch, lang, profile.displayName, profile.uid]);
+  }, [activePvpMatch, lang, profile.displayName, profile.email, profile.uid]);
+
+  const handleSendMatchChat = async (e: React.FormEvent, quickText?: string) => {
+    e.preventDefault();
+    if (!liveMatch || !isLiveMatchParticipant) return;
+    const content = (quickText ?? matchChatText).trim();
+    if (!content || sendingMatchChat) return;
+    setSendingMatchChat(true);
+    try {
+      await sendMatchChatMessage(liveMatch.matchId, profile, content);
+      if (!quickText) setMatchChatText('');
+    } catch (err) {
+      setPvpError(err instanceof Error ? err.message : 'Failed to send match message');
+    } finally {
+      setSendingMatchChat(false);
+    }
+  };
 
   // ---------- Play vs Engine Computed & Effects ----------
   const engineGame = useMemo(() => new Chess(engineFen), [engineFen]);
@@ -775,14 +871,26 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
         <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-[#0B0F17] border border-slate-200 dark:border-slate-800">
           <button
             type="button"
-            onClick={() => setMode('engine')}
+            onClick={() => {
+              if (activePvpMatch) {
+                triggerFairPlayViolation(
+                  'attempt_vs_engine',
+                  'محاولة فتح وضع اللعب ضد المحرك أثناء مباراة أون لاين نشطة',
+                  'Attempted to switch to vs Engine mode during active online match'
+                );
+                return;
+              }
+              setMode('engine');
+            }}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
               mode === 'engine'
                 ? 'bg-[#1BA6B8] text-white'
+                : activePvpMatch
+                ? 'text-slate-400 dark:text-slate-600'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            <Bot className="w-4 h-4" />
+            {activePvpMatch ? <Lock className="w-3.5 h-3.5 text-rose-500" /> : <Bot className="w-4 h-4" />}
             <span>{lang === 'ar' ? 'ضد المحرك' : 'vs Engine'}</span>
           </button>
 
@@ -812,16 +920,16 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
           {/* Board + Player Bars */}
           <div className="lg:col-span-7 flex flex-col items-center gap-2.5">
             {/* Top Opponent Bar (Engine or Player depending on orientation) */}
-            <div className="w-full max-w-[540px] flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-[#0E7490] dark:text-[#22D3EE]">
+            <div className="w-full max-w-[min(100%,520px)] lg:max-w-[min(100%,max(340px,calc(100dvh-295px)))] flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-[#0E7490] dark:text-[#22D3EE] shrink-0">
                   <Cpu className="w-4 h-4" />
                 </div>
-                <div>
-                  <p className="text-xs font-bold text-slate-900 dark:text-white">
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
                     Stockfish · {lang === 'ar' ? activeEngineLevel.labelAr : activeEngineLevel.labelEn}
                   </p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                     {engineThinking
                       ? lang === 'ar'
                         ? `يحسب (عمق ${activeEngineLevel.depth})...`
@@ -831,13 +939,13 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
                 </div>
               </div>
               {engineTimeIdx >= 0 && (
-                <div className="px-3 py-1 rounded-lg bg-slate-100 dark:bg-[#0B0F17] border border-slate-200 dark:border-slate-800 font-mono-tabular text-sm font-bold">
+                <div className="px-3 py-1 rounded-lg bg-slate-100 dark:bg-[#0B0F17] border border-slate-200 dark:border-slate-800 font-mono-tabular text-sm font-bold shrink-0">
                   {formatClock(playerColor === 'w' ? engBlackMs : engWhiteMs)}
                 </div>
               )}
             </div>
 
-            <div className="w-full max-w-[540px]">
+            <div className="w-full max-w-[min(100%,520px)] lg:max-w-[min(100%,max(340px,calc(100dvh-295px)))]">
               <ChessBoard
                 fen={engineFen}
                 orientation={engineOrientation}
@@ -851,7 +959,7 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
             </div>
 
             {/* Quick Board Shortcuts Bar (Hint, Undo, Flip, Restart, Copy FEN) */}
-            <div className="w-full max-w-[540px] rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 px-2.5 py-2 space-y-2">
+            <div className="w-full max-w-[min(100%,520px)] lg:max-w-[min(100%,max(340px,calc(100dvh-295px)))] rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 px-2.5 py-2 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-1.5">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <button
@@ -963,7 +1071,7 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
             </div>
 
             {/* Bottom Player Bar */}
-            <div className="w-full max-w-[540px] flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800">
+            <div className="w-full max-w-[min(100%,520px)] lg:max-w-[min(100%,max(340px,calc(100dvh-295px)))] flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
                 <MemberAvatar
                   name={profile.displayName}
@@ -1279,9 +1387,21 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
             <div className="lg:col-span-7 flex flex-col items-center gap-2.5">
               {liveMatch ? (
                 <div
-                  className="w-full max-w-[540px] space-y-2.5"
+                  className="w-full max-w-[min(100%,520px)] lg:max-w-[min(100%,max(340px,calc(100dvh-295px)))] space-y-2.5"
                   onCopy={(e) => {
-                    if (liveMatch.status === 'active') e.preventDefault();
+                    if (liveMatch.status === 'active') {
+                      e.preventDefault();
+                      triggerFairPlayViolation(
+                        'attempt_copy_fen',
+                        'محاولة نسخ من رقعة المباراة المباشرة',
+                        'Attempted to copy from live match board'
+                      );
+                    }
+                  }}
+                  onContextMenu={(e) => {
+                    if (liveMatch.status === 'active') {
+                      e.preventDefault();
+                    }
                   }}
                 >
                   {/* Top Opponent Info */}
@@ -1460,7 +1580,7 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
                   )}
                 </div>
               ) : (
-                <div className="w-full max-w-[540px] rounded-2xl bg-white dark:bg-[#111827] border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center space-y-3">
+                <div className="w-full max-w-[min(100%,520px)] rounded-2xl bg-white dark:bg-[#111827] border border-dashed border-slate-300 dark:border-slate-700 p-6 sm:p-8 text-center space-y-3">
                   <Swords className="w-10 h-10 text-[#1BA6B8] mx-auto" />
                   <h2 className="text-base font-bold text-slate-900 dark:text-white">
                     {lang === 'ar' ? 'لا توجد مباراة أون لاين مفتوحة حالياً' : 'No Online Match Selected'}
@@ -1474,8 +1594,121 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
               )}
             </div>
 
-            {/* Right: Create Challenge + Open Lobby + My Matches */}
+            {/* Right: Private Match Chat + Create Challenge + Open Lobby + My Matches */}
             <div className="lg:col-span-5 space-y-3">
+              {/* Private In-Match Player Chat (Visible strictly to the two match players) */}
+              {liveMatch && isLiveMatchParticipant && (
+                <div className="rounded-2xl bg-white dark:bg-[#111827] border border-[#1BA6B8]/40 p-4 space-y-2.5 shadow-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <MessageCircle className="w-4 h-4 text-[#1BA6B8] shrink-0" />
+                      <div className="min-w-0">
+                        <h2 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
+                          {lang === 'ar' ? 'شات خاص بين لاعبي المباراة' : 'Private Match Chat'}
+                        </h2>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                          {(() => {
+                            const oppName =
+                              pvpMyColor === 'w'
+                                ? liveMatch.blackName || (lang === 'ar' ? 'بانتظار الخصم' : 'Waiting opponent')
+                                : liveMatch.whiteName || (lang === 'ar' ? 'بانتظار الخصم' : 'Waiting opponent');
+                            return lang === 'ar' ? `محادثة مباشرة مع: ${oppName}` : `Direct with: ${oppName}`;
+                          })()}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/12 border border-emerald-500/30 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 shrink-0">
+                      <Lock className="w-2.5 h-2.5" />
+                      {lang === 'ar' ? 'خاص باللاعبين' : 'Players Only'}
+                    </span>
+                  </div>
+
+                  <div
+                    ref={matchChatScrollRef}
+                    className="h-44 overflow-y-auto rounded-xl bg-slate-50 dark:bg-[#0B0F17] border border-slate-200 dark:border-slate-800 p-2.5 space-y-2"
+                  >
+                    {matchChatMessages.length === 0 ? (
+                      <p className="text-[11px] text-slate-400 text-center py-12">
+                        {lang === 'ar'
+                          ? 'ابدأ محادثة خاصة وسريعة مع منافسك في هذه المباراة...'
+                          : 'Start a private conversation with your opponent in this match...'}
+                      </p>
+                    ) : (
+                      matchChatMessages.map((msg) => {
+                        const mine = msg.senderUid === profile.uid;
+                        return (
+                          <div
+                            key={msg.id}
+                            className={`flex flex-col ${mine ? 'items-end' : 'items-start'}`}
+                          >
+                            <div
+                              className={`max-w-[85%] rounded-xl px-3 py-1.5 text-xs ${
+                                mine
+                                  ? 'bg-[#1BA6B8] text-white'
+                                  : 'bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100'
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-2 text-[10px] opacity-75 mb-0.5">
+                                <span className="font-bold">{mine ? (lang === 'ar' ? 'أنت' : 'You') : msg.senderName}</span>
+                                <span className="font-mono-tabular">
+                                  {new Date(msg.timestamp).toLocaleTimeString([], {
+                                    hour: '2-digit',
+                                    minute: '2-digit',
+                                  })}
+                                </span>
+                              </div>
+                              <p className="leading-relaxed break-words">{msg.text}</p>
+                            </div>
+                          </div>
+                        );
+                      })
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {(lang === 'ar'
+                      ? ['بالتوفيق!', 'نقلة رائعة!', 'أحسنت!', 'مباراة ممتعة']
+                      : ['Good luck!', 'Nice move!', 'Well played!', 'Good game!']
+                    ).map((quick) => (
+                      <button
+                        key={quick}
+                        type="button"
+                        disabled={sendingMatchChat}
+                        onClick={(e) => void handleSendMatchChat(e, quick)}
+                        className="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-[#1BA6B8]/15 hover:text-[#0E7490] dark:hover:text-[#22D3EE] text-[11px] font-semibold cursor-pointer transition-colors"
+                      >
+                        {quick}
+                      </button>
+                    ))}
+                  </div>
+
+                  <form onSubmit={(e) => void handleSendMatchChat(e)} className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      maxLength={500}
+                      value={matchChatText}
+                      onChange={(e) => setMatchChatText(e.target.value)}
+                      placeholder={
+                        lang === 'ar' ? 'اكتب رسالة خاصة لخصمك...' : 'Send a private message to opponent...'
+                      }
+                      className="flex-1 rounded-xl bg-slate-50 dark:bg-[#0B0F17] border border-slate-200 dark:border-slate-800 px-3 py-2 text-xs focus:outline-none focus:border-[#1BA6B8]"
+                    />
+                    <button
+                      type="submit"
+                      disabled={sendingMatchChat || !matchChatText.trim()}
+                      className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#1BA6B8] hover:bg-[#1793A4] text-white text-xs font-bold disabled:opacity-50 cursor-pointer shrink-0"
+                    >
+                      {sendingMatchChat ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      ) : (
+                        <Send className="w-3.5 h-3.5" />
+                      )}
+                      <span>{lang === 'ar' ? 'إرسال' : 'Send'}</span>
+                    </button>
+                  </form>
+                </div>
+              )}
+
               {/* Create Challenge Card */}
               <div className="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-4 space-y-3">
                 <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">

@@ -205,18 +205,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "sacrificedPiece": "Q",
     "fen": "3qr1k1/p4ppp/1p6/8/8/3Q4/P4PPP/3R2K1 w - - 0 1",
     "solution": [
-      "Qxd8+",
+      "Qxd8",
       "Rxd8",
       "Rxd8#"
     ],
     "brilliantMoveIndex": 0,
     "evalLabel": "#2",
-    "explanationAr": "التضحية الحاسمة بالوزير (Qxd8+!!) تجذب القطعة المدافعة إلى الخانة القاتلة ليحسم الرخ المباراة بكش مات على الصف الخلفي (Rxd8#).",
-    "explanationEn": "Qxd8+!! lures the defender onto the back rank so Rxd8# delivers an immediate checkmate.",
+    "explanationAr": "تضحية الوزير بالصف الخلفي تجبر الرخ على التخلي عن دفاعه ليحسم الرخ الأبيض الموقف بكش مات فوري. (Qxd8 Rxd8 Rxd8#)",
+    "explanationEn": "Sacrificing the queen on the back rank draws the defending rook off guard for an immediate rook checkmate. (Qxd8 Rxd8 Rxd8#)",
     "hint1Ar": "الصف الخلفي للخصم مضغوط بشدة وبحاجة لتضحية جذب.",
     "hint1En": "Exploit the overloaded back-rank defender with a decoy sacrifice.",
-    "hint2Ar": "ابدأ بتضحية الوزير (Qxd8+!!) ثم نفِّذ المات بالرخ (Rxd8#).",
-    "hint2En": "Sacrifice the queen with Qxd8+!! and finish with Rxd8#."
+    "hint2Ar": "ابدأ بالنقلة Qxd8!! وأكمل التسلسل حتى Rxd8#.",
+    "hint2En": "Start with Qxd8!! and play through Rxd8#."
   },
   {
     "id": "br-q-attract-d8-queen-def-blk",
@@ -232,18 +232,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "sacrificedPiece": "Q",
     "fen": "3r2k1/p4ppp/3q4/8/8/1P6/P4PPP/3QR1K1 b - - 0 1",
     "solution": [
-      "Qxd1+",
+      "Qxd1",
       "Rxd1",
       "Rxd1#"
     ],
     "brilliantMoveIndex": 0,
     "evalLabel": "#2",
-    "explanationAr": "تضحية عبقرية حاسمة (Qxd1+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Qxd1+ Rxd1 Rxd1#) بنجاح.",
-    "explanationEn": "The decisive sacrifice Qxd1+!! shatters the opponent’s defense and forces the winning continuation (Qxd1+ Rxd1 Rxd1#).",
+    "explanationAr": "تضحية الوزير بالصف الخلفي تجبر الرخ على التخلي عن دفاعه ليحسم الرخ الأبيض الموقف بكش مات فوري. (Qxd1 Rxd1 Rxd1#)",
+    "explanationEn": "Sacrificing the queen on the back rank draws the defending rook off guard for an immediate rook checkmate. (Qxd1 Rxd1 Rxd1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (Q) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing Q-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Qxd1+ وتابع بالتضحية Qxd1+!! وصولاً إلى Rxd1#.",
-    "hint2En": "Start with Qxd1+, unleash Qxd1+!!, and finish with Rxd1#."
+    "hint2Ar": "ابدأ بالنقلة Qxd1!! وأكمل التسلسل حتى Rxd1#.",
+    "hint2En": "Start with Qxd1!! and play through Rxd1#."
   },
   {
     "id": "br-q-attract-e8-deflection-rook",
@@ -1005,7 +1005,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "queen_sac",
     "sacrificedPiece": "Q",
-    "fen": "r3kb1r/ppp2ppp/2n2q2/3p1b2/8/2P2N2/PP3PPP/2KR1B1R b - - 0 1",
+    "fen": "r3kb1r/ppp2ppp/2n2q2/3p1b2/8/2P2N2/PP1P1PPP/2KR1B1R b - - 0 1",
     "solution": [
       "Qxc3+",
       "bxc3",
@@ -1013,12 +1013,12 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     ],
     "brilliantMoveIndex": 0,
     "evalLabel": "#2",
-    "explanationAr": "التضحية بالوزير على c3 (Qxc3+!!) تفكك بيدق b2 ليفتح الوتر المزدوج أمام الفيلين وإعلان كش مات بودن فوراً بـ Ba3#.",
-    "explanationEn": "Qxc3+!! shatters the queenside pawn shield so Ba3# delivers a classic crisscrossing Boden checkmate.",
+    "explanationAr": "تضحية الوزير المذهلة تمزق غطاء البيادق أمام الملك وتفتح القطرين أمام الفيلين لتنفيذ كش مات بودن. (Qxc3+ bxc3 Ba3#)",
+    "explanationEn": "The stunning queen sacrifice rips open the pawn shield so the two bishops crisscross for a pure checkmate. (Qxc3+ bxc3 Ba3#)",
     "hint1Ar": "الفيلان يترصدان وتري الهجوم على الملك المعزول.",
     "hint1En": "Your two bishops crisscross the diagonals around White’s king.",
-    "hint2Ar": "ضحِّ بالوزير على c3 ليصل الفيل إلى a3#.",
-    "hint2En": "Sacrifice the queen on c3, then play Ba3#."
+    "hint2Ar": "ابدأ بالنقلة Qxc3+!! وأكمل التسلسل حتى Ba3#.",
+    "hint2En": "Start with Qxc3+!! and play through Ba3#."
   },
   {
     "id": "boden-var-c3-3-blk",
@@ -1032,7 +1032,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "queen_sac",
     "sacrificedPiece": "Q",
-    "fen": "2kr1b1r/pp3ppp/2p2n2/8/3P1B2/2N2Q2/PPP2PPP/R3KB1R w - - 0 1",
+    "fen": "2kr1b1r/pp1p1ppp/2p2n2/8/3P1B2/2N2Q2/PPP2PPP/R3KB1R w - - 0 1",
     "solution": [
       "Qxc6+",
       "bxc6",
@@ -1040,12 +1040,12 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     ],
     "brilliantMoveIndex": 0,
     "evalLabel": "#2",
-    "explanationAr": "تضحية عبقرية حاسمة (Qxc6+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Qxc6+ bxc6 Ba6#) بنجاح.",
-    "explanationEn": "The decisive sacrifice Qxc6+!! shatters the opponent’s defense and forces the winning continuation (Qxc6+ bxc6 Ba6#).",
+    "explanationAr": "تضحية الوزير المذهلة تمزق غطاء البيادق أمام الملك وتفتح القطرين أمام الفيلين لتنفيذ كش مات بودن. (Qxc6+ bxc6 Ba6#)",
+    "explanationEn": "The stunning queen sacrifice rips open the pawn shield so the two bishops crisscross for a pure checkmate. (Qxc6+ bxc6 Ba6#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (Q) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing Q-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Qxc6+ وتابع بالتضحية Qxc6+!! وصولاً إلى Ba6#.",
-    "hint2En": "Start with Qxc6+, unleash Qxc6+!!, and finish with Ba6#."
+    "hint2Ar": "ابدأ بالنقلة Qxc6+!! وأكمل التسلسل حتى Ba6#.",
+    "hint2En": "Start with Qxc6+!! and play through Ba6#."
   },
   {
     "id": "boden-var-c3-3-qw",
@@ -1059,7 +1059,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "queen_sac",
     "sacrificedPiece": "Q",
-    "fen": "r1bk3r/ppp2ppp/2q2n2/2b1p3/8/2N2P2/PPP3PP/R1B1RK2 b - - 0 1",
+    "fen": "r1bk3r/ppp2ppp/2q2n2/2b1p3/8/2N2P2/PPP1P1PP/R1B1RK2 b - - 0 1",
     "solution": [
       "Qxf3+",
       "gxf3",
@@ -1067,12 +1067,12 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     ],
     "brilliantMoveIndex": 0,
     "evalLabel": "#2",
-    "explanationAr": "تضحية عبقرية حاسمة (Qxf3+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Qxf3+ gxf3 Bh3#) بنجاح.",
-    "explanationEn": "The decisive sacrifice Qxf3+!! shatters the opponent’s defense and forces the winning continuation (Qxf3+ gxf3 Bh3#).",
+    "explanationAr": "تضحية الوزير المذهلة تمزق غطاء البيادق أمام الملك وتفتح القطرين أمام الفيلين لتنفيذ كش مات بودن. (Qxf3+ gxf3 Bh3#)",
+    "explanationEn": "The stunning queen sacrifice rips open the pawn shield so the two bishops crisscross for a pure checkmate. (Qxf3+ gxf3 Bh3#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (Q) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing Q-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Qxf3+ وتابع بالتضحية Qxf3+!! وصولاً إلى Bh3#.",
-    "hint2En": "Start with Qxf3+, unleash Qxf3+!!, and finish with Bh3#."
+    "hint2Ar": "ابدأ بالنقلة Qxf3+!! وأكمل التسلسل حتى Bh3#.",
+    "hint2En": "Start with Qxf3+!! and play through Bh3#."
   },
   {
     "id": "boden-var-c3-3-qb",
@@ -1086,7 +1086,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "queen_sac",
     "sacrificedPiece": "Q",
-    "fen": "r1b1rk2/ppp3pp/2n2p2/8/2B1P3/2Q2N2/PPP2PPP/R1BK3R w - - 0 1",
+    "fen": "r1b1rk2/ppp1p1pp/2n2p2/8/2B1P3/2Q2N2/PPP2PPP/R1BK3R w - - 0 1",
     "solution": [
       "Qxf6+",
       "gxf6",
@@ -1094,12 +1094,12 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     ],
     "brilliantMoveIndex": 0,
     "evalLabel": "#2",
-    "explanationAr": "تضحية عبقرية حاسمة (Qxf6+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Qxf6+ gxf6 Bh6#) بنجاح.",
-    "explanationEn": "The decisive sacrifice Qxf6+!! shatters the opponent’s defense and forces the winning continuation (Qxf6+ gxf6 Bh6#).",
+    "explanationAr": "تضحية الوزير المذهلة تمزق غطاء البيادق أمام الملك وتفتح القطرين أمام الفيلين لتنفيذ كش مات بودن. (Qxf6+ gxf6 Bh6#)",
+    "explanationEn": "The stunning queen sacrifice rips open the pawn shield so the two bishops crisscross for a pure checkmate. (Qxf6+ gxf6 Bh6#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (Q) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing Q-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Qxf6+ وتابع بالتضحية Qxf6+!! وصولاً إلى Bh6#.",
-    "hint2En": "Start with Qxf6+, unleash Qxf6+!!, and finish with Bh6#."
+    "hint2Ar": "ابدأ بالنقلة Qxf6+!! وأكمل التسلسل حتى Bh6#.",
+    "hint2En": "Start with Qxf6+!! and play through Bh6#."
   },
   {
     "id": "greek-gift-lib-kh6-mate",
@@ -1113,7 +1113,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "master",
     "theme": "greek_gift",
     "sacrificedPiece": "B",
-    "fen": "r1bq1rk1/pppn1ppp/4p3/3pP3/1b1P4/2NB1N2/PPP2PPP/R1BQK2R w KQ - 0 1",
+    "fen": "r1bq1rk1/pppn1ppp/4p3/3pP3/1b1P4/2NB1N2/PPP2PPP/R1BQK2R w - - 0 1",
     "solution": [
       "Bxh7+",
       "Kxh7",
@@ -1121,16 +1121,20 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kg6",
       "Qd3+",
       "f5",
-      "exf6+"
+      "exf6+",
+      "Kxf6",
+      "Nh7+",
+      "Kf7",
+      "Nxf8"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+6.8",
-    "explanationAr": "التضحية النموذجية بـ Bxh7+!! تجرد الملك من حراسه، يتبعها الحصان بـ Ng5+ والوزير على جناح الملك لتفكيك الدفاع بالكامل.",
-    "explanationEn": "The textbook Greek Gift Bxh7+!! rips open the kingside shelter for Ng5+ and decisive heavy-piece invasion.",
+    "evalLabel": "+4.5",
+    "explanationAr": "هدية الإغريق تتبعها مطاردة الملك المتقدم عبر الأخذ بالمرور لتنتهي بانتزاع الرخ وتفوق حاسم. (Bxh7+ Kxh7 Ng5+ Kg6 Qd3+ f5 exf6+ Kxf6 Nh7+ Kf7 Nxf8)",
+    "explanationEn": "After the Greek Gift, Qd3+ and exf6+!! trap the exposed king until the knight wins the rook cleanly. (Bxh7+ Kxh7 Ng5+ Kg6 Qd3+ f5 exf6+ Kxf6 Nh7+ Kf7 Nxf8)",
     "hint1Ar": "المربع h7 محمي فقط بالملك ولا يوجد مدافع على f6.",
     "hint1En": "Black lacks a defensive knight on f6—strike h7 immediately.",
-    "hint2Ar": "اضرب h7 بالفيل (Bxh7+!!) ثم اقفز بالحصان إلى g5+.",
-    "hint2En": "Play Bxh7+!! followed by Ng5+."
+    "hint2Ar": "ابدأ بالنقلة Bxh7+!! وأكمل التسلسل حتى Nxf8.",
+    "hint2En": "Start with Bxh7+!! and play through Nxf8."
   },
   {
     "id": "greek-gift-lib-kh6-mate-blk",
@@ -1144,7 +1148,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "master",
     "theme": "greek_gift",
     "sacrificedPiece": "B",
-    "fen": "r1bqk2r/ppp2ppp/2nb1n2/1B1p4/3Pp3/4P3/PPPN1PPP/R1BQ1RK1 b kq - 0 1",
+    "fen": "r1bqk2r/ppp2ppp/2nb1n2/1B1p4/3Pp3/4P3/PPPN1PPP/R1BQ1RK1 b - - 0 1",
     "solution": [
       "Bxh2+",
       "Kxh2",
@@ -1152,16 +1156,20 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kg3",
       "Qd6+",
       "f4",
-      "exf3+"
+      "exf3+",
+      "Kxf3",
+      "Nh2+",
+      "Kf2",
+      "Nxf1"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-6.8",
-    "explanationAr": "تضحية عبقرية حاسمة (Bxh2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Bxh2+ Kxh2 Ng4+ Kg3 Qd6+ f4 exf3+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Bxh2+!! shatters the opponent’s defense and forces the winning continuation (Bxh2+ Kxh2 Ng4+ Kg3 Qd6+ f4 exf3+).",
+    "evalLabel": "+4.5",
+    "explanationAr": "هدية الإغريق تتبعها مطاردة الملك المتقدم عبر الأخذ بالمرور لتنتهي بانتزاع الرخ وتفوق حاسم. (Bxh2+ Kxh2 Ng4+ Kg3 Qd6+ f4 exf3+ Kxf3 Nh2+ Kf2 Nxf1)",
+    "explanationEn": "After the Greek Gift, Qd3+ and exf6+!! trap the exposed king until the knight wins the rook cleanly. (Bxh2+ Kxh2 Ng4+ Kg3 Qd6+ f4 exf3+ Kxf3 Nh2+ Kf2 Nxf1)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (B) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing B-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Bxh2+ وتابع بالتضحية Bxh2+!! وصولاً إلى exf3+.",
-    "hint2En": "Start with Bxh2+, unleash Bxh2+!!, and finish with exf3+."
+    "hint2Ar": "ابدأ بالنقلة Bxh2+!! وأكمل التسلسل حتى Nxf1.",
+    "hint2En": "Start with Bxh2+!! and play through Nxf1."
   },
   {
     "id": "greek-gift-lib-kg8-qh5",
@@ -1259,16 +1267,22 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kxh7",
       "Ng5+",
       "Kg6",
-      "h4"
+      "Qd3+",
+      "f5",
+      "exf6+",
+      "Kxf6",
+      "Nh7+",
+      "Kf7",
+      "Nxf8"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+6.8",
-    "explanationAr": "التضحية النموذجية بـ Bxh7+!! تجرد الملك من حراسه، يتبعها الحصان بـ Ng5+ والوزير على جناح الملك لتفكيك الدفاع بالكامل.",
-    "explanationEn": "The textbook Greek Gift Bxh7+!! rips open the kingside shelter for Ng5+ and decisive heavy-piece invasion.",
+    "evalLabel": "+4.5",
+    "explanationAr": "عند خروج الملك للأمام بعد تضحية الفيل، يستقبله الوزير والأخذ بالمرور لاقتناص الرخ. (Bxh7+ Kxh7 Ng5+ Kg6 Qd3+ f5 exf6+ Kxf6 Nh7+ Kf7 Nxf8)",
+    "explanationEn": "Driving the king forward after the bishop sacrifice lets White trap it and capture the rook. (Bxh7+ Kxh7 Ng5+ Kg6 Qd3+ f5 exf6+ Kxf6 Nh7+ Kf7 Nxf8)",
     "hint1Ar": "المربع h7 محمي فقط بالملك ولا يوجد مدافع على f6.",
     "hint1En": "Black lacks a defensive knight on f6—strike h7 immediately.",
-    "hint2Ar": "اضرب h7 بالفيل (Bxh7+!!) ثم اقفز بالحصان إلى g5+.",
-    "hint2En": "Play Bxh7+!! followed by Ng5+."
+    "hint2Ar": "ابدأ بالنقلة Bxh7+!! وأكمل التسلسل حتى Nxf8.",
+    "hint2En": "Start with Bxh7+!! and play through Nxf8."
   },
   {
     "id": "greek-gift-lib-kg6-h4-blk",
@@ -1288,16 +1302,22 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kxh2",
       "Ng4+",
       "Kg3",
-      "h5"
+      "Qd6+",
+      "f4",
+      "exf3+",
+      "Kxf3",
+      "Nh2+",
+      "Kf2",
+      "Nxf1"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-6.8",
-    "explanationAr": "تضحية عبقرية حاسمة (Bxh2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Bxh2+ Kxh2 Ng4+ Kg3 h5) بنجاح.",
-    "explanationEn": "The decisive sacrifice Bxh2+!! shatters the opponent’s defense and forces the winning continuation (Bxh2+ Kxh2 Ng4+ Kg3 h5).",
+    "evalLabel": "+4.5",
+    "explanationAr": "عند خروج الملك للأمام بعد تضحية الفيل، يستقبله الوزير والأخذ بالمرور لاقتناص الرخ. (Bxh2+ Kxh2 Ng4+ Kg3 Qd6+ f4 exf3+ Kxf3 Nh2+ Kf2 Nxf1)",
+    "explanationEn": "Driving the king forward after the bishop sacrifice lets White trap it and capture the rook. (Bxh2+ Kxh2 Ng4+ Kg3 Qd6+ f4 exf3+ Kxf3 Nh2+ Kf2 Nxf1)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (B) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing B-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Bxh2+ وتابع بالتضحية Bxh2+!! وصولاً إلى h5.",
-    "hint2En": "Start with Bxh2+, unleash Bxh2+!!, and finish with h5."
+    "hint2Ar": "ابدأ بالنقلة Bxh2+!! وأكمل التسلسل حتى Nxf1.",
+    "hint2En": "Start with Bxh2+!! and play through Nxf1."
   },
   {
     "id": "greek-gift-lib-classical-mate",
@@ -1311,7 +1331,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "greek_gift",
     "sacrificedPiece": "B",
-    "fen": "r1b2rk1/pp3ppp/2n1p3/3pP3/3P4/3B1N2/PP3PPP/R2Q1RK1 w - - 0 1",
+    "fen": "r1bq1rk1/pp3ppp/2n1p3/3pP3/3P4/3B1N2/PP3PPP/R2Q1RK1 w - - 0 1",
     "solution": [
       "Bxh7+",
       "Kxh7",
@@ -1330,13 +1350,13 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Qxg7#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+6.8",
-    "explanationAr": "التضحية النموذجية بـ Bxh7+!! تجرد الملك من حراسه، يتبعها الحصان بـ Ng5+ والوزير على جناح الملك لتفكيك الدفاع بالكامل.",
-    "explanationEn": "The textbook Greek Gift Bxh7+!! rips open the kingside shelter for Ng5+ and decisive heavy-piece invasion.",
+    "evalLabel": "#8",
+    "explanationAr": "هدية الإغريق الكلاسيكية تتطور عبر مطاردة متواصلة للملك الهارب حتى كش مات مكتمل على g7#. (Bxh7+ Kxh7 Ng5+ Kg8 Qh5 Re8 Qxf7+ Kh8 Qh5+ Kg8 Qh7+ Kf8 Qh8+ Ke7 Qxg7#)",
+    "explanationEn": "The classic Greek Gift sacrifice hunts the fleeing king across the board until Qxg7# checkmates. (Bxh7+ Kxh7 Ng5+ Kg8 Qh5 Re8 Qxf7+ Kh8 Qh5+ Kg8 Qh7+ Kf8 Qh8+ Ke7 Qxg7#)",
     "hint1Ar": "المربع h7 محمي فقط بالملك ولا يوجد مدافع على f6.",
     "hint1En": "Black lacks a defensive knight on f6—strike h7 immediately.",
-    "hint2Ar": "اضرب h7 بالفيل (Bxh7+!!) ثم اقفز بالحصان إلى g5+.",
-    "hint2En": "Play Bxh7+!! followed by Ng5+."
+    "hint2Ar": "ابدأ بالنقلة Bxh7+!! وأكمل التسلسل حتى Qxg7#.",
+    "hint2En": "Start with Bxh7+!! and play through Qxg7#."
   },
   {
     "id": "greek-gift-lib-classical-mate-blk",
@@ -1350,7 +1370,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "greek_gift",
     "sacrificedPiece": "B",
-    "fen": "r2q1rk1/pp3ppp/3b1n2/3p4/3Pp3/2N1P3/PP3PPP/R1B2RK1 b - - 0 1",
+    "fen": "r2q1rk1/pp3ppp/3b1n2/3p4/3Pp3/2N1P3/PP3PPP/R1BQ1RK1 b - - 0 1",
     "solution": [
       "Bxh2+",
       "Kxh2",
@@ -1369,13 +1389,13 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Qxg2#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-6.8",
-    "explanationAr": "تضحية عبقرية حاسمة (Bxh2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Bxh2+ Kxh2 Ng4+ Kg1 Qh4 Re1 Qxf2+ Kh1 Qh4+ Kg1 Qh2+ Kf1 Qh1+ Ke2 Qxg2#) بنجاح.",
-    "explanationEn": "The decisive sacrifice Bxh2+!! shatters the opponent’s defense and forces the winning continuation (Bxh2+ Kxh2 Ng4+ Kg1 Qh4 Re1 Qxf2+ Kh1 Qh4+ Kg1 Qh2+ Kf1 Qh1+ Ke2 Qxg2#).",
+    "evalLabel": "#8",
+    "explanationAr": "هدية الإغريق الكلاسيكية تتطور عبر مطاردة متواصلة للملك الهارب حتى كش مات مكتمل على g7#. (Bxh2+ Kxh2 Ng4+ Kg1 Qh4 Re1 Qxf2+ Kh1 Qh4+ Kg1 Qh2+ Kf1 Qh1+ Ke2 Qxg2#)",
+    "explanationEn": "The classic Greek Gift sacrifice hunts the fleeing king across the board until Qxg7# checkmates. (Bxh2+ Kxh2 Ng4+ Kg1 Qh4 Re1 Qxf2+ Kh1 Qh4+ Kg1 Qh2+ Kf1 Qh1+ Ke2 Qxg2#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (B) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing B-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Bxh2+ وتابع بالتضحية Bxh2+!! وصولاً إلى Qxg2#.",
-    "hint2En": "Start with Bxh2+, unleash Bxh2+!!, and finish with Qxg2#."
+    "hint2Ar": "ابدأ بالنقلة Bxh2+!! وأكمل التسلسل حتى Qxg2#.",
+    "hint2En": "Start with Bxh2+!! and play through Qxg2#."
   },
   {
     "id": "greek-gift-lib-quick-qh5-finish",
@@ -1395,16 +1415,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kxh7",
       "Ng5+",
       "Kg8",
-      "Qh5"
+      "Qh5",
+      "g6",
+      "Qh7#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+6.8",
-    "explanationAr": "التضحية النموذجية بـ Bxh7+!! تجرد الملك من حراسه، يتبعها الحصان بـ Ng5+ والوزير على جناح الملك لتفكيك الدفاع بالكامل.",
-    "explanationEn": "The textbook Greek Gift Bxh7+!! rips open the kingside shelter for Ng5+ and decisive heavy-piece invasion.",
+    "evalLabel": "#4",
+    "explanationAr": "تضحية الفيل الكلاسيكية على h7 تفتح الخط أمام الحصان والوزير لكش مات سريع على h7#. (Bxh7+ Kxh7 Ng5+ Kg8 Qh5 g6 Qh7#)",
+    "explanationEn": "The bishop sacrifice on h7 clears the attack for Ng5+, Qh5, and a quick checkmate on h7#. (Bxh7+ Kxh7 Ng5+ Kg8 Qh5 g6 Qh7#)",
     "hint1Ar": "المربع h7 محمي فقط بالملك ولا يوجد مدافع على f6.",
     "hint1En": "Black lacks a defensive knight on f6—strike h7 immediately.",
-    "hint2Ar": "اضرب h7 بالفيل (Bxh7+!!) ثم اقفز بالحصان إلى g5+.",
-    "hint2En": "Play Bxh7+!! followed by Ng5+."
+    "hint2Ar": "ابدأ بالنقلة Bxh7+!! وأكمل التسلسل حتى Qh7#.",
+    "hint2En": "Start with Bxh7+!! and play through Qh7#."
   },
   {
     "id": "greek-gift-lib-quick-qh5-finish-blk",
@@ -1424,16 +1446,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kxh2",
       "Ng4+",
       "Kg1",
-      "Qh4"
+      "Qh4",
+      "g3",
+      "Qh2#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-6.8",
-    "explanationAr": "تضحية عبقرية حاسمة (Bxh2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Bxh2+ Kxh2 Ng4+ Kg1 Qh4) بنجاح.",
-    "explanationEn": "The decisive sacrifice Bxh2+!! shatters the opponent’s defense and forces the winning continuation (Bxh2+ Kxh2 Ng4+ Kg1 Qh4).",
+    "evalLabel": "#4",
+    "explanationAr": "تضحية الفيل الكلاسيكية على h7 تفتح الخط أمام الحصان والوزير لكش مات سريع على h7#. (Bxh2+ Kxh2 Ng4+ Kg1 Qh4 g3 Qh2#)",
+    "explanationEn": "The bishop sacrifice on h7 clears the attack for Ng5+, Qh5, and a quick checkmate on h7#. (Bxh2+ Kxh2 Ng4+ Kg1 Qh4 g3 Qh2#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (B) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing B-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Bxh2+ وتابع بالتضحية Bxh2+!! وصولاً إلى Qh4.",
-    "hint2En": "Start with Bxh2+, unleash Bxh2+!!, and finish with Qh4."
+    "hint2Ar": "ابدأ بالنقلة Bxh2+!! وأكمل التسلسل حتى Qh2#.",
+    "hint2En": "Start with Bxh2+!! and play through Qh2#."
   },
   {
     "id": "windmill-lib-qd7-blk",
@@ -1447,7 +1471,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "5kr1/5p1p/2b5/8/8/8/3Q1PPP/5RK1 b - - 0 1",
+    "fen": "5kr1/5p1p/2b5/8/3Q4/8/5PP1/6K1 b - - 0 1",
     "solution": [
       "Rxg2+",
       "Kh1",
@@ -1455,16 +1479,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kg1",
       "Rg2+",
       "Kh1",
-      "Rxd2+"
+      "Rg4+",
+      "Kh2",
+      "Rxd4"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-9.5",
-    "explanationAr": "تضحية عبقرية حاسمة (Rxg2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rxd2+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Rxg2+!! shatters the opponent’s defense and forces the winning continuation (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rxd2+).",
+    "evalLabel": "+11.0",
+    "explanationAr": "طاحونة الكش المكشوف بالرخ والفيل تحصد بيادق الصف السابع وتنتهي باقتناص الوزير بالكامل. (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rg4+ Kh2 Rxd4)",
+    "explanationEn": "The rook-and-bishop windmill sweeps the 7th rank before capturing the enemy queen cleanly. (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rg4+ Kh2 Rxd4)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (R) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing R-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Rxg2+ وتابع بالتضحية Rxg2+!! وصولاً إلى Rxd2+.",
-    "hint2En": "Start with Rxg2+, unleash Rxg2+!!, and finish with Rxd2+."
+    "hint2Ar": "ابدأ بالنقلة Rxg2+!! وأكمل التسلسل حتى Rxd4.",
+    "hint2En": "Start with Rxg2+!! and play through Rxd4."
   },
   {
     "id": "windmill-lib-qd7-qw",
@@ -1478,7 +1504,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "1kr5/ppp1q3/8/8/8/5B2/P1P5/1RK5 w - - 0 1",
+    "fen": "1k6/1pp5/8/4q3/8/5B2/P1P5/1RK5 w - - 0 1",
     "solution": [
       "Rxb7+",
       "Ka8",
@@ -1486,16 +1512,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kb8",
       "Rb7+",
       "Ka8",
-      "Rxe7+"
+      "Rb5+",
+      "Ka7",
+      "Rxe5"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+9.5",
-    "explanationAr": "تضحية عبقرية حاسمة (Rxb7+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rxe7+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Rxb7+!! shatters the opponent’s defense and forces the winning continuation (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rxe7+).",
+    "evalLabel": "+11.0",
+    "explanationAr": "طاحونة الكش المكشوف بالرخ والفيل تحصد بيادق الصف السابع وتنتهي باقتناص الوزير بالكامل. (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rb5+ Ka7 Rxe5)",
+    "explanationEn": "The rook-and-bishop windmill sweeps the 7th rank before capturing the enemy queen cleanly. (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rb5+ Ka7 Rxe5)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (R) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing R-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Rxb7+ وتابع بالتضحية Rxb7+!! وصولاً إلى Rxe7+.",
-    "hint2En": "Start with Rxb7+, unleash Rxb7+!!, and finish with Rxe7+."
+    "hint2Ar": "ابدأ بالنقلة Rxb7+!! وأكمل التسلسل حتى Rxe5.",
+    "hint2En": "Start with Rxb7+!! and play through Rxe5."
   },
   {
     "id": "windmill-lib-qd7-qb",
@@ -1509,7 +1537,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "1rk5/p1p5/5b2/8/8/8/PPP1Q3/1KR5 b - - 0 1",
+    "fen": "1rk5/p1p5/5b2/8/4Q3/8/1PP5/1K6 b - - 0 1",
     "solution": [
       "Rxb2+",
       "Ka1",
@@ -1517,16 +1545,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kb1",
       "Rb2+",
       "Ka1",
-      "Rxe2+"
+      "Rb4+",
+      "Ka2",
+      "Rxe4"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-9.5",
-    "explanationAr": "تضحية عبقرية حاسمة (Rxb2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rxe2+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Rxb2+!! shatters the opponent’s defense and forces the winning continuation (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rxe2+).",
+    "evalLabel": "+11.0",
+    "explanationAr": "طاحونة الكش المكشوف بالرخ والفيل تحصد بيادق الصف السابع وتنتهي باقتناص الوزير بالكامل. (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rb4+ Ka2 Rxe4)",
+    "explanationEn": "The rook-and-bishop windmill sweeps the 7th rank before capturing the enemy queen cleanly. (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rb4+ Ka2 Rxe4)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (R) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing R-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Rxb2+ وتابع بالتضحية Rxb2+!! وصولاً إلى Rxe2+.",
-    "hint2En": "Start with Rxb2+, unleash Rxb2+!!, and finish with Rxe2+."
+    "hint2Ar": "ابدأ بالنقلة Rxb2+!! وأكمل التسلسل حتى Rxe4.",
+    "hint2En": "Start with Rxb2+!! and play through Rxe4."
   },
   {
     "id": "windmill-lib-qe7",
@@ -1540,7 +1570,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "5rk1/4qppp/8/8/8/2B5/5P1P/5KR1 w - - 0 1",
+    "fen": "5rk1/5pp1/4q3/8/8/2B5/5P1P/5KR1 w - - 0 1",
     "solution": [
       "Rxg7+",
       "Kh8",
@@ -1548,16 +1578,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kg8",
       "Rg7+",
       "Kh8",
-      "Rxe7+"
+      "Rg6+",
+      "Kh7",
+      "Rxe6"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+9.5",
-    "explanationAr": "تضحية الرخ على g7 تفتح كشاً مكشوفاً دورياً مع الفيل، لحصد القطع من الصف السابع واقتناص الوزير في النهاية.",
-    "explanationEn": "Rxg7+!! starts an unstoppable discovered-check windmill along the 7th rank, culminating in winning Black’s queen.",
+    "evalLabel": "+11.0",
+    "explanationAr": "بعد تضحية الرخ والبدء بطاحونة الكش المكشوف، يقتنص الرخ الوزير ويدخل نهاية رابحة. (Rxg7+ Kh8 Rxf7+ Kg8 Rg7+ Kh8 Rg6+ Kh7 Rxe6)",
+    "explanationEn": "After launching the discovered-check windmill, the rook captures the enemy queen with a winning position. (Rxg7+ Kh8 Rxf7+ Kg8 Rg7+ Kh8 Rg6+ Kh7 Rxe6)",
     "hint1Ar": "الفيل على الوتر الطويل يجعل كل حركة للرخ كشاً مكشوفاً.",
     "hint1En": "Your long-diagonal bishop powers a lethal discovered check.",
-    "hint2Ar": "ابدأ بـ Rxg7+ ثم احصد الصف السابع وصولاً لـ Rxe7+.",
-    "hint2En": "Play Rxg7+, sweep f7, and capture the queen with Rxe7+."
+    "hint2Ar": "ابدأ بالنقلة Rxg7+!! وأكمل التسلسل حتى Rxe6.",
+    "hint2En": "Start with Rxg7+!! and play through Rxe6."
   },
   {
     "id": "windmill-lib-qe7-blk",
@@ -1571,7 +1603,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "5kr1/5p1p/2b5/8/8/8/4QPPP/5RK1 b - - 0 1",
+    "fen": "5kr1/5p1p/2b5/8/8/4Q3/5PP1/5RK1 b - - 0 1",
     "solution": [
       "Rxg2+",
       "Kh1",
@@ -1579,16 +1611,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kg1",
       "Rg2+",
       "Kh1",
-      "Rxe2+"
+      "Rg3+",
+      "Kh2",
+      "Rxe3"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-9.5",
-    "explanationAr": "تضحية عبقرية حاسمة (Rxg2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rxe2+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Rxg2+!! shatters the opponent’s defense and forces the winning continuation (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rxe2+).",
+    "evalLabel": "+11.0",
+    "explanationAr": "بعد تضحية الرخ والبدء بطاحونة الكش المكشوف، يقتنص الرخ الوزير ويدخل نهاية رابحة. (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rg3+ Kh2 Rxe3)",
+    "explanationEn": "After launching the discovered-check windmill, the rook captures the enemy queen with a winning position. (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rg3+ Kh2 Rxe3)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (R) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing R-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Rxg2+ وتابع بالتضحية Rxg2+!! وصولاً إلى Rxe2+.",
-    "hint2En": "Start with Rxg2+, unleash Rxg2+!!, and finish with Rxe2+."
+    "hint2Ar": "ابدأ بالنقلة Rxg2+!! وأكمل التسلسل حتى Rxe3.",
+    "hint2En": "Start with Rxg2+!! and play through Rxe3."
   },
   {
     "id": "windmill-lib-qe7-qw",
@@ -1602,7 +1636,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "1kr5/pppq4/8/8/8/5B2/P1P5/1RK5 w - - 0 1",
+    "fen": "1kr5/1pp5/3q4/8/8/5B2/P1P5/1RK5 w - - 0 1",
     "solution": [
       "Rxb7+",
       "Ka8",
@@ -1610,16 +1644,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kb8",
       "Rb7+",
       "Ka8",
-      "Rxd7+"
+      "Rb6+",
+      "Ka7",
+      "Rxd6"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+9.5",
-    "explanationAr": "تضحية عبقرية حاسمة (Rxb7+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rxd7+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Rxb7+!! shatters the opponent’s defense and forces the winning continuation (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rxd7+).",
+    "evalLabel": "+11.0",
+    "explanationAr": "بعد تضحية الرخ والبدء بطاحونة الكش المكشوف، يقتنص الرخ الوزير ويدخل نهاية رابحة. (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rb6+ Ka7 Rxd6)",
+    "explanationEn": "After launching the discovered-check windmill, the rook captures the enemy queen with a winning position. (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rb6+ Ka7 Rxd6)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (R) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing R-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Rxb7+ وتابع بالتضحية Rxb7+!! وصولاً إلى Rxd7+.",
-    "hint2En": "Start with Rxb7+, unleash Rxb7+!!, and finish with Rxd7+."
+    "hint2Ar": "ابدأ بالنقلة Rxb7+!! وأكمل التسلسل حتى Rxd6.",
+    "hint2En": "Start with Rxb7+!! and play through Rxd6."
   },
   {
     "id": "windmill-lib-qe7-qb",
@@ -1633,7 +1669,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "1rk5/p1p5/5b2/8/8/8/PPPQ4/1KR5 b - - 0 1",
+    "fen": "1rk5/p1p5/5b2/8/8/3Q4/1PP5/1KR5 b - - 0 1",
     "solution": [
       "Rxb2+",
       "Ka1",
@@ -1641,16 +1677,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kb1",
       "Rb2+",
       "Ka1",
-      "Rxd2+"
+      "Rb3+",
+      "Ka2",
+      "Rxd3"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-9.5",
-    "explanationAr": "تضحية عبقرية حاسمة (Rxb2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rxd2+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Rxb2+!! shatters the opponent’s defense and forces the winning continuation (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rxd2+).",
+    "evalLabel": "+11.0",
+    "explanationAr": "بعد تضحية الرخ والبدء بطاحونة الكش المكشوف، يقتنص الرخ الوزير ويدخل نهاية رابحة. (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rb3+ Ka2 Rxd3)",
+    "explanationEn": "After launching the discovered-check windmill, the rook captures the enemy queen with a winning position. (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rb3+ Ka2 Rxd3)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (R) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing R-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Rxb2+ وتابع بالتضحية Rxb2+!! وصولاً إلى Rxd2+.",
-    "hint2En": "Start with Rxb2+, unleash Rxb2+!!, and finish with Rxd2+."
+    "hint2Ar": "ابدأ بالنقلة Rxb2+!! وأكمل التسلسل حتى Rxd3.",
+    "hint2En": "Start with Rxb2+!! and play through Rxd3."
   },
   {
     "id": "windmill-lib-qc7",
@@ -1664,7 +1702,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "5rk1/2q2ppp/8/8/8/2B5/5P1P/5KR1 w - - 0 1",
+    "fen": "5rk1/5pp1/8/2q5/8/2B5/5P1P/5KR1 w - - 0 1",
     "solution": [
       "Rxg7+",
       "Kh8",
@@ -1672,16 +1710,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kg8",
       "Rg7+",
       "Kh8",
-      "Rxc7+"
+      "Rg5+",
+      "Kh7",
+      "Rxc5"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+9.5",
-    "explanationAr": "تضحية الرخ على g7 تفتح كشاً مكشوفاً دورياً مع الفيل، لحصد القطع من الصف السابع واقتناص الوزير في النهاية.",
-    "explanationEn": "Rxg7+!! starts an unstoppable discovered-check windmill along the 7th rank, culminating in winning Black’s queen.",
+    "evalLabel": "+11.0",
+    "explanationAr": "طاحونة كشّات متتالية تجرد الملك من درعه وتنتهي بالتقاط الوزير في الوسط. (Rxg7+ Kh8 Rxf7+ Kg8 Rg7+ Kh8 Rg5+ Kh7 Rxc5)",
+    "explanationEn": "The relentless windmill clears the kingside shield and finishes by capturing the exposed queen. (Rxg7+ Kh8 Rxf7+ Kg8 Rg7+ Kh8 Rg5+ Kh7 Rxc5)",
     "hint1Ar": "الفيل على الوتر الطويل يجعل كل حركة للرخ كشاً مكشوفاً.",
     "hint1En": "Your long-diagonal bishop powers a lethal discovered check.",
-    "hint2Ar": "ابدأ بـ Rxg7+ ثم احصد الصف السابع وصولاً لـ Rxc7+.",
-    "hint2En": "Play Rxg7+, sweep f7, and capture the queen with Rxc7+."
+    "hint2Ar": "ابدأ بالنقلة Rxg7+!! وأكمل التسلسل حتى Rxc5.",
+    "hint2En": "Start with Rxg7+!! and play through Rxc5."
   },
   {
     "id": "windmill-lib-qc7-blk",
@@ -1695,7 +1735,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "5kr1/5p1p/2b5/8/8/8/2Q2PPP/5RK1 b - - 0 1",
+    "fen": "5kr1/5p1p/2b5/8/2Q5/8/5PP1/5RK1 b - - 0 1",
     "solution": [
       "Rxg2+",
       "Kh1",
@@ -1703,16 +1743,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kg1",
       "Rg2+",
       "Kh1",
-      "Rxc2+"
+      "Rg4+",
+      "Kh2",
+      "Rxc4"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-9.5",
-    "explanationAr": "تضحية عبقرية حاسمة (Rxg2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rxc2+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Rxg2+!! shatters the opponent’s defense and forces the winning continuation (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rxc2+).",
+    "evalLabel": "+11.0",
+    "explanationAr": "طاحونة كشّات متتالية تجرد الملك من درعه وتنتهي بالتقاط الوزير في الوسط. (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rg4+ Kh2 Rxc4)",
+    "explanationEn": "The relentless windmill clears the kingside shield and finishes by capturing the exposed queen. (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rg4+ Kh2 Rxc4)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (R) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing R-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Rxg2+ وتابع بالتضحية Rxg2+!! وصولاً إلى Rxc2+.",
-    "hint2En": "Start with Rxg2+, unleash Rxg2+!!, and finish with Rxc2+."
+    "hint2Ar": "ابدأ بالنقلة Rxg2+!! وأكمل التسلسل حتى Rxc4.",
+    "hint2En": "Start with Rxg2+!! and play through Rxc4."
   },
   {
     "id": "windmill-lib-qc7-qw",
@@ -1726,7 +1768,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "1kr5/ppp2q2/8/8/8/5B2/P1P5/1RK5 w - - 0 1",
+    "fen": "1kr5/1pp5/8/5q2/8/5B2/P1P5/1RK5 w - - 0 1",
     "solution": [
       "Rxb7+",
       "Ka8",
@@ -1734,16 +1776,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kb8",
       "Rb7+",
       "Ka8",
-      "Rxf7+"
+      "Rb5+",
+      "Ka7",
+      "Rxf5"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+9.5",
-    "explanationAr": "تضحية عبقرية حاسمة (Rxb7+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rxf7+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Rxb7+!! shatters the opponent’s defense and forces the winning continuation (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rxf7+).",
+    "evalLabel": "+11.0",
+    "explanationAr": "طاحونة كشّات متتالية تجرد الملك من درعه وتنتهي بالتقاط الوزير في الوسط. (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rb5+ Ka7 Rxf5)",
+    "explanationEn": "The relentless windmill clears the kingside shield and finishes by capturing the exposed queen. (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rb5+ Ka7 Rxf5)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (R) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing R-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Rxb7+ وتابع بالتضحية Rxb7+!! وصولاً إلى Rxf7+.",
-    "hint2En": "Start with Rxb7+, unleash Rxb7+!!, and finish with Rxf7+."
+    "hint2Ar": "ابدأ بالنقلة Rxb7+!! وأكمل التسلسل حتى Rxf5.",
+    "hint2En": "Start with Rxb7+!! and play through Rxf5."
   },
   {
     "id": "windmill-lib-qc7-qb",
@@ -1757,7 +1801,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "1rk5/p1p5/5b2/8/8/8/PPP2Q2/1KR5 b - - 0 1",
+    "fen": "1rk5/p1p5/5b2/8/5Q2/8/1PP5/1KR5 b - - 0 1",
     "solution": [
       "Rxb2+",
       "Ka1",
@@ -1765,16 +1809,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kb1",
       "Rb2+",
       "Ka1",
-      "Rxf2+"
+      "Rb4+",
+      "Ka2",
+      "Rxf4"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-9.5",
-    "explanationAr": "تضحية عبقرية حاسمة (Rxb2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rxf2+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Rxb2+!! shatters the opponent’s defense and forces the winning continuation (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rxf2+).",
+    "evalLabel": "+11.0",
+    "explanationAr": "طاحونة كشّات متتالية تجرد الملك من درعه وتنتهي بالتقاط الوزير في الوسط. (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rb4+ Ka2 Rxf4)",
+    "explanationEn": "The relentless windmill clears the kingside shield and finishes by capturing the exposed queen. (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rb4+ Ka2 Rxf4)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (R) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing R-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Rxb2+ وتابع بالتضحية Rxb2+!! وصولاً إلى Rxf2+.",
-    "hint2En": "Start with Rxb2+, unleash Rxb2+!!, and finish with Rxf2+."
+    "hint2Ar": "ابدأ بالنقلة Rxb2+!! وأكمل التسلسل حتى Rxf4.",
+    "hint2En": "Start with Rxb2+!! and play through Rxf4."
   },
   {
     "id": "windmill-lib-qb7",
@@ -1788,7 +1834,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "master",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "5rk1/1q3ppp/8/8/8/2B5/5P1P/5KR1 w - - 0 1",
+    "fen": "5rk1/5pp1/1q6/8/8/2B5/5P1P/5KR1 w - - 0 1",
     "solution": [
       "Rxg7+",
       "Kh8",
@@ -1796,16 +1842,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kg8",
       "Rg7+",
       "Kh8",
-      "Rxb7+"
+      "Rg6+",
+      "Kh7",
+      "Rxb6"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+9.5",
-    "explanationAr": "تضحية الرخ على g7 تفتح كشاً مكشوفاً دورياً مع الفيل، لحصد القطع من الصف السابع واقتناص الوزير في النهاية.",
-    "explanationEn": "Rxg7+!! starts an unstoppable discovered-check windmill along the 7th rank, culminating in winning Black’s queen.",
+    "evalLabel": "+11.0",
+    "explanationAr": "استغلال القطر الطويل بطاحونة كش مكشوف تحصد البيادق وتلتهم الوزير نظيفاً. (Rxg7+ Kh8 Rxf7+ Kg8 Rg7+ Kh8 Rg6+ Kh7 Rxb6)",
+    "explanationEn": "A textbook windmill along the long diagonal picks off pawns before winning the queen cleanly. (Rxg7+ Kh8 Rxf7+ Kg8 Rg7+ Kh8 Rg6+ Kh7 Rxb6)",
     "hint1Ar": "الفيل على الوتر الطويل يجعل كل حركة للرخ كشاً مكشوفاً.",
     "hint1En": "Your long-diagonal bishop powers a lethal discovered check.",
-    "hint2Ar": "ابدأ بـ Rxg7+ ثم احصد الصف السابع وصولاً لـ Rxb7+.",
-    "hint2En": "Play Rxg7+, sweep f7, and capture the queen with Rxb7+."
+    "hint2Ar": "ابدأ بالنقلة Rxg7+!! وأكمل التسلسل حتى Rxb6.",
+    "hint2En": "Start with Rxg7+!! and play through Rxb6."
   },
   {
     "id": "windmill-lib-qb7-blk",
@@ -1819,7 +1867,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "master",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "5kr1/5p1p/2b5/8/8/8/1Q3PPP/5RK1 b - - 0 1",
+    "fen": "5kr1/5p1p/2b5/8/8/1Q6/5PP1/5RK1 b - - 0 1",
     "solution": [
       "Rxg2+",
       "Kh1",
@@ -1827,16 +1875,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kg1",
       "Rg2+",
       "Kh1",
-      "Rxb2+"
+      "Rg3+",
+      "Kh2",
+      "Rxb3"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-9.5",
-    "explanationAr": "تضحية عبقرية حاسمة (Rxg2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rxb2+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Rxg2+!! shatters the opponent’s defense and forces the winning continuation (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rxb2+).",
+    "evalLabel": "+11.0",
+    "explanationAr": "استغلال القطر الطويل بطاحونة كش مكشوف تحصد البيادق وتلتهم الوزير نظيفاً. (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rg3+ Kh2 Rxb3)",
+    "explanationEn": "A textbook windmill along the long diagonal picks off pawns before winning the queen cleanly. (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rg3+ Kh2 Rxb3)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (R) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing R-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Rxg2+ وتابع بالتضحية Rxg2+!! وصولاً إلى Rxb2+.",
-    "hint2En": "Start with Rxg2+, unleash Rxg2+!!, and finish with Rxb2+."
+    "hint2Ar": "ابدأ بالنقلة Rxg2+!! وأكمل التسلسل حتى Rxb3.",
+    "hint2En": "Start with Rxg2+!! and play through Rxb3."
   },
   {
     "id": "windmill-lib-qb7-qw",
@@ -1850,7 +1900,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "master",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "1kr5/ppp3q1/8/8/8/5B2/P1P5/1RK5 w - - 0 1",
+    "fen": "1kr5/1pp5/6q1/8/8/5B2/P1P5/1RK5 w - - 0 1",
     "solution": [
       "Rxb7+",
       "Ka8",
@@ -1858,16 +1908,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kb8",
       "Rb7+",
       "Ka8",
-      "Rxg7+"
+      "Rb6+",
+      "Ka7",
+      "Rxg6"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+9.5",
-    "explanationAr": "تضحية عبقرية حاسمة (Rxb7+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rxg7+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Rxb7+!! shatters the opponent’s defense and forces the winning continuation (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rxg7+).",
+    "evalLabel": "+11.0",
+    "explanationAr": "استغلال القطر الطويل بطاحونة كش مكشوف تحصد البيادق وتلتهم الوزير نظيفاً. (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rb6+ Ka7 Rxg6)",
+    "explanationEn": "A textbook windmill along the long diagonal picks off pawns before winning the queen cleanly. (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rb6+ Ka7 Rxg6)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (R) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing R-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Rxb7+ وتابع بالتضحية Rxb7+!! وصولاً إلى Rxg7+.",
-    "hint2En": "Start with Rxb7+, unleash Rxb7+!!, and finish with Rxg7+."
+    "hint2Ar": "ابدأ بالنقلة Rxb7+!! وأكمل التسلسل حتى Rxg6.",
+    "hint2En": "Start with Rxb7+!! and play through Rxg6."
   },
   {
     "id": "windmill-lib-qb7-qb",
@@ -1881,7 +1933,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "master",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "1rk5/p1p5/5b2/8/8/8/PPP3Q1/1KR5 b - - 0 1",
+    "fen": "1rk5/p1p5/5b2/8/8/6Q1/1PP5/1KR5 b - - 0 1",
     "solution": [
       "Rxb2+",
       "Ka1",
@@ -1889,16 +1941,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kb1",
       "Rb2+",
       "Ka1",
-      "Rxg2+"
+      "Rb3+",
+      "Ka2",
+      "Rxg3"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-9.5",
-    "explanationAr": "تضحية عبقرية حاسمة (Rxb2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rxg2+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Rxb2+!! shatters the opponent’s defense and forces the winning continuation (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rxg2+).",
+    "evalLabel": "+11.0",
+    "explanationAr": "استغلال القطر الطويل بطاحونة كش مكشوف تحصد البيادق وتلتهم الوزير نظيفاً. (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rb3+ Ka2 Rxg3)",
+    "explanationEn": "A textbook windmill along the long diagonal picks off pawns before winning the queen cleanly. (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rb3+ Ka2 Rxg3)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (R) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing R-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Rxb2+ وتابع بالتضحية Rxb2+!! وصولاً إلى Rxg2+.",
-    "hint2En": "Start with Rxb2+, unleash Rxb2+!!, and finish with Rxg2+."
+    "hint2Ar": "ابدأ بالنقلة Rxb2+!! وأكمل التسلسل حتى Rxg3.",
+    "hint2En": "Start with Rxb2+!! and play through Rxg3."
   },
   {
     "id": "windmill-lib-rook-sweep",
@@ -1912,7 +1966,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "master",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "2r2rk1/3q1ppp/p7/8/8/2B5/PP3P1P/4RKR1 w - - 0 1",
+    "fen": "6k1/2r2pp1/p7/3q4/8/2B5/PP3P1P/4RKR1 w - - 0 1",
     "solution": [
       "Rxg7+",
       "Kh8",
@@ -1920,16 +1974,22 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kg8",
       "Rg7+",
       "Kh8",
-      "Rxd7+"
+      "Rxc7+",
+      "Kg8",
+      "Rg7+",
+      "Kh8",
+      "Rg5+",
+      "Kh7",
+      "Rxd5"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+9.5",
-    "explanationAr": "تضحية الرخ على g7 تفتح كشاً مكشوفاً دورياً مع الفيل، لحصد القطع من الصف السابع واقتناص الوزير في النهاية.",
-    "explanationEn": "Rxg7+!! starts an unstoppable discovered-check windmill along the 7th rank, culminating in winning Black’s queen.",
+    "evalLabel": "+16.0",
+    "explanationAr": "تكنس طاحونة الرخ والفيل الصف السابع بالكامل بما فيه الرخ قبل انتزاع الوزير بتفوق ساحق. (Rxg7+ Kh8 Rxf7+ Kg8 Rg7+ Kh8 Rxc7+ Kg8 Rg7+ Kh8 Rg5+ Kh7 Rxd5)",
+    "explanationEn": "The windmill sweeps the entire 7th rank—including the enemy rook—before capturing the queen. (Rxg7+ Kh8 Rxf7+ Kg8 Rg7+ Kh8 Rxc7+ Kg8 Rg7+ Kh8 Rg5+ Kh7 Rxd5)",
     "hint1Ar": "الفيل على الوتر الطويل يجعل كل حركة للرخ كشاً مكشوفاً.",
     "hint1En": "Your long-diagonal bishop powers a lethal discovered check.",
-    "hint2Ar": "ابدأ بـ Rxg7+ ثم احصد الصف السابع وصولاً لـ Rxd7+.",
-    "hint2En": "Play Rxg7+, sweep f7, and capture the queen with Rxd7+."
+    "hint2Ar": "ابدأ بالنقلة Rxg7+!! وأكمل التسلسل حتى Rxd5.",
+    "hint2En": "Start with Rxg7+!! and play through Rxd5."
   },
   {
     "id": "windmill-lib-rook-sweep-blk",
@@ -1943,7 +2003,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "master",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "4rkr1/pp3p1p/2b5/8/8/P7/3Q1PPP/2R2RK1 b - - 0 1",
+    "fen": "4rkr1/pp3p1p/2b5/8/3Q4/P7/2R2PP1/6K1 b - - 0 1",
     "solution": [
       "Rxg2+",
       "Kh1",
@@ -1951,16 +2011,22 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kg1",
       "Rg2+",
       "Kh1",
-      "Rxd2+"
+      "Rxc2+",
+      "Kg1",
+      "Rg2+",
+      "Kh1",
+      "Rg4+",
+      "Kh2",
+      "Rxd4"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-9.5",
-    "explanationAr": "تضحية عبقرية حاسمة (Rxg2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rxd2+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Rxg2+!! shatters the opponent’s defense and forces the winning continuation (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rxd2+).",
+    "evalLabel": "+16.0",
+    "explanationAr": "تكنس طاحونة الرخ والفيل الصف السابع بالكامل بما فيه الرخ قبل انتزاع الوزير بتفوق ساحق. (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rxc2+ Kg1 Rg2+ Kh1 Rg4+ Kh2 Rxd4)",
+    "explanationEn": "The windmill sweeps the entire 7th rank—including the enemy rook—before capturing the queen. (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rxc2+ Kg1 Rg2+ Kh1 Rg4+ Kh2 Rxd4)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (R) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing R-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Rxg2+ وتابع بالتضحية Rxg2+!! وصولاً إلى Rxd2+.",
-    "hint2En": "Start with Rxg2+, unleash Rxg2+!!, and finish with Rxd2+."
+    "hint2Ar": "ابدأ بالنقلة Rxg2+!! وأكمل التسلسل حتى Rxd4.",
+    "hint2En": "Start with Rxg2+!! and play through Rxd4."
   },
   {
     "id": "windmill-lib-rook-sweep-qw",
@@ -1974,7 +2040,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "master",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "1kr2r2/ppp1q3/7p/8/8/5B2/P1P3PP/1RKR4 w - - 0 1",
+    "fen": "1k6/1pp2r2/7p/4q3/8/5B2/P1P3PP/1RKR4 w - - 0 1",
     "solution": [
       "Rxb7+",
       "Ka8",
@@ -1982,16 +2048,22 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kb8",
       "Rb7+",
       "Ka8",
-      "Rxe7+"
+      "Rxf7+",
+      "Kb8",
+      "Rb7+",
+      "Ka8",
+      "Rb5+",
+      "Ka7",
+      "Rxe5"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+9.5",
-    "explanationAr": "تضحية عبقرية حاسمة (Rxb7+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rxe7+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Rxb7+!! shatters the opponent’s defense and forces the winning continuation (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rxe7+).",
+    "evalLabel": "+16.0",
+    "explanationAr": "تكنس طاحونة الرخ والفيل الصف السابع بالكامل بما فيه الرخ قبل انتزاع الوزير بتفوق ساحق. (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rxf7+ Kb8 Rb7+ Ka8 Rb5+ Ka7 Rxe5)",
+    "explanationEn": "The windmill sweeps the entire 7th rank—including the enemy rook—before capturing the queen. (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rxf7+ Kb8 Rb7+ Ka8 Rb5+ Ka7 Rxe5)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (R) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing R-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Rxb7+ وتابع بالتضحية Rxb7+!! وصولاً إلى Rxe7+.",
-    "hint2En": "Start with Rxb7+, unleash Rxb7+!!, and finish with Rxe7+."
+    "hint2Ar": "ابدأ بالنقلة Rxb7+!! وأكمل التسلسل حتى Rxe5.",
+    "hint2En": "Start with Rxb7+!! and play through Rxe5."
   },
   {
     "id": "windmill-lib-rook-sweep-qb",
@@ -2005,7 +2077,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "master",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "1rkr4/p1p3pp/5b2/8/8/7P/PPP1Q3/1KR2R2 b - - 0 1",
+    "fen": "1rkr4/p1p3pp/5b2/8/4Q3/7P/1PP2R2/1K6 b - - 0 1",
     "solution": [
       "Rxb2+",
       "Ka1",
@@ -2013,16 +2085,22 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kb1",
       "Rb2+",
       "Ka1",
-      "Rxe2+"
+      "Rxf2+",
+      "Kb1",
+      "Rb2+",
+      "Ka1",
+      "Rb4+",
+      "Ka2",
+      "Rxe4"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-9.5",
-    "explanationAr": "تضحية عبقرية حاسمة (Rxb2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rxe2+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Rxb2+!! shatters the opponent’s defense and forces the winning continuation (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rxe2+).",
+    "evalLabel": "+16.0",
+    "explanationAr": "تكنس طاحونة الرخ والفيل الصف السابع بالكامل بما فيه الرخ قبل انتزاع الوزير بتفوق ساحق. (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rxf2+ Kb1 Rb2+ Ka1 Rb4+ Ka2 Rxe4)",
+    "explanationEn": "The windmill sweeps the entire 7th rank—including the enemy rook—before capturing the queen. (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rxf2+ Kb1 Rb2+ Ka1 Rb4+ Ka2 Rxe4)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (R) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing R-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Rxb2+ وتابع بالتضحية Rxb2+!! وصولاً إلى Rxe2+.",
-    "hint2En": "Start with Rxb2+, unleash Rxb2+!!, and finish with Rxe2+."
+    "hint2Ar": "ابدأ بالنقلة Rxb2+!! وأكمل التسلسل حتى Rxe4.",
+    "hint2En": "Start with Rxb2+!! and play through Rxe4."
   },
   {
     "id": "clearance-f7-1-blk",
@@ -2123,22 +2201,24 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "clearance",
     "sacrificedPiece": "B",
-    "fen": "2r2rk1/pp3ppp/1qn5/8/2B5/2N2Q2/PPP2PPP/4RRK1 w - - 0 1",
+    "fen": "2r2rk1/pp3ppp/1qn5/8/2B5/B1N2Q2/PPP2PPP/4RRK1 w - - 0 1",
     "solution": [
       "Bxf7+",
       "Rxf7",
       "Re8+",
       "Rf8",
-      "Rxf8#"
+      "Rxf8+",
+      "Rxf8",
+      "Qxf8#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "#3",
-    "explanationAr": "التضحية بالفيل على f7 تجبر الرخ على ترك حماية الصف الثامن، لينفذ الرخ الأبيض كش مات فورياً عبر العمود المفتوح e.",
-    "explanationEn": "Bxf7+!! lures Black’s rook away from defending e8, allowing Re8+ Rf8 Rxf8#.",
+    "evalLabel": "#4",
+    "explanationAr": "تضحية الفيل لإخلاء المسار ثم تصفية المدافعين على الصف الخلفي تقود إلى كش مات بالوزير. (Bxf7+ Rxf7 Re8+ Rf8 Rxf8+ Rxf8 Qxf8#)",
+    "explanationEn": "Sacrificing the bishop clears the path to eliminate every back-rank defender and deliver queen checkmate. (Bxf7+ Rxf7 Re8+ Rf8 Rxf8+ Rxf8 Qxf8#)",
     "hint1Ar": "الرخ المدافع على f8 يتحمل عبء حماية الصف الثامن بمفرده.",
     "hint1En": "Black’s f8-rook is overloaded guarding e8.",
-    "hint2Ar": "اضرب f7 بالفيل (Bxf7+!!) ثم اقتحم الصف الثامن بـ Re8+.",
-    "hint2En": "Play Bxf7+!!, then Re8+ and Rxf8#."
+    "hint2Ar": "ابدأ بالنقلة Bxf7+!! وأكمل التسلسل حتى Qxf8#.",
+    "hint2En": "Start with Bxf7+!! and play through Qxf8#."
   },
   {
     "id": "clearance-f7-2-blk",
@@ -2152,22 +2232,24 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "clearance",
     "sacrificedPiece": "B",
-    "fen": "4rrk1/ppp2ppp/2n2q2/2b5/8/1QN5/PP3PPP/2R2RK1 b - - 0 1",
+    "fen": "4rrk1/ppp2ppp/b1n2q2/2b5/8/1QN5/PP3PPP/2R2RK1 b - - 0 1",
     "solution": [
       "Bxf2+",
       "Rxf2",
       "Re1+",
       "Rf1",
-      "Rxf1#"
+      "Rxf1+",
+      "Rxf1",
+      "Qxf1#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "#3",
-    "explanationAr": "تضحية عبقرية حاسمة (Bxf2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Bxf2+ Rxf2 Re1+ Rf1 Rxf1#) بنجاح.",
-    "explanationEn": "The decisive sacrifice Bxf2+!! shatters the opponent’s defense and forces the winning continuation (Bxf2+ Rxf2 Re1+ Rf1 Rxf1#).",
+    "evalLabel": "#4",
+    "explanationAr": "تضحية الفيل لإخلاء المسار ثم تصفية المدافعين على الصف الخلفي تقود إلى كش مات بالوزير. (Bxf2+ Rxf2 Re1+ Rf1 Rxf1+ Rxf1 Qxf1#)",
+    "explanationEn": "Sacrificing the bishop clears the path to eliminate every back-rank defender and deliver queen checkmate. (Bxf2+ Rxf2 Re1+ Rf1 Rxf1+ Rxf1 Qxf1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (B) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing B-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Bxf2+ وتابع بالتضحية Bxf2+!! وصولاً إلى Rxf1#.",
-    "hint2En": "Start with Bxf2+, unleash Bxf2+!!, and finish with Rxf1#."
+    "hint2Ar": "ابدأ بالنقلة Bxf2+!! وأكمل التسلسل حتى Qxf1#.",
+    "hint2En": "Start with Bxf2+!! and play through Qxf1#."
   },
   {
     "id": "clearance-f7-2-qw",
@@ -2181,22 +2263,24 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "clearance",
     "sacrificedPiece": "B",
-    "fen": "1kr2r2/ppp3pp/5nq1/8/5B2/2Q2N2/PPP2PPP/1KRR4 w - - 0 1",
+    "fen": "1kr2r2/ppp3pp/5nq1/8/5B2/2Q2N1B/PPP2PPP/1KRR4 w - - 0 1",
     "solution": [
       "Bxc7+",
       "Rxc7",
       "Rd8+",
       "Rc8",
-      "Rxc8#"
+      "Rxc8+",
+      "Rxc8",
+      "Qxc8#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "#3",
-    "explanationAr": "تضحية عبقرية حاسمة (Bxc7+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Bxc7+ Rxc7 Rd8+ Rc8 Rxc8#) بنجاح.",
-    "explanationEn": "The decisive sacrifice Bxc7+!! shatters the opponent’s defense and forces the winning continuation (Bxc7+ Rxc7 Rd8+ Rc8 Rxc8#).",
+    "evalLabel": "#4",
+    "explanationAr": "تضحية الفيل لإخلاء المسار ثم تصفية المدافعين على الصف الخلفي تقود إلى كش مات بالوزير. (Bxc7+ Rxc7 Rd8+ Rc8 Rxc8+ Rxc8 Qxc8#)",
+    "explanationEn": "Sacrificing the bishop clears the path to eliminate every back-rank defender and deliver queen checkmate. (Bxc7+ Rxc7 Rd8+ Rc8 Rxc8+ Rxc8 Qxc8#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (B) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing B-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Bxc7+ وتابع بالتضحية Bxc7+!! وصولاً إلى Rxc8#.",
-    "hint2En": "Start with Bxc7+, unleash Bxc7+!!, and finish with Rxc8#."
+    "hint2Ar": "ابدأ بالنقلة Bxc7+!! وأكمل التسلسل حتى Qxc8#.",
+    "hint2En": "Start with Bxc7+!! and play through Qxc8#."
   },
   {
     "id": "clearance-f7-2-qb",
@@ -2210,22 +2294,24 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "clearance",
     "sacrificedPiece": "B",
-    "fen": "1krr4/ppp2ppp/2q2n2/5b2/8/5NQ1/PPP3PP/1KR2R2 b - - 0 1",
+    "fen": "1krr4/ppp2ppp/2q2n1b/5b2/8/5NQ1/PPP3PP/1KR2R2 b - - 0 1",
     "solution": [
       "Bxc2+",
       "Rxc2",
       "Rd1+",
       "Rc1",
-      "Rxc1#"
+      "Rxc1+",
+      "Rxc1",
+      "Qxc1#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "#3",
-    "explanationAr": "تضحية عبقرية حاسمة (Bxc2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Bxc2+ Rxc2 Rd1+ Rc1 Rxc1#) بنجاح.",
-    "explanationEn": "The decisive sacrifice Bxc2+!! shatters the opponent’s defense and forces the winning continuation (Bxc2+ Rxc2 Rd1+ Rc1 Rxc1#).",
+    "evalLabel": "#4",
+    "explanationAr": "تضحية الفيل لإخلاء المسار ثم تصفية المدافعين على الصف الخلفي تقود إلى كش مات بالوزير. (Bxc2+ Rxc2 Rd1+ Rc1 Rxc1+ Rxc1 Qxc1#)",
+    "explanationEn": "Sacrificing the bishop clears the path to eliminate every back-rank defender and deliver queen checkmate. (Bxc2+ Rxc2 Rd1+ Rc1 Rxc1+ Rxc1 Qxc1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (B) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing B-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Bxc2+ وتابع بالتضحية Bxc2+!! وصولاً إلى Rxc1#.",
-    "hint2En": "Start with Bxc2+, unleash Bxc2+!!, and finish with Rxc1#."
+    "hint2Ar": "ابدأ بالنقلة Bxc2+!! وأكمل التسلسل حتى Qxc1#.",
+    "hint2En": "Start with Bxc2+!! and play through Qxc1#."
   },
   {
     "id": "clearance-f7-3",
@@ -2239,22 +2325,24 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "clearance",
     "sacrificedPiece": "B",
-    "fen": "3r1rk1/pp3ppp/2nq4/8/2B5/8/PPP2PPP/4RRK1 w - - 0 1",
+    "fen": "3r1rk1/ppq2ppp/2n5/8/2B5/B4Q2/PPP2PPP/4RRK1 w - - 0 1",
     "solution": [
       "Bxf7+",
       "Rxf7",
       "Re8+",
       "Rf8",
-      "Rxf8#"
+      "Rxf8+",
+      "Rxf8",
+      "Qxf8#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "#3",
-    "explanationAr": "التضحية بالفيل على f7 تجبر الرخ على ترك حماية الصف الثامن، لينفذ الرخ الأبيض كش مات فورياً عبر العمود المفتوح e.",
-    "explanationEn": "Bxf7+!! lures Black’s rook away from defending e8, allowing Re8+ Rf8 Rxf8#.",
+    "evalLabel": "#4",
+    "explanationAr": "ضربة تكتيكية تخلي خط الاقتحام بالرخين ثم يختتم الوزير الهجمة بكش مات كامل على الصف الأخير. (Bxf7+ Rxf7 Re8+ Rf8 Rxf8+ Rxf8 Qxf8#)",
+    "explanationEn": "A forcing bishop clearance breaks the back rank open until the queen finishes with checkmate. (Bxf7+ Rxf7 Re8+ Rf8 Rxf8+ Rxf8 Qxf8#)",
     "hint1Ar": "الرخ المدافع على f8 يتحمل عبء حماية الصف الثامن بمفرده.",
     "hint1En": "Black’s f8-rook is overloaded guarding e8.",
-    "hint2Ar": "اضرب f7 بالفيل (Bxf7+!!) ثم اقتحم الصف الثامن بـ Re8+.",
-    "hint2En": "Play Bxf7+!!, then Re8+ and Rxf8#."
+    "hint2Ar": "ابدأ بالنقلة Bxf7+!! وأكمل التسلسل حتى Qxf8#.",
+    "hint2En": "Start with Bxf7+!! and play through Qxf8#."
   },
   {
     "id": "clearance-f7-3-blk",
@@ -2268,22 +2356,24 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "clearance",
     "sacrificedPiece": "B",
-    "fen": "4rrk1/ppp2ppp/8/2b5/8/2NQ4/PP3PPP/3R1RK1 b - - 0 1",
+    "fen": "4rrk1/ppp2ppp/b4q2/2b5/8/2N5/PPQ2PPP/3R1RK1 b - - 0 1",
     "solution": [
       "Bxf2+",
       "Rxf2",
       "Re1+",
       "Rf1",
-      "Rxf1#"
+      "Rxf1+",
+      "Rxf1",
+      "Qxf1#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "#3",
-    "explanationAr": "تضحية عبقرية حاسمة (Bxf2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Bxf2+ Rxf2 Re1+ Rf1 Rxf1#) بنجاح.",
-    "explanationEn": "The decisive sacrifice Bxf2+!! shatters the opponent’s defense and forces the winning continuation (Bxf2+ Rxf2 Re1+ Rf1 Rxf1#).",
+    "evalLabel": "#4",
+    "explanationAr": "ضربة تكتيكية تخلي خط الاقتحام بالرخين ثم يختتم الوزير الهجمة بكش مات كامل على الصف الأخير. (Bxf2+ Rxf2 Re1+ Rf1 Rxf1+ Rxf1 Qxf1#)",
+    "explanationEn": "A forcing bishop clearance breaks the back rank open until the queen finishes with checkmate. (Bxf2+ Rxf2 Re1+ Rf1 Rxf1+ Rxf1 Qxf1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (B) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing B-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Bxf2+ وتابع بالتضحية Bxf2+!! وصولاً إلى Rxf1#.",
-    "hint2En": "Start with Bxf2+, unleash Bxf2+!!, and finish with Rxf1#."
+    "hint2Ar": "ابدأ بالنقلة Bxf2+!! وأكمل التسلسل حتى Qxf1#.",
+    "hint2En": "Start with Bxf2+!! and play through Qxf1#."
   },
   {
     "id": "clearance-f7-3-qw",
@@ -2297,22 +2387,24 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "clearance",
     "sacrificedPiece": "B",
-    "fen": "1kr1r3/ppp3pp/4qn2/8/5B2/8/PPP2PPP/1KRR4 w - - 0 1",
+    "fen": "1kr1r3/ppp2qpp/5n2/8/5B2/2Q4B/PPP2PPP/1KRR4 w - - 0 1",
     "solution": [
       "Bxc7+",
       "Rxc7",
       "Rd8+",
       "Rc8",
-      "Rxc8#"
+      "Rxc8+",
+      "Rxc8",
+      "Qxc8#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "#3",
-    "explanationAr": "تضحية عبقرية حاسمة (Bxc7+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Bxc7+ Rxc7 Rd8+ Rc8 Rxc8#) بنجاح.",
-    "explanationEn": "The decisive sacrifice Bxc7+!! shatters the opponent’s defense and forces the winning continuation (Bxc7+ Rxc7 Rd8+ Rc8 Rxc8#).",
+    "evalLabel": "#4",
+    "explanationAr": "ضربة تكتيكية تخلي خط الاقتحام بالرخين ثم يختتم الوزير الهجمة بكش مات كامل على الصف الأخير. (Bxc7+ Rxc7 Rd8+ Rc8 Rxc8+ Rxc8 Qxc8#)",
+    "explanationEn": "A forcing bishop clearance breaks the back rank open until the queen finishes with checkmate. (Bxc7+ Rxc7 Rd8+ Rc8 Rxc8+ Rxc8 Qxc8#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (B) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing B-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Bxc7+ وتابع بالتضحية Bxc7+!! وصولاً إلى Rxc8#.",
-    "hint2En": "Start with Bxc7+, unleash Bxc7+!!, and finish with Rxc8#."
+    "hint2Ar": "ابدأ بالنقلة Bxc7+!! وأكمل التسلسل حتى Qxc8#.",
+    "hint2En": "Start with Bxc7+!! and play through Qxc8#."
   },
   {
     "id": "clearance-f7-3-qb",
@@ -2326,22 +2418,24 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "clearance",
     "sacrificedPiece": "B",
-    "fen": "1krr4/ppp2ppp/8/5b2/8/4QN2/PPP3PP/1KR1R3 b - - 0 1",
+    "fen": "1krr4/ppp2ppp/2q4b/5b2/8/5N2/PPP2QPP/1KR1R3 b - - 0 1",
     "solution": [
       "Bxc2+",
       "Rxc2",
       "Rd1+",
       "Rc1",
-      "Rxc1#"
+      "Rxc1+",
+      "Rxc1",
+      "Qxc1#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "#3",
-    "explanationAr": "تضحية عبقرية حاسمة (Bxc2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Bxc2+ Rxc2 Rd1+ Rc1 Rxc1#) بنجاح.",
-    "explanationEn": "The decisive sacrifice Bxc2+!! shatters the opponent’s defense and forces the winning continuation (Bxc2+ Rxc2 Rd1+ Rc1 Rxc1#).",
+    "evalLabel": "#4",
+    "explanationAr": "ضربة تكتيكية تخلي خط الاقتحام بالرخين ثم يختتم الوزير الهجمة بكش مات كامل على الصف الأخير. (Bxc2+ Rxc2 Rd1+ Rc1 Rxc1+ Rxc1 Qxc1#)",
+    "explanationEn": "A forcing bishop clearance breaks the back rank open until the queen finishes with checkmate. (Bxc2+ Rxc2 Rd1+ Rc1 Rxc1+ Rxc1 Qxc1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (B) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing B-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Bxc2+ وتابع بالتضحية Bxc2+!! وصولاً إلى Rxc1#.",
-    "hint2En": "Start with Bxc2+, unleash Bxc2+!!, and finish with Rxc1#."
+    "hint2Ar": "ابدأ بالنقلة Bxc2+!! وأكمل التسلسل حتى Qxc1#.",
+    "hint2En": "Start with Bxc2+!! and play through Qxc1#."
   },
   {
     "id": "clearance-f7-4",
@@ -2355,22 +2449,24 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "clearance",
     "sacrificedPiece": "B",
-    "fen": "r4rk1/1p1b1ppp/p1nq4/8/2B5/1P3Q2/P1P2PPP/4RRK1 w - - 0 1",
+    "fen": "r4rk1/1p1b1ppp/p1n5/q7/2B5/BP3Q2/P1P2PPP/4RRK1 w - - 0 1",
     "solution": [
       "Bxf7+",
       "Rxf7",
       "Re8+",
       "Rf8",
-      "Rxf8#"
+      "Rxf8+",
+      "Rxf8",
+      "Qxf8#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "#3",
-    "explanationAr": "التضحية بالفيل على f7 تجبر الرخ على ترك حماية الصف الثامن، لينفذ الرخ الأبيض كش مات فورياً عبر العمود المفتوح e.",
-    "explanationEn": "Bxf7+!! lures Black’s rook away from defending e8, allowing Re8+ Rf8 Rxf8#.",
+    "evalLabel": "#4",
+    "explanationAr": "تضحية الفيل تفكك دفاع الملك وتسحب الرخين ليدخل الوزير بمساندة الفيل ويعلن كش مات. (Bxf7+ Rxf7 Re8+ Rf8 Rxf8+ Rxf8 Qxf8#)",
+    "explanationEn": "The bishop sacrifice strips away the back-rank defenders so the queen delivers checkmate. (Bxf7+ Rxf7 Re8+ Rf8 Rxf8+ Rxf8 Qxf8#)",
     "hint1Ar": "الرخ المدافع على f8 يتحمل عبء حماية الصف الثامن بمفرده.",
     "hint1En": "Black’s f8-rook is overloaded guarding e8.",
-    "hint2Ar": "اضرب f7 بالفيل (Bxf7+!!) ثم اقتحم الصف الثامن بـ Re8+.",
-    "hint2En": "Play Bxf7+!!, then Re8+ and Rxf8#."
+    "hint2Ar": "ابدأ بالنقلة Bxf7+!! وأكمل التسلسل حتى Qxf8#.",
+    "hint2En": "Start with Bxf7+!! and play through Qxf8#."
   },
   {
     "id": "clearance-f7-4-blk",
@@ -2384,22 +2480,24 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "clearance",
     "sacrificedPiece": "B",
-    "fen": "4rrk1/p1p2ppp/1p3q2/2b5/8/P1NQ4/1P1B1PPP/R4RK1 b - - 0 1",
+    "fen": "4rrk1/p1p2ppp/bp3q2/2b5/Q7/P1N5/1P1B1PPP/R4RK1 b - - 0 1",
     "solution": [
       "Bxf2+",
       "Rxf2",
       "Re1+",
       "Rf1",
-      "Rxf1#"
+      "Rxf1+",
+      "Rxf1",
+      "Qxf1#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "#3",
-    "explanationAr": "تضحية عبقرية حاسمة (Bxf2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Bxf2+ Rxf2 Re1+ Rf1 Rxf1#) بنجاح.",
-    "explanationEn": "The decisive sacrifice Bxf2+!! shatters the opponent’s defense and forces the winning continuation (Bxf2+ Rxf2 Re1+ Rf1 Rxf1#).",
+    "evalLabel": "#4",
+    "explanationAr": "تضحية الفيل تفكك دفاع الملك وتسحب الرخين ليدخل الوزير بمساندة الفيل ويعلن كش مات. (Bxf2+ Rxf2 Re1+ Rf1 Rxf1+ Rxf1 Qxf1#)",
+    "explanationEn": "The bishop sacrifice strips away the back-rank defenders so the queen delivers checkmate. (Bxf2+ Rxf2 Re1+ Rf1 Rxf1+ Rxf1 Qxf1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (B) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing B-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Bxf2+ وتابع بالتضحية Bxf2+!! وصولاً إلى Rxf1#.",
-    "hint2En": "Start with Bxf2+, unleash Bxf2+!!, and finish with Rxf1#."
+    "hint2Ar": "ابدأ بالنقلة Bxf2+!! وأكمل التسلسل حتى Qxf1#.",
+    "hint2En": "Start with Bxf2+!! and play through Qxf1#."
   },
   {
     "id": "clearance-f7-4-qw",
@@ -2413,22 +2511,24 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "clearance",
     "sacrificedPiece": "B",
-    "fen": "1kr4r/ppp1b1p1/4qn1p/8/5B2/2Q3P1/PPP2P1P/1KRR4 w - - 0 1",
+    "fen": "1kr4r/ppp1b1p1/5n1p/7q/5B2/2Q3PB/PPP2P1P/1KRR4 w - - 0 1",
     "solution": [
       "Bxc7+",
       "Rxc7",
       "Rd8+",
       "Rc8",
-      "Rxc8#"
+      "Rxc8+",
+      "Rxc8",
+      "Qxc8#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "#3",
-    "explanationAr": "تضحية عبقرية حاسمة (Bxc7+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Bxc7+ Rxc7 Rd8+ Rc8 Rxc8#) بنجاح.",
-    "explanationEn": "The decisive sacrifice Bxc7+!! shatters the opponent’s defense and forces the winning continuation (Bxc7+ Rxc7 Rd8+ Rc8 Rxc8#).",
+    "evalLabel": "#4",
+    "explanationAr": "تضحية الفيل تفكك دفاع الملك وتسحب الرخين ليدخل الوزير بمساندة الفيل ويعلن كش مات. (Bxc7+ Rxc7 Rd8+ Rc8 Rxc8+ Rxc8 Qxc8#)",
+    "explanationEn": "The bishop sacrifice strips away the back-rank defenders so the queen delivers checkmate. (Bxc7+ Rxc7 Rd8+ Rc8 Rxc8+ Rxc8 Qxc8#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (B) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing B-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Bxc7+ وتابع بالتضحية Bxc7+!! وصولاً إلى Rxc8#.",
-    "hint2En": "Start with Bxc7+, unleash Bxc7+!!, and finish with Rxc8#."
+    "hint2Ar": "ابدأ بالنقلة Bxc7+!! وأكمل التسلسل حتى Qxc8#.",
+    "hint2En": "Start with Bxc7+!! and play through Qxc8#."
   },
   {
     "id": "clearance-f7-4-qb",
@@ -2442,22 +2542,24 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "clearance",
     "sacrificedPiece": "B",
-    "fen": "1krr4/ppp2p1p/2q3p1/5b2/8/4QN1P/PPP1B1P1/1KR4R b - - 0 1",
+    "fen": "1krr4/ppp2p1p/2q3pb/5b2/7Q/5N1P/PPP1B1P1/1KR4R b - - 0 1",
     "solution": [
       "Bxc2+",
       "Rxc2",
       "Rd1+",
       "Rc1",
-      "Rxc1#"
+      "Rxc1+",
+      "Rxc1",
+      "Qxc1#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "#3",
-    "explanationAr": "تضحية عبقرية حاسمة (Bxc2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Bxc2+ Rxc2 Rd1+ Rc1 Rxc1#) بنجاح.",
-    "explanationEn": "The decisive sacrifice Bxc2+!! shatters the opponent’s defense and forces the winning continuation (Bxc2+ Rxc2 Rd1+ Rc1 Rxc1#).",
+    "evalLabel": "#4",
+    "explanationAr": "تضحية الفيل تفكك دفاع الملك وتسحب الرخين ليدخل الوزير بمساندة الفيل ويعلن كش مات. (Bxc2+ Rxc2 Rd1+ Rc1 Rxc1+ Rxc1 Qxc1#)",
+    "explanationEn": "The bishop sacrifice strips away the back-rank defenders so the queen delivers checkmate. (Bxc2+ Rxc2 Rd1+ Rc1 Rxc1+ Rxc1 Qxc1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (B) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing B-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Bxc2+ وتابع بالتضحية Bxc2+!! وصولاً إلى Rxc1#.",
-    "hint2En": "Start with Bxc2+, unleash Bxc2+!!, and finish with Rxc1#."
+    "hint2Ar": "ابدأ بالنقلة Bxc2+!! وأكمل التسلسل حتى Qxc1#.",
+    "hint2En": "Start with Bxc2+!! and play through Qxc1#."
   },
   {
     "id": "clearance-f7-5",
@@ -2591,16 +2693,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "solution": [
       "Ne2+",
       "Rxe2",
-      "Qxc1+"
+      "Qxc1+",
+      "Re1",
+      "Qxe1#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-8.8",
-    "explanationAr": "تضحية عبقرية حاسمة (Ne2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Ne2+ Rxe2 Qxc1+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Ne2+!! shatters the opponent’s defense and forces the winning continuation (Ne2+ Rxe2 Qxc1+).",
+    "evalLabel": "#3",
+    "explanationAr": "تدخل الحصان يقطع ترابط الرخين في الصف الأخير ليقتحم الوزير وينفذ كش مات فورياً. (Ne2+ Rxe2 Qxc1+ Re1 Qxe1#)",
+    "explanationEn": "The knight interference severs the rook connection on the back rank, forcing checkmate. (Ne2+ Rxe2 Qxc1+ Re1 Qxe1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (N) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing N-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Ne2+ وتابع بالتضحية Ne2+!! وصولاً إلى Qxc1+.",
-    "hint2En": "Start with Ne2+, unleash Ne2+!!, and finish with Qxc1+."
+    "hint2Ar": "ابدأ بالنقلة Ne2+!! وأكمل التسلسل حتى Qxe1#.",
+    "hint2En": "Start with Ne2+!! and play through Qxe1#."
   },
   {
     "id": "knight-interfere-c8-1-qw",
@@ -2618,16 +2722,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "solution": [
       "Nd7+",
       "Rxd7",
-      "Qxf8+"
+      "Qxf8+",
+      "Rd8",
+      "Qxd8#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+8.8",
-    "explanationAr": "تضحية عبقرية حاسمة (Nd7+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Nd7+ Rxd7 Qxf8+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Nd7+!! shatters the opponent’s defense and forces the winning continuation (Nd7+ Rxd7 Qxf8+).",
+    "evalLabel": "#3",
+    "explanationAr": "تدخل الحصان يقطع ترابط الرخين في الصف الأخير ليقتحم الوزير وينفذ كش مات فورياً. (Nd7+ Rxd7 Qxf8+ Rd8 Qxd8#)",
+    "explanationEn": "The knight interference severs the rook connection on the back rank, forcing checkmate. (Nd7+ Rxd7 Qxf8+ Rd8 Qxd8#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (N) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing N-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Nd7+ وتابع بالتضحية Nd7+!! وصولاً إلى Qxf8+.",
-    "hint2En": "Start with Nd7+, unleash Nd7+!!, and finish with Qxf8+."
+    "hint2Ar": "ابدأ بالنقلة Nd7+!! وأكمل التسلسل حتى Qxd8#.",
+    "hint2En": "Start with Nd7+!! and play through Qxd8#."
   },
   {
     "id": "knight-interfere-c8-1-qb",
@@ -2645,16 +2751,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "solution": [
       "Nd2+",
       "Rxd2",
-      "Qxf1+"
+      "Qxf1+",
+      "Rd1",
+      "Qxd1#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-8.8",
-    "explanationAr": "تضحية عبقرية حاسمة (Nd2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Nd2+ Rxd2 Qxf1+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Nd2+!! shatters the opponent’s defense and forces the winning continuation (Nd2+ Rxd2 Qxf1+).",
+    "evalLabel": "#3",
+    "explanationAr": "تدخل الحصان يقطع ترابط الرخين في الصف الأخير ليقتحم الوزير وينفذ كش مات فورياً. (Nd2+ Rxd2 Qxf1+ Rd1 Qxd1#)",
+    "explanationEn": "The knight interference severs the rook connection on the back rank, forcing checkmate. (Nd2+ Rxd2 Qxf1+ Rd1 Qxd1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (N) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing N-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Nd2+ وتابع بالتضحية Nd2+!! وصولاً إلى Qxf1+.",
-    "hint2En": "Start with Nd2+, unleash Nd2+!!, and finish with Qxf1+."
+    "hint2Ar": "ابدأ بالنقلة Nd2+!! وأكمل التسلسل حتى Qxd1#.",
+    "hint2En": "Start with Nd2+!! and play through Qxd1#."
   },
   {
     "id": "knight-interfere-c8-2",
@@ -2672,16 +2780,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "solution": [
       "Ne7+",
       "Rxe7",
-      "Qxc8+"
+      "Qxc8+",
+      "Re8",
+      "Qxe8#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+8.8",
-    "explanationAr": "قفزة الحصان الوسطية (Ne7+!!) تقطع اتصال الرخين وتكسب رخاً صافياً أو كش مات بعد تشتيت الرخ من الصف الخلفي.",
-    "explanationEn": "Ne7+!! severs the connection between Black’s rooks and deflects the defender, letting Qxc8+ crash through.",
+    "evalLabel": "#3",
+    "explanationAr": "شوكة وتدخل الحصان تفكك الحماية المزدوجة على الصف الخلفي وتسمح بكش مات بالوزير. (Ne7+ Rxe7 Qxc8+ Re8 Qxe8#)",
+    "explanationEn": "A crisp knight interference disrupts the back-rank defense and sets up an immediate queen mate. (Ne7+ Rxe7 Qxc8+ Re8 Qxe8#)",
     "hint1Ar": "اقطع الاتصال بين رخَّي الصف الثامن عبر كش بالحصان.",
     "hint1En": "Sever the communication between Black’s two back-rank rooks.",
-    "hint2Ar": "اقفز بـ Ne7+!! ثم خذ الرخ بـ Qxc8+.",
-    "hint2En": "Play Ne7+!! followed by Qxc8+."
+    "hint2Ar": "ابدأ بالنقلة Ne7+!! وأكمل التسلسل حتى Qxe8#.",
+    "hint2En": "Start with Ne7+!! and play through Qxe8#."
   },
   {
     "id": "knight-interfere-c8-2-blk",
@@ -2699,16 +2809,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "solution": [
       "Ne2+",
       "Rxe2",
-      "Qxc1+"
+      "Qxc1+",
+      "Re1",
+      "Qxe1#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-8.8",
-    "explanationAr": "تضحية عبقرية حاسمة (Ne2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Ne2+ Rxe2 Qxc1+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Ne2+!! shatters the opponent’s defense and forces the winning continuation (Ne2+ Rxe2 Qxc1+).",
+    "evalLabel": "#3",
+    "explanationAr": "شوكة وتدخل الحصان تفكك الحماية المزدوجة على الصف الخلفي وتسمح بكش مات بالوزير. (Ne2+ Rxe2 Qxc1+ Re1 Qxe1#)",
+    "explanationEn": "A crisp knight interference disrupts the back-rank defense and sets up an immediate queen mate. (Ne2+ Rxe2 Qxc1+ Re1 Qxe1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (N) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing N-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Ne2+ وتابع بالتضحية Ne2+!! وصولاً إلى Qxc1+.",
-    "hint2En": "Start with Ne2+, unleash Ne2+!!, and finish with Qxc1+."
+    "hint2Ar": "ابدأ بالنقلة Ne2+!! وأكمل التسلسل حتى Qxe1#.",
+    "hint2En": "Start with Ne2+!! and play through Qxe1#."
   },
   {
     "id": "knight-interfere-c8-2-qw",
@@ -2726,16 +2838,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "solution": [
       "Nd7+",
       "Rxd7",
-      "Qxf8+"
+      "Qxf8+",
+      "Rd8",
+      "Qxd8#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+8.8",
-    "explanationAr": "تضحية عبقرية حاسمة (Nd7+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Nd7+ Rxd7 Qxf8+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Nd7+!! shatters the opponent’s defense and forces the winning continuation (Nd7+ Rxd7 Qxf8+).",
+    "evalLabel": "#3",
+    "explanationAr": "شوكة وتدخل الحصان تفكك الحماية المزدوجة على الصف الخلفي وتسمح بكش مات بالوزير. (Nd7+ Rxd7 Qxf8+ Rd8 Qxd8#)",
+    "explanationEn": "A crisp knight interference disrupts the back-rank defense and sets up an immediate queen mate. (Nd7+ Rxd7 Qxf8+ Rd8 Qxd8#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (N) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing N-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Nd7+ وتابع بالتضحية Nd7+!! وصولاً إلى Qxf8+.",
-    "hint2En": "Start with Nd7+, unleash Nd7+!!, and finish with Qxf8+."
+    "hint2Ar": "ابدأ بالنقلة Nd7+!! وأكمل التسلسل حتى Qxd8#.",
+    "hint2En": "Start with Nd7+!! and play through Qxd8#."
   },
   {
     "id": "knight-interfere-c8-2-qb",
@@ -2753,16 +2867,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "solution": [
       "Nd2+",
       "Rxd2",
-      "Qxf1+"
+      "Qxf1+",
+      "Rd1",
+      "Qxd1#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-8.8",
-    "explanationAr": "تضحية عبقرية حاسمة (Nd2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Nd2+ Rxd2 Qxf1+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Nd2+!! shatters the opponent’s defense and forces the winning continuation (Nd2+ Rxd2 Qxf1+).",
+    "evalLabel": "#3",
+    "explanationAr": "شوكة وتدخل الحصان تفكك الحماية المزدوجة على الصف الخلفي وتسمح بكش مات بالوزير. (Nd2+ Rxd2 Qxf1+ Rd1 Qxd1#)",
+    "explanationEn": "A crisp knight interference disrupts the back-rank defense and sets up an immediate queen mate. (Nd2+ Rxd2 Qxf1+ Rd1 Qxd1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (N) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing N-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Nd2+ وتابع بالتضحية Nd2+!! وصولاً إلى Qxf1+.",
-    "hint2En": "Start with Nd2+, unleash Nd2+!!, and finish with Qxf1+."
+    "hint2Ar": "ابدأ بالنقلة Nd2+!! وأكمل التسلسل حتى Qxd1#.",
+    "hint2En": "Start with Nd2+!! and play through Qxd1#."
   },
   {
     "id": "knight-interfere-c8-3",
@@ -2780,16 +2896,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "solution": [
       "Ne7+",
       "Rxe7",
-      "Qxc8+"
+      "Qxc8+",
+      "Re8",
+      "Qxe8#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+8.8",
-    "explanationAr": "قفزة الحصان الوسطية (Ne7+!!) تقطع اتصال الرخين وتكسب رخاً صافياً أو كش مات بعد تشتيت الرخ من الصف الخلفي.",
-    "explanationEn": "Ne7+!! severs the connection between Black’s rooks and deflects the defender, letting Qxc8+ crash through.",
+    "evalLabel": "#3",
+    "explanationAr": "تضحية الحصان تعزل الرخين وتفتح الطريق لاقتحام الوزير وإنهاء المباراة بكش مات. (Ne7+ Rxe7 Qxc8+ Re8 Qxe8#)",
+    "explanationEn": "Sacrificing the knight splits the defending rooks and clears the way for a decisive back-rank mate. (Ne7+ Rxe7 Qxc8+ Re8 Qxe8#)",
     "hint1Ar": "اقطع الاتصال بين رخَّي الصف الثامن عبر كش بالحصان.",
     "hint1En": "Sever the communication between Black’s two back-rank rooks.",
-    "hint2Ar": "اقفز بـ Ne7+!! ثم خذ الرخ بـ Qxc8+.",
-    "hint2En": "Play Ne7+!! followed by Qxc8+."
+    "hint2Ar": "ابدأ بالنقلة Ne7+!! وأكمل التسلسل حتى Qxe8#.",
+    "hint2En": "Start with Ne7+!! and play through Qxe8#."
   },
   {
     "id": "knight-interfere-c8-3-blk",
@@ -2807,16 +2925,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "solution": [
       "Ne2+",
       "Rxe2",
-      "Qxc1+"
+      "Qxc1+",
+      "Re1",
+      "Qxe1#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-8.8",
-    "explanationAr": "تضحية عبقرية حاسمة (Ne2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Ne2+ Rxe2 Qxc1+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Ne2+!! shatters the opponent’s defense and forces the winning continuation (Ne2+ Rxe2 Qxc1+).",
+    "evalLabel": "#3",
+    "explanationAr": "تضحية الحصان تعزل الرخين وتفتح الطريق لاقتحام الوزير وإنهاء المباراة بكش مات. (Ne2+ Rxe2 Qxc1+ Re1 Qxe1#)",
+    "explanationEn": "Sacrificing the knight splits the defending rooks and clears the way for a decisive back-rank mate. (Ne2+ Rxe2 Qxc1+ Re1 Qxe1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (N) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing N-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Ne2+ وتابع بالتضحية Ne2+!! وصولاً إلى Qxc1+.",
-    "hint2En": "Start with Ne2+, unleash Ne2+!!, and finish with Qxc1+."
+    "hint2Ar": "ابدأ بالنقلة Ne2+!! وأكمل التسلسل حتى Qxe1#.",
+    "hint2En": "Start with Ne2+!! and play through Qxe1#."
   },
   {
     "id": "knight-interfere-c8-3-qw",
@@ -2834,16 +2954,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "solution": [
       "Nd7+",
       "Rxd7",
-      "Qxf8+"
+      "Qxf8+",
+      "Rd8",
+      "Qxd8#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+8.8",
-    "explanationAr": "تضحية عبقرية حاسمة (Nd7+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Nd7+ Rxd7 Qxf8+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Nd7+!! shatters the opponent’s defense and forces the winning continuation (Nd7+ Rxd7 Qxf8+).",
+    "evalLabel": "#3",
+    "explanationAr": "تضحية الحصان تعزل الرخين وتفتح الطريق لاقتحام الوزير وإنهاء المباراة بكش مات. (Nd7+ Rxd7 Qxf8+ Rd8 Qxd8#)",
+    "explanationEn": "Sacrificing the knight splits the defending rooks and clears the way for a decisive back-rank mate. (Nd7+ Rxd7 Qxf8+ Rd8 Qxd8#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (N) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing N-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Nd7+ وتابع بالتضحية Nd7+!! وصولاً إلى Qxf8+.",
-    "hint2En": "Start with Nd7+, unleash Nd7+!!, and finish with Qxf8+."
+    "hint2Ar": "ابدأ بالنقلة Nd7+!! وأكمل التسلسل حتى Qxd8#.",
+    "hint2En": "Start with Nd7+!! and play through Qxd8#."
   },
   {
     "id": "knight-interfere-c8-3-qb",
@@ -2861,16 +2983,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "solution": [
       "Nd2+",
       "Rxd2",
-      "Qxf1+"
+      "Qxf1+",
+      "Rd1",
+      "Qxd1#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-8.8",
-    "explanationAr": "تضحية عبقرية حاسمة (Nd2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Nd2+ Rxd2 Qxf1+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Nd2+!! shatters the opponent’s defense and forces the winning continuation (Nd2+ Rxd2 Qxf1+).",
+    "evalLabel": "#3",
+    "explanationAr": "تضحية الحصان تعزل الرخين وتفتح الطريق لاقتحام الوزير وإنهاء المباراة بكش مات. (Nd2+ Rxd2 Qxf1+ Rd1 Qxd1#)",
+    "explanationEn": "Sacrificing the knight splits the defending rooks and clears the way for a decisive back-rank mate. (Nd2+ Rxd2 Qxf1+ Rd1 Qxd1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (N) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing N-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Nd2+ وتابع بالتضحية Nd2+!! وصولاً إلى Qxf1+.",
-    "hint2En": "Start with Nd2+, unleash Nd2+!!, and finish with Qxf1+."
+    "hint2Ar": "ابدأ بالنقلة Nd2+!! وأكمل التسلسل حتى Qxd1#.",
+    "hint2En": "Start with Nd2+!! and play through Qxd1#."
   },
   {
     "id": "royal-fork-decoy-d8-h8",
@@ -3400,16 +3524,20 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "fxg6",
       "h6",
       "gxh6",
-      "f6"
+      "f6",
+      "Kb7",
+      "f7",
+      "Kc7",
+      "f8=Q"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+9.0",
-    "explanationAr": "الاختراق الكلاسيكي لثلاثية البيادق: التضحية بالبيدق الأوسط تخلق بيدقاً سالكاً لا يمكن إيقافه قبل الوصول للترقية.",
-    "explanationEn": "The classic 3-vs-3 pawn breakthrough: sacrificing the center pawn forces an unstoppable passed pawn to queen.",
+    "evalLabel": "+6.0",
+    "explanationAr": "اختراق النهايات الثلاثي: التضحية ببيدقين تحرر البيدق الثالث حتى يتوج وزيراً. (g6 fxg6 h6 gxh6 f6 Kb7 f7 Kc7 f8=Q)",
+    "explanationEn": "The three-pawn breakthrough sacrifices two pawns so the third marches straight to queen promotion. (g6 fxg6 h6 gxh6 f6 Kb7 f7 Kc7 f8=Q)",
     "hint1Ar": "المربع الأوسط من ثلاثية البيادق هو مفتاح الاختراق.",
     "hint1En": "Push the middle pawn of your pawn trio to shatter the opposing chain.",
-    "hint2Ar": "ابدأ بـ g6!! ثم ادفع البيدق المعاكس لجهة الأخذ.",
-    "hint2En": "Play g6!!, then advance the pawn opposite to Black’s capture."
+    "hint2Ar": "ابدأ بالنقلة g6!! وأكمل التسلسل حتى f8=Q.",
+    "hint2En": "Start with g6!! and play through f8=Q."
   },
   {
     "id": "pawn-break-p-1-blk",
@@ -3429,16 +3557,20 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "fxg3",
       "h3",
       "gxh3",
-      "f3"
+      "f3",
+      "Kb2",
+      "f2",
+      "Kc2",
+      "f1=Q"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-9.0",
-    "explanationAr": "تضحية عبقرية حاسمة (g3!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (g3 fxg3 h3 gxh3 f3) بنجاح.",
-    "explanationEn": "The decisive sacrifice g3!! shatters the opponent’s defense and forces the winning continuation (g3 fxg3 h3 gxh3 f3).",
+    "evalLabel": "+6.0",
+    "explanationAr": "اختراق النهايات الثلاثي: التضحية ببيدقين تحرر البيدق الثالث حتى يتوج وزيراً. (g3 fxg3 h3 gxh3 f3 Kb2 f2 Kc2 f1=Q)",
+    "explanationEn": "The three-pawn breakthrough sacrifices two pawns so the third marches straight to queen promotion. (g3 fxg3 h3 gxh3 f3 Kb2 f2 Kc2 f1=Q)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (P) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing P-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة g3 وتابع بالتضحية g3!! وصولاً إلى f3.",
-    "hint2En": "Start with g3, unleash g3!!, and finish with f3."
+    "hint2Ar": "ابدأ بالنقلة g3!! وأكمل التسلسل حتى f1=Q.",
+    "hint2En": "Start with g3!! and play through f1=Q."
   },
   {
     "id": "pawn-break-p-1-qw",
@@ -3458,16 +3590,20 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "cxb6",
       "a6",
       "bxa6",
-      "c6"
+      "c6",
+      "Kg7",
+      "c7",
+      "Kf7",
+      "c8=Q"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+9.0",
-    "explanationAr": "تضحية عبقرية حاسمة (b6!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (b6 cxb6 a6 bxa6 c6) بنجاح.",
-    "explanationEn": "The decisive sacrifice b6!! shatters the opponent’s defense and forces the winning continuation (b6 cxb6 a6 bxa6 c6).",
+    "evalLabel": "+6.0",
+    "explanationAr": "اختراق النهايات الثلاثي: التضحية ببيدقين تحرر البيدق الثالث حتى يتوج وزيراً. (b6 cxb6 a6 bxa6 c6 Kg7 c7 Kf7 c8=Q)",
+    "explanationEn": "The three-pawn breakthrough sacrifices two pawns so the third marches straight to queen promotion. (b6 cxb6 a6 bxa6 c6 Kg7 c7 Kf7 c8=Q)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (P) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing P-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة b6 وتابع بالتضحية b6!! وصولاً إلى c6.",
-    "hint2En": "Start with b6, unleash b6!!, and finish with c6."
+    "hint2Ar": "ابدأ بالنقلة b6!! وأكمل التسلسل حتى c8=Q.",
+    "hint2En": "Start with b6!! and play through c8=Q."
   },
   {
     "id": "pawn-break-p-1-qb",
@@ -3487,16 +3623,20 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "cxb3",
       "a3",
       "bxa3",
-      "c3"
+      "c3",
+      "Kg2",
+      "c2",
+      "Kf2",
+      "c1=Q"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-9.0",
-    "explanationAr": "تضحية عبقرية حاسمة (b3!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (b3 cxb3 a3 bxa3 c3) بنجاح.",
-    "explanationEn": "The decisive sacrifice b3!! shatters the opponent’s defense and forces the winning continuation (b3 cxb3 a3 bxa3 c3).",
+    "evalLabel": "+6.0",
+    "explanationAr": "اختراق النهايات الثلاثي: التضحية ببيدقين تحرر البيدق الثالث حتى يتوج وزيراً. (b3 cxb3 a3 bxa3 c3 Kg2 c2 Kf2 c1=Q)",
+    "explanationEn": "The three-pawn breakthrough sacrifices two pawns so the third marches straight to queen promotion. (b3 cxb3 a3 bxa3 c3 Kg2 c2 Kf2 c1=Q)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (P) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing P-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة b3 وتابع بالتضحية b3!! وصولاً إلى c3.",
-    "hint2En": "Start with b3, unleash b3!!, and finish with c3."
+    "hint2Ar": "ابدأ بالنقلة b3!! وأكمل التسلسل حتى c1=Q.",
+    "hint2En": "Start with b3!! and play through c1=Q."
   },
   {
     "id": "pawn-break-p-2",
@@ -3510,22 +3650,26 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "intermediate",
     "theme": "clearance",
     "sacrificedPiece": "P",
-    "fen": "1k6/5ppp/8/5PPP/8/8/8/1K6 w - - 0 1",
+    "fen": "k7/5ppp/8/5PPP/8/8/8/1K6 w - - 0 1",
     "solution": [
       "g6",
       "hxg6",
       "f6",
       "gxf6",
-      "h6"
+      "h6",
+      "Kb7",
+      "h7",
+      "Kc7",
+      "h8=Q"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+9.0",
-    "explanationAr": "الاختراق الكلاسيكي لثلاثية البيادق: التضحية بالبيدق الأوسط تخلق بيدقاً سالكاً لا يمكن إيقافه قبل الوصول للترقية.",
-    "explanationEn": "The classic 3-vs-3 pawn breakthrough: sacrificing the center pawn forces an unstoppable passed pawn to queen.",
+    "evalLabel": "+6.0",
+    "explanationAr": "التضحية المزدوجة بالبيادق تشق الجدار وتضمن ترقية البيدق السالك إلى وزير. (g6 hxg6 f6 gxf6 h6 Kb7 h7 Kc7 h8=Q)",
+    "explanationEn": "Two decisive pawn sacrifices shatter the blockade and drive the passed pawn all the way to promotion. (g6 hxg6 f6 gxf6 h6 Kb7 h7 Kc7 h8=Q)",
     "hint1Ar": "المربع الأوسط من ثلاثية البيادق هو مفتاح الاختراق.",
     "hint1En": "Push the middle pawn of your pawn trio to shatter the opposing chain.",
-    "hint2Ar": "ابدأ بـ g6!! ثم ادفع البيدق المعاكس لجهة الأخذ.",
-    "hint2En": "Play g6!!, then advance the pawn opposite to Black’s capture."
+    "hint2Ar": "ابدأ بالنقلة g6!! وأكمل التسلسل حتى h8=Q.",
+    "hint2En": "Start with g6!! and play through h8=Q."
   },
   {
     "id": "pawn-break-p-2-blk",
@@ -3539,22 +3683,26 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "intermediate",
     "theme": "clearance",
     "sacrificedPiece": "P",
-    "fen": "1k6/8/8/8/5ppp/8/5PPP/1K6 b - - 0 1",
+    "fen": "1k6/8/8/8/5ppp/8/5PPP/K7 b - - 0 1",
     "solution": [
       "g3",
       "hxg3",
       "f3",
       "gxf3",
-      "h3"
+      "h3",
+      "Kb2",
+      "h2",
+      "Kc2",
+      "h1=Q"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-9.0",
-    "explanationAr": "تضحية عبقرية حاسمة (g3!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (g3 hxg3 f3 gxf3 h3) بنجاح.",
-    "explanationEn": "The decisive sacrifice g3!! shatters the opponent’s defense and forces the winning continuation (g3 hxg3 f3 gxf3 h3).",
+    "evalLabel": "+6.0",
+    "explanationAr": "التضحية المزدوجة بالبيادق تشق الجدار وتضمن ترقية البيدق السالك إلى وزير. (g3 hxg3 f3 gxf3 h3 Kb2 h2 Kc2 h1=Q)",
+    "explanationEn": "Two decisive pawn sacrifices shatter the blockade and drive the passed pawn all the way to promotion. (g3 hxg3 f3 gxf3 h3 Kb2 h2 Kc2 h1=Q)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (P) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing P-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة g3 وتابع بالتضحية g3!! وصولاً إلى h3.",
-    "hint2En": "Start with g3, unleash g3!!, and finish with h3."
+    "hint2Ar": "ابدأ بالنقلة g3!! وأكمل التسلسل حتى h1=Q.",
+    "hint2En": "Start with g3!! and play through h1=Q."
   },
   {
     "id": "pawn-break-p-2-qw",
@@ -3568,22 +3716,26 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "intermediate",
     "theme": "clearance",
     "sacrificedPiece": "P",
-    "fen": "6k1/ppp5/8/PPP5/8/8/8/6K1 w - - 0 1",
+    "fen": "7k/ppp5/8/PPP5/8/8/8/6K1 w - - 0 1",
     "solution": [
       "b6",
       "axb6",
       "c6",
       "bxc6",
-      "a6"
+      "a6",
+      "Kg7",
+      "a7",
+      "Kf7",
+      "a8=Q"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+9.0",
-    "explanationAr": "تضحية عبقرية حاسمة (b6!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (b6 axb6 c6 bxc6 a6) بنجاح.",
-    "explanationEn": "The decisive sacrifice b6!! shatters the opponent’s defense and forces the winning continuation (b6 axb6 c6 bxc6 a6).",
+    "evalLabel": "+6.0",
+    "explanationAr": "التضحية المزدوجة بالبيادق تشق الجدار وتضمن ترقية البيدق السالك إلى وزير. (b6 axb6 c6 bxc6 a6 Kg7 a7 Kf7 a8=Q)",
+    "explanationEn": "Two decisive pawn sacrifices shatter the blockade and drive the passed pawn all the way to promotion. (b6 axb6 c6 bxc6 a6 Kg7 a7 Kf7 a8=Q)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (P) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing P-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة b6 وتابع بالتضحية b6!! وصولاً إلى a6.",
-    "hint2En": "Start with b6, unleash b6!!, and finish with a6."
+    "hint2Ar": "ابدأ بالنقلة b6!! وأكمل التسلسل حتى a8=Q.",
+    "hint2En": "Start with b6!! and play through a8=Q."
   },
   {
     "id": "pawn-break-p-2-qb",
@@ -3597,22 +3749,26 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "intermediate",
     "theme": "clearance",
     "sacrificedPiece": "P",
-    "fen": "6k1/8/8/8/ppp5/8/PPP5/6K1 b - - 0 1",
+    "fen": "6k1/8/8/8/ppp5/8/PPP5/7K b - - 0 1",
     "solution": [
       "b3",
       "axb3",
       "c3",
       "bxc3",
-      "a3"
+      "a3",
+      "Kg2",
+      "a2",
+      "Kf2",
+      "a1=Q"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-9.0",
-    "explanationAr": "تضحية عبقرية حاسمة (b3!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (b3 axb3 c3 bxc3 a3) بنجاح.",
-    "explanationEn": "The decisive sacrifice b3!! shatters the opponent’s defense and forces the winning continuation (b3 axb3 c3 bxc3 a3).",
+    "evalLabel": "+6.0",
+    "explanationAr": "التضحية المزدوجة بالبيادق تشق الجدار وتضمن ترقية البيدق السالك إلى وزير. (b3 axb3 c3 bxc3 a3 Kg2 a2 Kf2 a1=Q)",
+    "explanationEn": "Two decisive pawn sacrifices shatter the blockade and drive the passed pawn all the way to promotion. (b3 axb3 c3 bxc3 a3 Kg2 a2 Kf2 a1=Q)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (P) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing P-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة b3 وتابع بالتضحية b3!! وصولاً إلى a3.",
-    "hint2En": "Start with b3, unleash b3!!, and finish with a3."
+    "hint2Ar": "ابدأ بالنقلة b3!! وأكمل التسلسل حتى a1=Q.",
+    "hint2En": "Start with b3!! and play through a1=Q."
   },
   {
     "id": "pawn-break-p-3",
@@ -3626,22 +3782,26 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "intermediate",
     "theme": "clearance",
     "sacrificedPiece": "P",
-    "fen": "k7/ppp5/8/PPP5/8/8/8/K7 w - - 0 1",
+    "fen": "7k/ppp5/8/PPP5/8/8/8/K7 w - - 0 1",
     "solution": [
       "b6",
       "cxb6",
       "a6",
       "bxa6",
-      "c6"
+      "c6",
+      "Kg7",
+      "c7",
+      "Kf7",
+      "c8=Q"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+9.0",
-    "explanationAr": "الاختراق الكلاسيكي لثلاثية البيادق: التضحية بالبيدق الأوسط تخلق بيدقاً سالكاً لا يمكن إيقافه قبل الوصول للترقية.",
-    "explanationEn": "The classic 3-vs-3 pawn breakthrough: sacrificing the center pawn forces an unstoppable passed pawn to queen.",
+    "evalLabel": "+6.0",
+    "explanationAr": "اختراق البيادق الكلاسيكي على الجناح يحطم المقاومة ويصل إلى ترقية الوزير الحاسمة. (b6 cxb6 a6 bxa6 c6 Kg7 c7 Kf7 c8=Q)",
+    "explanationEn": "Sacrificing two pawns on the wing unlocks a passed pawn that promotes cleanly to a queen. (b6 cxb6 a6 bxa6 c6 Kg7 c7 Kf7 c8=Q)",
     "hint1Ar": "المربع الأوسط من ثلاثية البيادق هو مفتاح الاختراق.",
     "hint1En": "Push the middle pawn of your pawn trio to shatter the opposing chain.",
-    "hint2Ar": "ابدأ بـ b6!! ثم ادفع البيدق المعاكس لجهة الأخذ.",
-    "hint2En": "Play b6!!, then advance the pawn opposite to Black’s capture."
+    "hint2Ar": "ابدأ بالنقلة b6!! وأكمل التسلسل حتى c8=Q.",
+    "hint2En": "Start with b6!! and play through c8=Q."
   },
   {
     "id": "pawn-break-p-3-blk",
@@ -3655,22 +3815,26 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "intermediate",
     "theme": "clearance",
     "sacrificedPiece": "P",
-    "fen": "k7/8/8/8/ppp5/8/PPP5/K7 b - - 0 1",
+    "fen": "k7/8/8/8/ppp5/8/PPP5/7K b - - 0 1",
     "solution": [
       "b3",
       "cxb3",
       "a3",
       "bxa3",
-      "c3"
+      "c3",
+      "Kg2",
+      "c2",
+      "Kf2",
+      "c1=Q"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-9.0",
-    "explanationAr": "تضحية عبقرية حاسمة (b3!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (b3 cxb3 a3 bxa3 c3) بنجاح.",
-    "explanationEn": "The decisive sacrifice b3!! shatters the opponent’s defense and forces the winning continuation (b3 cxb3 a3 bxa3 c3).",
+    "evalLabel": "+6.0",
+    "explanationAr": "اختراق البيادق الكلاسيكي على الجناح يحطم المقاومة ويصل إلى ترقية الوزير الحاسمة. (b3 cxb3 a3 bxa3 c3 Kg2 c2 Kf2 c1=Q)",
+    "explanationEn": "Sacrificing two pawns on the wing unlocks a passed pawn that promotes cleanly to a queen. (b3 cxb3 a3 bxa3 c3 Kg2 c2 Kf2 c1=Q)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (P) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing P-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة b3 وتابع بالتضحية b3!! وصولاً إلى c3.",
-    "hint2En": "Start with b3, unleash b3!!, and finish with c3."
+    "hint2Ar": "ابدأ بالنقلة b3!! وأكمل التسلسل حتى c1=Q.",
+    "hint2En": "Start with b3!! and play through c1=Q."
   },
   {
     "id": "pawn-break-p-3-qw",
@@ -3684,22 +3848,26 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "intermediate",
     "theme": "clearance",
     "sacrificedPiece": "P",
-    "fen": "7k/5ppp/8/5PPP/8/8/8/7K w - - 0 1",
+    "fen": "k7/5ppp/8/5PPP/8/8/8/7K w - - 0 1",
     "solution": [
       "g6",
       "fxg6",
       "h6",
       "gxh6",
-      "f6"
+      "f6",
+      "Kb7",
+      "f7",
+      "Kc7",
+      "f8=Q"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+9.0",
-    "explanationAr": "تضحية عبقرية حاسمة (g6!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (g6 fxg6 h6 gxh6 f6) بنجاح.",
-    "explanationEn": "The decisive sacrifice g6!! shatters the opponent’s defense and forces the winning continuation (g6 fxg6 h6 gxh6 f6).",
+    "evalLabel": "+6.0",
+    "explanationAr": "اختراق البيادق الكلاسيكي على الجناح يحطم المقاومة ويصل إلى ترقية الوزير الحاسمة. (g6 fxg6 h6 gxh6 f6 Kb7 f7 Kc7 f8=Q)",
+    "explanationEn": "Sacrificing two pawns on the wing unlocks a passed pawn that promotes cleanly to a queen. (g6 fxg6 h6 gxh6 f6 Kb7 f7 Kc7 f8=Q)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (P) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing P-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة g6 وتابع بالتضحية g6!! وصولاً إلى f6.",
-    "hint2En": "Start with g6, unleash g6!!, and finish with f6."
+    "hint2Ar": "ابدأ بالنقلة g6!! وأكمل التسلسل حتى f8=Q.",
+    "hint2En": "Start with g6!! and play through f8=Q."
   },
   {
     "id": "pawn-break-p-3-qb",
@@ -3713,22 +3881,26 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "intermediate",
     "theme": "clearance",
     "sacrificedPiece": "P",
-    "fen": "7k/8/8/8/5ppp/8/5PPP/7K b - - 0 1",
+    "fen": "7k/8/8/8/5ppp/8/5PPP/K7 b - - 0 1",
     "solution": [
       "g3",
       "fxg3",
       "h3",
       "gxh3",
-      "f3"
+      "f3",
+      "Kb2",
+      "f2",
+      "Kc2",
+      "f1=Q"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-9.0",
-    "explanationAr": "تضحية عبقرية حاسمة (g3!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (g3 fxg3 h3 gxh3 f3) بنجاح.",
-    "explanationEn": "The decisive sacrifice g3!! shatters the opponent’s defense and forces the winning continuation (g3 fxg3 h3 gxh3 f3).",
+    "evalLabel": "+6.0",
+    "explanationAr": "اختراق البيادق الكلاسيكي على الجناح يحطم المقاومة ويصل إلى ترقية الوزير الحاسمة. (g3 fxg3 h3 gxh3 f3 Kb2 f2 Kc2 f1=Q)",
+    "explanationEn": "Sacrificing two pawns on the wing unlocks a passed pawn that promotes cleanly to a queen. (g3 fxg3 h3 gxh3 f3 Kb2 f2 Kc2 f1=Q)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (P) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing P-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة g3 وتابع بالتضحية g3!! وصولاً إلى f3.",
-    "hint2En": "Start with g3, unleash g3!!, and finish with f3."
+    "hint2Ar": "ابدأ بالنقلة g3!! وأكمل التسلسل حتى f1=Q.",
+    "hint2En": "Start with g3!! and play through f1=Q."
   },
   {
     "id": "pawn-break-p-4",
@@ -3742,22 +3914,26 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "intermediate",
     "theme": "clearance",
     "sacrificedPiece": "P",
-    "fen": "2k5/5ppp/8/5PPP/8/8/2K5/8 w - - 0 1",
+    "fen": "k7/5ppp/8/5PPP/8/8/2K5/8 w - - 0 1",
     "solution": [
       "g6",
       "fxg6",
       "h6",
       "gxh6",
-      "f6"
+      "f6",
+      "Kb7",
+      "f7",
+      "Kc7",
+      "f8=Q"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+9.0",
-    "explanationAr": "الاختراق الكلاسيكي لثلاثية البيادق: التضحية بالبيدق الأوسط تخلق بيدقاً سالكاً لا يمكن إيقافه قبل الوصول للترقية.",
-    "explanationEn": "The classic 3-vs-3 pawn breakthrough: sacrificing the center pawn forces an unstoppable passed pawn to queen.",
+    "evalLabel": "+6.0",
+    "explanationAr": "مناورة التضحية بالبيادق تفكك جدار الخصم وتنتهي بترقية بيدق f إلى وزير. (g6 fxg6 h6 gxh6 f6 Kb7 f7 Kc7 f8=Q)",
+    "explanationEn": "A precise pawn breakthrough breaks through the enemy wall and promotes cleanly to a queen. (g6 fxg6 h6 gxh6 f6 Kb7 f7 Kc7 f8=Q)",
     "hint1Ar": "المربع الأوسط من ثلاثية البيادق هو مفتاح الاختراق.",
     "hint1En": "Push the middle pawn of your pawn trio to shatter the opposing chain.",
-    "hint2Ar": "ابدأ بـ g6!! ثم ادفع البيدق المعاكس لجهة الأخذ.",
-    "hint2En": "Play g6!!, then advance the pawn opposite to Black’s capture."
+    "hint2Ar": "ابدأ بالنقلة g6!! وأكمل التسلسل حتى f8=Q.",
+    "hint2En": "Start with g6!! and play through f8=Q."
   },
   {
     "id": "pawn-break-p-4-blk",
@@ -3771,22 +3947,26 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "intermediate",
     "theme": "clearance",
     "sacrificedPiece": "P",
-    "fen": "8/2k5/8/8/5ppp/8/5PPP/2K5 b - - 0 1",
+    "fen": "8/2k5/8/8/5ppp/8/5PPP/K7 b - - 0 1",
     "solution": [
       "g3",
       "fxg3",
       "h3",
       "gxh3",
-      "f3"
+      "f3",
+      "Kb2",
+      "f2",
+      "Kc2",
+      "f1=Q"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-9.0",
-    "explanationAr": "تضحية عبقرية حاسمة (g3!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (g3 fxg3 h3 gxh3 f3) بنجاح.",
-    "explanationEn": "The decisive sacrifice g3!! shatters the opponent’s defense and forces the winning continuation (g3 fxg3 h3 gxh3 f3).",
+    "evalLabel": "+6.0",
+    "explanationAr": "مناورة التضحية بالبيادق تفكك جدار الخصم وتنتهي بترقية بيدق f إلى وزير. (g3 fxg3 h3 gxh3 f3 Kb2 f2 Kc2 f1=Q)",
+    "explanationEn": "A precise pawn breakthrough breaks through the enemy wall and promotes cleanly to a queen. (g3 fxg3 h3 gxh3 f3 Kb2 f2 Kc2 f1=Q)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (P) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing P-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة g3 وتابع بالتضحية g3!! وصولاً إلى f3.",
-    "hint2En": "Start with g3, unleash g3!!, and finish with f3."
+    "hint2Ar": "ابدأ بالنقلة g3!! وأكمل التسلسل حتى f1=Q.",
+    "hint2En": "Start with g3!! and play through f1=Q."
   },
   {
     "id": "pawn-break-p-4-qw",
@@ -3800,22 +3980,26 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "intermediate",
     "theme": "clearance",
     "sacrificedPiece": "P",
-    "fen": "5k2/ppp5/8/PPP5/8/8/5K2/8 w - - 0 1",
+    "fen": "7k/ppp5/8/PPP5/8/8/5K2/8 w - - 0 1",
     "solution": [
       "b6",
       "cxb6",
       "a6",
       "bxa6",
-      "c6"
+      "c6",
+      "Kg7",
+      "c7",
+      "Kf7",
+      "c8=Q"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+9.0",
-    "explanationAr": "تضحية عبقرية حاسمة (b6!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (b6 cxb6 a6 bxa6 c6) بنجاح.",
-    "explanationEn": "The decisive sacrifice b6!! shatters the opponent’s defense and forces the winning continuation (b6 cxb6 a6 bxa6 c6).",
+    "evalLabel": "+6.0",
+    "explanationAr": "مناورة التضحية بالبيادق تفكك جدار الخصم وتنتهي بترقية بيدق f إلى وزير. (b6 cxb6 a6 bxa6 c6 Kg7 c7 Kf7 c8=Q)",
+    "explanationEn": "A precise pawn breakthrough breaks through the enemy wall and promotes cleanly to a queen. (b6 cxb6 a6 bxa6 c6 Kg7 c7 Kf7 c8=Q)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (P) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing P-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة b6 وتابع بالتضحية b6!! وصولاً إلى c6.",
-    "hint2En": "Start with b6, unleash b6!!, and finish with c6."
+    "hint2Ar": "ابدأ بالنقلة b6!! وأكمل التسلسل حتى c8=Q.",
+    "hint2En": "Start with b6!! and play through c8=Q."
   },
   {
     "id": "pawn-break-p-4-qb",
@@ -3829,22 +4013,26 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "intermediate",
     "theme": "clearance",
     "sacrificedPiece": "P",
-    "fen": "8/5k2/8/8/ppp5/8/PPP5/5K2 b - - 0 1",
+    "fen": "8/5k2/8/8/ppp5/8/PPP5/7K b - - 0 1",
     "solution": [
       "b3",
       "cxb3",
       "a3",
       "bxa3",
-      "c3"
+      "c3",
+      "Kg2",
+      "c2",
+      "Kf2",
+      "c1=Q"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-9.0",
-    "explanationAr": "تضحية عبقرية حاسمة (b3!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (b3 cxb3 a3 bxa3 c3) بنجاح.",
-    "explanationEn": "The decisive sacrifice b3!! shatters the opponent’s defense and forces the winning continuation (b3 cxb3 a3 bxa3 c3).",
+    "evalLabel": "+6.0",
+    "explanationAr": "مناورة التضحية بالبيادق تفكك جدار الخصم وتنتهي بترقية بيدق f إلى وزير. (b3 cxb3 a3 bxa3 c3 Kg2 c2 Kf2 c1=Q)",
+    "explanationEn": "A precise pawn breakthrough breaks through the enemy wall and promotes cleanly to a queen. (b3 cxb3 a3 bxa3 c3 Kg2 c2 Kf2 c1=Q)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (P) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing P-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة b3 وتابع بالتضحية b3!! وصولاً إلى c3.",
-    "hint2En": "Start with b3, unleash b3!!, and finish with c3."
+    "hint2Ar": "ابدأ بالنقلة b3!! وأكمل التسلسل حتى c1=Q.",
+    "hint2En": "Start with b3!! and play through c1=Q."
   },
   {
     "id": "dbl-deflect-c8-e8",
@@ -3970,18 +4158,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "solution": [
       "Qxe2",
       "Qxe2",
-      "Rd1+",
+      "Rxd1+",
       "Qf1",
       "Rxf1#"
     ],
     "brilliantMoveIndex": 0,
     "evalLabel": "#3",
-    "explanationAr": "تضحية عبقرية حاسمة (Qxe2!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Qxe2 Qxe2 Rd1+ Qf1 Rxf1#) بنجاح.",
-    "explanationEn": "The decisive sacrifice Qxe2!! shatters the opponent’s defense and forces the winning continuation (Qxe2 Qxe2 Rd1+ Qf1 Rxf1#).",
+    "explanationAr": "التضحية بالوزير تشتت الوزير المدافع عن الصف الخلفي، ليقتحم الرخ ويختتم بكش مات حتمي. (Qxe2 Qxe2 Rxd1+ Qf1 Rxf1#)",
+    "explanationEn": "The queen sacrifice deflects the defender off the back rank, forcing an unstoppable rook checkmate. (Qxe2 Qxe2 Rxd1+ Qf1 Rxf1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (Q) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing Q-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Qxe2 وتابع بالتضحية Qxe2!! وصولاً إلى Rxf1#.",
-    "hint2En": "Start with Qxe2, unleash Qxe2!!, and finish with Rxf1#."
+    "hint2Ar": "ابدأ بالنقلة Qxe2!! وأكمل التسلسل حتى Rxf1#.",
+    "hint2En": "Start with Qxe2!! and play through Rxf1#."
   },
   {
     "id": "dbl-deflect-dovetail-var-1-qw",
@@ -3999,18 +4187,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "solution": [
       "Qxd7",
       "Qxd7",
-      "Re8+",
+      "Rxe8+",
       "Qc8",
       "Rxc8#"
     ],
     "brilliantMoveIndex": 0,
     "evalLabel": "#3",
-    "explanationAr": "تضحية عبقرية حاسمة (Qxd7!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Qxd7 Qxd7 Re8+ Qc8 Rxc8#) بنجاح.",
-    "explanationEn": "The decisive sacrifice Qxd7!! shatters the opponent’s defense and forces the winning continuation (Qxd7 Qxd7 Re8+ Qc8 Rxc8#).",
+    "explanationAr": "التضحية بالوزير تشتت الوزير المدافع عن الصف الخلفي، ليقتحم الرخ ويختتم بكش مات حتمي. (Qxd7 Qxd7 Rxe8+ Qc8 Rxc8#)",
+    "explanationEn": "The queen sacrifice deflects the defender off the back rank, forcing an unstoppable rook checkmate. (Qxd7 Qxd7 Rxe8+ Qc8 Rxc8#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (Q) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing Q-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Qxd7 وتابع بالتضحية Qxd7!! وصولاً إلى Rxc8#.",
-    "hint2En": "Start with Qxd7, unleash Qxd7!!, and finish with Rxc8#."
+    "hint2Ar": "ابدأ بالنقلة Qxd7!! وأكمل التسلسل حتى Rxc8#.",
+    "hint2En": "Start with Qxd7!! and play through Rxc8#."
   },
   {
     "id": "dbl-deflect-dovetail-var-1-qb",
@@ -4028,18 +4216,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "solution": [
       "Qxd2",
       "Qxd2",
-      "Re1+",
+      "Rxe1+",
       "Qc1",
       "Rxc1#"
     ],
     "brilliantMoveIndex": 0,
     "evalLabel": "#3",
-    "explanationAr": "تضحية عبقرية حاسمة (Qxd2!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Qxd2 Qxd2 Re1+ Qc1 Rxc1#) بنجاح.",
-    "explanationEn": "The decisive sacrifice Qxd2!! shatters the opponent’s defense and forces the winning continuation (Qxd2 Qxd2 Re1+ Qc1 Rxc1#).",
+    "explanationAr": "التضحية بالوزير تشتت الوزير المدافع عن الصف الخلفي، ليقتحم الرخ ويختتم بكش مات حتمي. (Qxd2 Qxd2 Rxe1+ Qc1 Rxc1#)",
+    "explanationEn": "The queen sacrifice deflects the defender off the back rank, forcing an unstoppable rook checkmate. (Qxd2 Qxd2 Rxe1+ Qc1 Rxc1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (Q) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing Q-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Qxd2 وتابع بالتضحية Qxd2!! وصولاً إلى Rxc1#.",
-    "hint2En": "Start with Qxd2, unleash Qxd2!!, and finish with Rxc1#."
+    "hint2Ar": "ابدأ بالنقلة Qxd2!! وأكمل التسلسل حتى Rxc1#.",
+    "hint2En": "Start with Qxd2!! and play through Rxc1#."
   },
   {
     "id": "dbl-deflect-dovetail-var-2",
@@ -4057,18 +4245,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "solution": [
       "Qxe7",
       "Qxe7",
-      "Rd8+",
+      "Rxd8+",
       "Qf8",
       "Rxf8#"
     ],
     "brilliantMoveIndex": 0,
     "evalLabel": "#3",
-    "explanationAr": "التضحية الحاسمة بالوزير (Qxe7!!) تزيل المدافع الرئيسي عن الصف الخلفي لتنفذ الأرخاخ كش مات إجباري.",
-    "explanationEn": "Qxe7!! eliminates or deflects the back-rank defender, enabling a forced rook checkmate.",
+    "explanationAr": "التضحية بالوزير تشتت المدافع الرئيسي عن الصف الخلفي وتسمح بكش مات إجباري بالرخين والفيل. (Qxe7 Qxe7 Rxd8+ Qf8 Rxf8#)",
+    "explanationEn": "Sacrificing the queen overloads the defender and forces a crisp back-rank checkmate. (Qxe7 Qxe7 Rxd8+ Qf8 Rxf8#)",
     "hint1Ar": "قطعتا الخصم على الصف الخلفي مثقلتان بحماية بعضهما.",
     "hint1En": "Black’s back-rank pieces are overloaded.",
-    "hint2Ar": "ابدأ بتضحية الوزير (Qxe7!!) ثم اضرب بالرخ على الصف الثامن.",
-    "hint2En": "Play Qxe7!! and finish with the rook on the back rank."
+    "hint2Ar": "ابدأ بالنقلة Qxe7!! وأكمل التسلسل حتى Rxf8#.",
+    "hint2En": "Start with Qxe7!! and play through Rxf8#."
   },
   {
     "id": "dbl-deflect-dovetail-var-2-blk",
@@ -4086,18 +4274,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "solution": [
       "Qxe2",
       "Qxe2",
-      "Rd1+",
+      "Rxd1+",
       "Qf1",
       "Rxf1#"
     ],
     "brilliantMoveIndex": 0,
     "evalLabel": "#3",
-    "explanationAr": "تضحية عبقرية حاسمة (Qxe2!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Qxe2 Qxe2 Rd1+ Qf1 Rxf1#) بنجاح.",
-    "explanationEn": "The decisive sacrifice Qxe2!! shatters the opponent’s defense and forces the winning continuation (Qxe2 Qxe2 Rd1+ Qf1 Rxf1#).",
+    "explanationAr": "التضحية بالوزير تشتت المدافع الرئيسي عن الصف الخلفي وتسمح بكش مات إجباري بالرخين والفيل. (Qxe2 Qxe2 Rxd1+ Qf1 Rxf1#)",
+    "explanationEn": "Sacrificing the queen overloads the defender and forces a crisp back-rank checkmate. (Qxe2 Qxe2 Rxd1+ Qf1 Rxf1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (Q) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing Q-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Qxe2 وتابع بالتضحية Qxe2!! وصولاً إلى Rxf1#.",
-    "hint2En": "Start with Qxe2, unleash Qxe2!!, and finish with Rxf1#."
+    "hint2Ar": "ابدأ بالنقلة Qxe2!! وأكمل التسلسل حتى Rxf1#.",
+    "hint2En": "Start with Qxe2!! and play through Rxf1#."
   },
   {
     "id": "dbl-deflect-dovetail-var-2-qw",
@@ -4115,18 +4303,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "solution": [
       "Qxd7",
       "Qxd7",
-      "Re8+",
+      "Rxe8+",
       "Qc8",
       "Rxc8#"
     ],
     "brilliantMoveIndex": 0,
     "evalLabel": "#3",
-    "explanationAr": "تضحية عبقرية حاسمة (Qxd7!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Qxd7 Qxd7 Re8+ Qc8 Rxc8#) بنجاح.",
-    "explanationEn": "The decisive sacrifice Qxd7!! shatters the opponent’s defense and forces the winning continuation (Qxd7 Qxd7 Re8+ Qc8 Rxc8#).",
+    "explanationAr": "التضحية بالوزير تشتت المدافع الرئيسي عن الصف الخلفي وتسمح بكش مات إجباري بالرخين والفيل. (Qxd7 Qxd7 Rxe8+ Qc8 Rxc8#)",
+    "explanationEn": "Sacrificing the queen overloads the defender and forces a crisp back-rank checkmate. (Qxd7 Qxd7 Rxe8+ Qc8 Rxc8#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (Q) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing Q-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Qxd7 وتابع بالتضحية Qxd7!! وصولاً إلى Rxc8#.",
-    "hint2En": "Start with Qxd7, unleash Qxd7!!, and finish with Rxc8#."
+    "hint2Ar": "ابدأ بالنقلة Qxd7!! وأكمل التسلسل حتى Rxc8#.",
+    "hint2En": "Start with Qxd7!! and play through Rxc8#."
   },
   {
     "id": "dbl-deflect-dovetail-var-2-qb",
@@ -4144,18 +4332,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "solution": [
       "Qxd2",
       "Qxd2",
-      "Re1+",
+      "Rxe1+",
       "Qc1",
       "Rxc1#"
     ],
     "brilliantMoveIndex": 0,
     "evalLabel": "#3",
-    "explanationAr": "تضحية عبقرية حاسمة (Qxd2!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Qxd2 Qxd2 Re1+ Qc1 Rxc1#) بنجاح.",
-    "explanationEn": "The decisive sacrifice Qxd2!! shatters the opponent’s defense and forces the winning continuation (Qxd2 Qxd2 Re1+ Qc1 Rxc1#).",
+    "explanationAr": "التضحية بالوزير تشتت المدافع الرئيسي عن الصف الخلفي وتسمح بكش مات إجباري بالرخين والفيل. (Qxd2 Qxd2 Rxe1+ Qc1 Rxc1#)",
+    "explanationEn": "Sacrificing the queen overloads the defender and forces a crisp back-rank checkmate. (Qxd2 Qxd2 Rxe1+ Qc1 Rxc1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (Q) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing Q-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Qxd2 وتابع بالتضحية Qxd2!! وصولاً إلى Rxc1#.",
-    "hint2En": "Start with Qxd2, unleash Qxd2!!, and finish with Rxc1#."
+    "hint2Ar": "ابدأ بالنقلة Qxd2!! وأكمل التسلسل حتى Rxc1#.",
+    "hint2En": "Start with Qxd2!! and play through Rxc1#."
   },
   {
     "id": "knight-clear-nf6-clearance-mate",
@@ -4285,22 +4473,22 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "master",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "6k1/6r1/7q/8/3b4/8/5PPP/R4RK1 b - - 0 1",
+    "fen": "6k1/1b4r1/7q/8/8/8/5PPP/5RK1 b - - 0 1",
     "solution": [
       "Rxg2+",
-      "Kxg2",
-      "Qg5+",
       "Kh1",
-      "Qd5+"
+      "Rxh2+",
+      "Kg1",
+      "Rh1#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-5.5",
-    "explanationAr": "تضحية عبقرية حاسمة (Rxg2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Rxg2+ Kxg2 Qg5+ Kh1 Qd5+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Rxg2+!! shatters the opponent’s defense and forces the winning continuation (Rxg2+ Kxg2 Qg5+ Kh1 Qd5+).",
+    "evalLabel": "#3",
+    "explanationAr": "تضحية الرخ على g7 تفتح العمودين وتنهار الدفاعات بكش مات فوري بمساندة الفيل. (Rxg2+ Kh1 Rxh2+ Kg1 Rh1#)",
+    "explanationEn": "Rxg7+!! tears open the king’s fortress so Rxh7+ and Rh8# deliver an immediate checkmate. (Rxg2+ Kh1 Rxh2+ Kg1 Rh1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (R) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing R-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Rxg2+ وتابع بالتضحية Rxg2+!! وصولاً إلى Qd5+.",
-    "hint2En": "Start with Rxg2+, unleash Rxg2+!!, and finish with Qd5+."
+    "hint2Ar": "ابدأ بالنقلة Rxg2+!! وأكمل التسلسل حتى Rh1#.",
+    "hint2En": "Start with Rxg2+!! and play through Rh1#."
   },
   {
     "id": "rook-sac-g7-rxg7-2",
@@ -4314,22 +4502,22 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "master",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "2r2rk1/pp3ppp/8/3B4/8/7Q/PP4R1/6K1 w - - 0 1",
+    "fen": "2r2rk1/pp3ppp/8/8/8/7Q/PB4R1/6K1 w - - 0 1",
     "solution": [
       "Rxg7+",
-      "Kxg7",
-      "Qg4+",
       "Kh8",
-      "Qd4+"
+      "Rxh7+",
+      "Kg8",
+      "Rh8#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+5.5",
-    "explanationAr": "تضحية الرخ الجريئة (Rxg7+!!) تدمر الغطاء الدفاعي للملك وتفتح الطريق للوزير لاكتساح المربعات المكشوفة.",
-    "explanationEn": "Rxg7+!! rips open Black’s kingside pawn structure so the white queen invades with check.",
+    "evalLabel": "#3",
+    "explanationAr": "اختراق تكتيكي حاسم بالرخ والفيل يدمر قلعة الملك وينهي الموقف بكش مات في الزاوية. (Rxg7+ Kh8 Rxh7+ Kg8 Rh8#)",
+    "explanationEn": "Sacrificing the rook on g7 shatters the pawn shelter and forces a crisp corner checkmate. (Rxg7+ Kh8 Rxh7+ Kg8 Rh8#)",
     "hint1Ar": "بيدق g7 مثبت ويخفي ملكاً مكشوفاً خلفه.",
     "hint1En": "Target g7 immediately with your rook to expose the king.",
-    "hint2Ar": "اضرب g7 بالرخ (Rxg7+!!) ثم اهبط بالوزير على g4+ و d4+.",
-    "hint2En": "Play Rxg7+!! followed by Qg4+ and Qd4+."
+    "hint2Ar": "ابدأ بالنقلة Rxg7+!! وأكمل التسلسل حتى Rh8#.",
+    "hint2En": "Start with Rxg7+!! and play through Rh8#."
   },
   {
     "id": "rook-sac-g7-rxg7-2-blk",
@@ -4343,22 +4531,22 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "master",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "6k1/pp4r1/7q/8/3b4/8/PP3PPP/2R2RK1 b - - 0 1",
+    "fen": "6k1/pb4r1/7q/8/8/8/PP3PPP/2R2RK1 b - - 0 1",
     "solution": [
       "Rxg2+",
-      "Kxg2",
-      "Qg5+",
       "Kh1",
-      "Qd5+"
+      "Rxh2+",
+      "Kg1",
+      "Rh1#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-5.5",
-    "explanationAr": "تضحية عبقرية حاسمة (Rxg2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Rxg2+ Kxg2 Qg5+ Kh1 Qd5+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Rxg2+!! shatters the opponent’s defense and forces the winning continuation (Rxg2+ Kxg2 Qg5+ Kh1 Qd5+).",
+    "evalLabel": "#3",
+    "explanationAr": "اختراق تكتيكي حاسم بالرخ والفيل يدمر قلعة الملك وينهي الموقف بكش مات في الزاوية. (Rxg2+ Kh1 Rxh2+ Kg1 Rh1#)",
+    "explanationEn": "Sacrificing the rook on g7 shatters the pawn shelter and forces a crisp corner checkmate. (Rxg2+ Kh1 Rxh2+ Kg1 Rh1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (R) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing R-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Rxg2+ وتابع بالتضحية Rxg2+!! وصولاً إلى Qd5+.",
-    "hint2En": "Start with Rxg2+, unleash Rxg2+!!, and finish with Qd5+."
+    "hint2Ar": "ابدأ بالنقلة Rxg2+!! وأكمل التسلسل حتى Rh1#.",
+    "hint2En": "Start with Rxg2+!! and play through Rh1#."
   },
   {
     "id": "rook-sac-g7-rxg7-3",
@@ -4372,22 +4560,22 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "master",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "3q1rk1/pp3ppp/8/3B4/8/7Q/PP4R1/6K1 w - - 0 1",
+    "fen": "3q1rk1/pp3ppp/8/8/8/7Q/PB4R1/6K1 w - - 0 1",
     "solution": [
       "Rxg7+",
-      "Kxg7",
-      "Qg4+",
       "Kh8",
-      "Qd4+"
+      "Rxh7+",
+      "Kg8",
+      "Rh8#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+5.5",
-    "explanationAr": "تضحية الرخ الجريئة (Rxg7+!!) تدمر الغطاء الدفاعي للملك وتفتح الطريق للوزير لاكتساح المربعات المكشوفة.",
-    "explanationEn": "Rxg7+!! rips open Black’s kingside pawn structure so the white queen invades with check.",
+    "evalLabel": "#3",
+    "explanationAr": "تجاهل توازن القطع على الجناح الآخر والضرب على g7 يقود مباشرة إلى كش مات إجباري. (Rxg7+ Kh8 Rxh7+ Kg8 Rh8#)",
+    "explanationEn": "Ignoring the queenside, Rxg7+!! rips open the kingside for an unstoppable Rh8# checkmate. (Rxg7+ Kh8 Rxh7+ Kg8 Rh8#)",
     "hint1Ar": "بيدق g7 مثبت ويخفي ملكاً مكشوفاً خلفه.",
     "hint1En": "Target g7 immediately with your rook to expose the king.",
-    "hint2Ar": "اضرب g7 بالرخ (Rxg7+!!) ثم اهبط بالوزير على g4+ و d4+.",
-    "hint2En": "Play Rxg7+!! followed by Qg4+ and Qd4+."
+    "hint2Ar": "ابدأ بالنقلة Rxg7+!! وأكمل التسلسل حتى Rh8#.",
+    "hint2En": "Start with Rxg7+!! and play through Rh8#."
   },
   {
     "id": "rook-sac-g7-rxg7-3-blk",
@@ -4401,22 +4589,22 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "master",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "6k1/pp4r1/7q/8/3b4/8/PP3PPP/3Q1RK1 b - - 0 1",
+    "fen": "6k1/pb4r1/7q/8/8/8/PP3PPP/3Q1RK1 b - - 0 1",
     "solution": [
       "Rxg2+",
-      "Kxg2",
-      "Qg5+",
       "Kh1",
-      "Qd5+"
+      "Rxh2+",
+      "Kg1",
+      "Rh1#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-5.5",
-    "explanationAr": "تضحية عبقرية حاسمة (Rxg2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Rxg2+ Kxg2 Qg5+ Kh1 Qd5+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Rxg2+!! shatters the opponent’s defense and forces the winning continuation (Rxg2+ Kxg2 Qg5+ Kh1 Qd5+).",
+    "evalLabel": "#3",
+    "explanationAr": "تجاهل توازن القطع على الجناح الآخر والضرب على g7 يقود مباشرة إلى كش مات إجباري. (Rxg2+ Kh1 Rxh2+ Kg1 Rh1#)",
+    "explanationEn": "Ignoring the queenside, Rxg7+!! rips open the kingside for an unstoppable Rh8# checkmate. (Rxg2+ Kh1 Rxh2+ Kg1 Rh1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (R) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing R-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Rxg2+ وتابع بالتضحية Rxg2+!! وصولاً إلى Qd5+.",
-    "hint2En": "Start with Rxg2+, unleash Rxg2+!!, and finish with Qd5+."
+    "hint2Ar": "ابدأ بالنقلة Rxg2+!! وأكمل التسلسل حتى Rh1#.",
+    "hint2En": "Start with Rxg2+!! and play through Rh1#."
   },
   {
     "id": "rook-re8-deflect-mate",
@@ -4546,22 +4734,22 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "deflection",
     "sacrificedPiece": "Q",
-    "fen": "2rb2k1/2q1rp1p/p5pB/8/8/4Q2P/PP3PP1/3RR1K1 w - - 0 1",
+    "fen": "3b2k1/2q1rp1p/p5pB/8/8/4Q2P/PP3PP1/3RR1K1 w - - 0 1",
     "solution": [
       "Qxe7",
       "Qxe7",
-      "Rd8+",
+      "Rxd8+",
       "Qf8",
       "Rxf8#"
     ],
     "brilliantMoveIndex": 0,
     "evalLabel": "#3",
-    "explanationAr": "التضحية بالوزير على e7 تشتت الملكة السوداء أو الفيل بعيداً عن الصف الثامن لتحقيق كش مات حاسم بمساعدة الفيل h6.",
-    "explanationEn": "Qxe7!! deflects Black’s defenders off the back rank so Rd8+ Qf8 Rxf8# delivers checkmate.",
+    "explanationAr": "استغلال إثقال الوزير المدافع بتضحية حاسمة تفتح الصف الأخير لكش مات كامل. (Qxe7 Qxe7 Rxd8+ Qf8 Rxf8#)",
+    "explanationEn": "Exploiting the overloaded queen with a decisive sacrifice clears the back rank for checkmate. (Qxe7 Qxe7 Rxd8+ Qf8 Rxf8#)",
     "hint1Ar": "الفيل على h6 يسيطر على خانة f8.",
     "hint1En": "Your h6-bishop covers f8, creating a deadly back-rank net.",
-    "hint2Ar": "اضرب الرخ بالوزير (Qxe7!!) ثم انطلق بـ Rd8+ و Rxf8#.",
-    "hint2En": "Capture on e7 with the queen, then play Rd8+ and Rxf8#."
+    "hint2Ar": "ابدأ بالنقلة Qxe7!! وأكمل التسلسل حتى Rxf8#.",
+    "hint2En": "Start with Qxe7!! and play through Rxf8#."
   },
   {
     "id": "queen-overload-e7-blk",
@@ -4575,22 +4763,22 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "deflection",
     "sacrificedPiece": "Q",
-    "fen": "3rr1k1/pp3pp1/4q2p/8/8/P5Pb/2Q1RP1P/2RB2K1 b - - 0 1",
+    "fen": "3rr1k1/pp3pp1/4q2p/8/8/P5Pb/2Q1RP1P/3B2K1 b - - 0 1",
     "solution": [
       "Qxe2",
       "Qxe2",
-      "Rd1+",
+      "Rxd1+",
       "Qf1",
       "Rxf1#"
     ],
     "brilliantMoveIndex": 0,
     "evalLabel": "#3",
-    "explanationAr": "تضحية عبقرية حاسمة (Qxe2!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Qxe2 Qxe2 Rd1+ Qf1 Rxf1#) بنجاح.",
-    "explanationEn": "The decisive sacrifice Qxe2!! shatters the opponent’s defense and forces the winning continuation (Qxe2 Qxe2 Rd1+ Qf1 Rxf1#).",
+    "explanationAr": "استغلال إثقال الوزير المدافع بتضحية حاسمة تفتح الصف الأخير لكش مات كامل. (Qxe2 Qxe2 Rxd1+ Qf1 Rxf1#)",
+    "explanationEn": "Exploiting the overloaded queen with a decisive sacrifice clears the back rank for checkmate. (Qxe2 Qxe2 Rxd1+ Qf1 Rxf1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (Q) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing Q-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Qxe2 وتابع بالتضحية Qxe2!! وصولاً إلى Rxf1#.",
-    "hint2En": "Start with Qxe2, unleash Qxe2!!, and finish with Rxf1#."
+    "hint2Ar": "ابدأ بالنقلة Qxe2!! وأكمل التسلسل حتى Rxf1#.",
+    "hint2En": "Start with Qxe2!! and play through Rxf1#."
   },
   {
     "id": "queen-overload-e7-qw",
@@ -4604,22 +4792,22 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "deflection",
     "sacrificedPiece": "Q",
-    "fen": "1k2br2/p1pr1q2/Bp5p/8/8/P2Q4/1PP3PP/1K1RR3 w - - 0 1",
+    "fen": "1k2b3/p1pr1q2/Bp5p/8/8/P2Q4/1PP3PP/1K1RR3 w - - 0 1",
     "solution": [
       "Qxd7",
       "Qxd7",
-      "Re8+",
+      "Rxe8+",
       "Qc8",
       "Rxc8#"
     ],
     "brilliantMoveIndex": 0,
     "evalLabel": "#3",
-    "explanationAr": "تضحية عبقرية حاسمة (Qxd7!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Qxd7 Qxd7 Re8+ Qc8 Rxc8#) بنجاح.",
-    "explanationEn": "The decisive sacrifice Qxd7!! shatters the opponent’s defense and forces the winning continuation (Qxd7 Qxd7 Re8+ Qc8 Rxc8#).",
+    "explanationAr": "استغلال إثقال الوزير المدافع بتضحية حاسمة تفتح الصف الأخير لكش مات كامل. (Qxd7 Qxd7 Rxe8+ Qc8 Rxc8#)",
+    "explanationEn": "Exploiting the overloaded queen with a decisive sacrifice clears the back rank for checkmate. (Qxd7 Qxd7 Rxe8+ Qc8 Rxc8#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (Q) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing Q-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Qxd7 وتابع بالتضحية Qxd7!! وصولاً إلى Rxc8#.",
-    "hint2En": "Start with Qxd7, unleash Qxd7!!, and finish with Rxc8#."
+    "hint2Ar": "ابدأ بالنقلة Qxd7!! وأكمل التسلسل حتى Rxc8#.",
+    "hint2En": "Start with Qxd7!! and play through Rxc8#."
   },
   {
     "id": "queen-overload-e7-qb",
@@ -4633,22 +4821,22 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "advanced",
     "theme": "deflection",
     "sacrificedPiece": "Q",
-    "fen": "1k1rr3/1pp3pp/p2q4/8/8/bP5P/P1PR1Q2/1K2BR2 b - - 0 1",
+    "fen": "1k1rr3/1pp3pp/p2q4/8/8/bP5P/P1PR1Q2/1K2B3 b - - 0 1",
     "solution": [
       "Qxd2",
       "Qxd2",
-      "Re1+",
+      "Rxe1+",
       "Qc1",
       "Rxc1#"
     ],
     "brilliantMoveIndex": 0,
     "evalLabel": "#3",
-    "explanationAr": "تضحية عبقرية حاسمة (Qxd2!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Qxd2 Qxd2 Re1+ Qc1 Rxc1#) بنجاح.",
-    "explanationEn": "The decisive sacrifice Qxd2!! shatters the opponent’s defense and forces the winning continuation (Qxd2 Qxd2 Re1+ Qc1 Rxc1#).",
+    "explanationAr": "استغلال إثقال الوزير المدافع بتضحية حاسمة تفتح الصف الأخير لكش مات كامل. (Qxd2 Qxd2 Rxe1+ Qc1 Rxc1#)",
+    "explanationEn": "Exploiting the overloaded queen with a decisive sacrifice clears the back rank for checkmate. (Qxd2 Qxd2 Rxe1+ Qc1 Rxc1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (Q) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing Q-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Qxd2 وتابع بالتضحية Qxd2!! وصولاً إلى Rxc1#.",
-    "hint2En": "Start with Qxd2, unleash Qxd2!!, and finish with Rxc1#."
+    "hint2Ar": "ابدأ بالنقلة Qxd2!! وأكمل التسلسل حتى Rxc1#.",
+    "hint2En": "Start with Qxd2!! and play through Rxc1#."
   },
   {
     "id": "queen-sac-bxh7-combo",
@@ -5054,16 +5242,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "solution": [
       "Ne7+",
       "Rxe7",
-      "Qxc8+"
+      "Qxc8+",
+      "Re8",
+      "Qxe8#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+8.8",
-    "explanationAr": "التضحية بالحصان على e7 تقطع اتصال الرخين وتكسب رخاً كاملاً مع هجوم حاسم على الصف الخلفي.",
-    "explanationEn": "Ne7+!! interferes between Black’s two rooks and wins a clean rook on c8.",
+    "evalLabel": "#3",
+    "explanationAr": "تضحية الحصان العبقرية تقطع اتصال الرخين وتنتهي باقتحام الوزير وكش مات حتمي. (Ne7+ Rxe7 Qxc8+ Re8 Qxe8#)",
+    "explanationEn": "The interference knight sacrifice cuts the back-rank connection and finishes with queen checkmate. (Ne7+ Rxe7 Qxc8+ Re8 Qxe8#)",
     "hint1Ar": "الرخ في c8 يعتمد على حماية الرخ الآخر.",
     "hint1En": "Cut the connection between Black’s rooks.",
-    "hint2Ar": "اقفز بـ Ne7+!! ثم التقط c8 بالوزير.",
-    "hint2En": "Play Ne7+!! followed by Qxc8+."
+    "hint2Ar": "ابدأ بالنقلة Ne7+!! وأكمل التسلسل حتى Qxe8#.",
+    "hint2En": "Start with Ne7+!! and play through Qxe8#."
   },
   {
     "id": "knight-sac-interference-e7-blk",
@@ -5081,16 +5271,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "solution": [
       "Ne2+",
       "Rxe2",
-      "Qxc1+"
+      "Qxc1+",
+      "Re1",
+      "Qxe1#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-8.8",
-    "explanationAr": "تضحية عبقرية حاسمة (Ne2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Ne2+ Rxe2 Qxc1+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Ne2+!! shatters the opponent’s defense and forces the winning continuation (Ne2+ Rxe2 Qxc1+).",
+    "evalLabel": "#3",
+    "explanationAr": "تضحية الحصان العبقرية تقطع اتصال الرخين وتنتهي باقتحام الوزير وكش مات حتمي. (Ne2+ Rxe2 Qxc1+ Re1 Qxe1#)",
+    "explanationEn": "The interference knight sacrifice cuts the back-rank connection and finishes with queen checkmate. (Ne2+ Rxe2 Qxc1+ Re1 Qxe1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (N) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing N-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Ne2+ وتابع بالتضحية Ne2+!! وصولاً إلى Qxc1+.",
-    "hint2En": "Start with Ne2+, unleash Ne2+!!, and finish with Qxc1+."
+    "hint2Ar": "ابدأ بالنقلة Ne2+!! وأكمل التسلسل حتى Qxe1#.",
+    "hint2En": "Start with Ne2+!! and play through Qxe1#."
   },
   {
     "id": "knight-sac-interference-e7-qw",
@@ -5108,16 +5300,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "solution": [
       "Nd7+",
       "Rxd7",
-      "Qxf8+"
+      "Qxf8+",
+      "Rd8",
+      "Qxd8#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+8.8",
-    "explanationAr": "تضحية عبقرية حاسمة (Nd7+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Nd7+ Rxd7 Qxf8+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Nd7+!! shatters the opponent’s defense and forces the winning continuation (Nd7+ Rxd7 Qxf8+).",
+    "evalLabel": "#3",
+    "explanationAr": "تضحية الحصان العبقرية تقطع اتصال الرخين وتنتهي باقتحام الوزير وكش مات حتمي. (Nd7+ Rxd7 Qxf8+ Rd8 Qxd8#)",
+    "explanationEn": "The interference knight sacrifice cuts the back-rank connection and finishes with queen checkmate. (Nd7+ Rxd7 Qxf8+ Rd8 Qxd8#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (N) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing N-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Nd7+ وتابع بالتضحية Nd7+!! وصولاً إلى Qxf8+.",
-    "hint2En": "Start with Nd7+, unleash Nd7+!!, and finish with Qxf8+."
+    "hint2Ar": "ابدأ بالنقلة Nd7+!! وأكمل التسلسل حتى Qxd8#.",
+    "hint2En": "Start with Nd7+!! and play through Qxd8#."
   },
   {
     "id": "knight-sac-interference-e7-qb",
@@ -5135,16 +5329,18 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "solution": [
       "Nd2+",
       "Rxd2",
-      "Qxf1+"
+      "Qxf1+",
+      "Rd1",
+      "Qxd1#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-8.8",
-    "explanationAr": "تضحية عبقرية حاسمة (Nd2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Nd2+ Rxd2 Qxf1+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Nd2+!! shatters the opponent’s defense and forces the winning continuation (Nd2+ Rxd2 Qxf1+).",
+    "evalLabel": "#3",
+    "explanationAr": "تضحية الحصان العبقرية تقطع اتصال الرخين وتنتهي باقتحام الوزير وكش مات حتمي. (Nd2+ Rxd2 Qxf1+ Rd1 Qxd1#)",
+    "explanationEn": "The interference knight sacrifice cuts the back-rank connection and finishes with queen checkmate. (Nd2+ Rxd2 Qxf1+ Rd1 Qxd1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (N) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing N-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Nd2+ وتابع بالتضحية Nd2+!! وصولاً إلى Qxf1+.",
-    "hint2En": "Start with Nd2+, unleash Nd2+!!, and finish with Qxf1+."
+    "hint2Ar": "ابدأ بالنقلة Nd2+!! وأكمل التسلسل حتى Qxd1#.",
+    "hint2En": "Start with Nd2+!! and play through Qxd1#."
   },
   {
     "id": "greek-gift-rook-lift",
@@ -5164,16 +5360,24 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kxh7",
       "Ng5+",
       "Kg8",
-      "Qh5"
+      "Qh5",
+      "Bxg5",
+      "Bxg5",
+      "f6",
+      "exf6",
+      "Rf7",
+      "Qh7+",
+      "Kf8",
+      "Qh8#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+6.1",
-    "explanationAr": "Bxh7+!! تفتح غطاء الملك وتسمح بدخول الحصان والوزير نحو هجوم مات لا يُرد.",
-    "explanationEn": "Bxh7+!! strips the black king and launches a crushing Ng5+ & Qh5 assault.",
+    "evalLabel": "#7",
+    "explanationAr": "هدية الإغريق تزيل المدافعين وتكسر سلسلة البيادق حتى يقتحم الوزير الزاوية بكش مات كامل. (Bxh7+ Kxh7 Ng5+ Kg8 Qh5 Bxg5 Bxg5 f6 exf6 Rf7 Qh7+ Kf8 Qh8#)",
+    "explanationEn": "The Greek Gift draws out the defenders and tears open the dark squares for an unstoppable Qh8#. (Bxh7+ Kxh7 Ng5+ Kg8 Qh5 Bxg5 Bxg5 f6 exf6 Rf7 Qh7+ Kf8 Qh8#)",
     "hint1Ar": "اضرب النقطة الأضعف حول الملك في h7.",
     "hint1En": "Target h7 with your d3-bishop.",
-    "hint2Ar": "ابدأ بـ Bxh7+!! ثم Ng5+ و Qh5.",
-    "hint2En": "Play Bxh7+!! followed by Ng5+ and Qh5."
+    "hint2Ar": "ابدأ بالنقلة Bxh7+!! وأكمل التسلسل حتى Qh8#.",
+    "hint2En": "Start with Bxh7+!! and play through Qh8#."
   },
   {
     "id": "greek-gift-rook-lift-blk",
@@ -5193,16 +5397,24 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kxh2",
       "Ng4+",
       "Kg1",
-      "Qh4"
+      "Qh4",
+      "Bxg4",
+      "Bxg4",
+      "f3",
+      "exf3",
+      "Rf2",
+      "Qh2+",
+      "Kf1",
+      "Qh1#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-6.1",
-    "explanationAr": "تضحية عبقرية حاسمة (Bxh2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Bxh2+ Kxh2 Ng4+ Kg1 Qh4) بنجاح.",
-    "explanationEn": "The decisive sacrifice Bxh2+!! shatters the opponent’s defense and forces the winning continuation (Bxh2+ Kxh2 Ng4+ Kg1 Qh4).",
+    "evalLabel": "#7",
+    "explanationAr": "هدية الإغريق تزيل المدافعين وتكسر سلسلة البيادق حتى يقتحم الوزير الزاوية بكش مات كامل. (Bxh2+ Kxh2 Ng4+ Kg1 Qh4 Bxg4 Bxg4 f3 exf3 Rf2 Qh2+ Kf1 Qh1#)",
+    "explanationEn": "The Greek Gift draws out the defenders and tears open the dark squares for an unstoppable Qh8#. (Bxh2+ Kxh2 Ng4+ Kg1 Qh4 Bxg4 Bxg4 f3 exf3 Rf2 Qh2+ Kf1 Qh1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (B) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing B-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Bxh2+ وتابع بالتضحية Bxh2+!! وصولاً إلى Qh4.",
-    "hint2En": "Start with Bxh2+, unleash Bxh2+!!, and finish with Qh4."
+    "hint2Ar": "ابدأ بالنقلة Bxh2+!! وأكمل التسلسل حتى Qh1#.",
+    "hint2En": "Start with Bxh2+!! and play through Qh1#."
   },
   {
     "id": "greek-gift-rook-lift-qw",
@@ -5222,16 +5434,24 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kxa7",
       "Nb5+",
       "Kb8",
-      "Qa5"
+      "Qa5",
+      "Bxb5",
+      "Bxb5",
+      "c6",
+      "dxc6",
+      "Rc7",
+      "Qa7+",
+      "Kc8",
+      "Qa8#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+6.1",
-    "explanationAr": "تضحية عبقرية حاسمة (Bxa7+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Bxa7+ Kxa7 Nb5+ Kb8 Qa5) بنجاح.",
-    "explanationEn": "The decisive sacrifice Bxa7+!! shatters the opponent’s defense and forces the winning continuation (Bxa7+ Kxa7 Nb5+ Kb8 Qa5).",
+    "evalLabel": "#7",
+    "explanationAr": "هدية الإغريق تزيل المدافعين وتكسر سلسلة البيادق حتى يقتحم الوزير الزاوية بكش مات كامل. (Bxa7+ Kxa7 Nb5+ Kb8 Qa5 Bxb5 Bxb5 c6 dxc6 Rc7 Qa7+ Kc8 Qa8#)",
+    "explanationEn": "The Greek Gift draws out the defenders and tears open the dark squares for an unstoppable Qh8#. (Bxa7+ Kxa7 Nb5+ Kb8 Qa5 Bxb5 Bxb5 c6 dxc6 Rc7 Qa7+ Kc8 Qa8#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (B) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing B-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Bxa7+ وتابع بالتضحية Bxa7+!! وصولاً إلى Qa5.",
-    "hint2En": "Start with Bxa7+, unleash Bxa7+!!, and finish with Qa5."
+    "hint2Ar": "ابدأ بالنقلة Bxa7+!! وأكمل التسلسل حتى Qa8#.",
+    "hint2En": "Start with Bxa7+!! and play through Qa8#."
   },
   {
     "id": "greek-gift-rook-lift-qb",
@@ -5251,16 +5471,24 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kxa2",
       "Nb4+",
       "Kb1",
-      "Qa4"
+      "Qa4",
+      "Bxb4",
+      "Bxb4",
+      "c3",
+      "dxc3",
+      "Rc2",
+      "Qa2+",
+      "Kc1",
+      "Qa1#"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-6.1",
-    "explanationAr": "تضحية عبقرية حاسمة (Bxa2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Bxa2+ Kxa2 Nb4+ Kb1 Qa4) بنجاح.",
-    "explanationEn": "The decisive sacrifice Bxa2+!! shatters the opponent’s defense and forces the winning continuation (Bxa2+ Kxa2 Nb4+ Kb1 Qa4).",
+    "evalLabel": "#7",
+    "explanationAr": "هدية الإغريق تزيل المدافعين وتكسر سلسلة البيادق حتى يقتحم الوزير الزاوية بكش مات كامل. (Bxa2+ Kxa2 Nb4+ Kb1 Qa4 Bxb4 Bxb4 c3 dxc3 Rc2 Qa2+ Kc1 Qa1#)",
+    "explanationEn": "The Greek Gift draws out the defenders and tears open the dark squares for an unstoppable Qh8#. (Bxa2+ Kxa2 Nb4+ Kb1 Qa4 Bxb4 Bxb4 c3 dxc3 Rc2 Qa2+ Kc1 Qa1#)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (B) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing B-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Bxa2+ وتابع بالتضحية Bxa2+!! وصولاً إلى Qa4.",
-    "hint2En": "Start with Bxa2+, unleash Bxa2+!!, and finish with Qa4."
+    "hint2Ar": "ابدأ بالنقلة Bxa2+!! وأكمل التسلسل حتى Qa1#.",
+    "hint2En": "Start with Bxa2+!! and play through Qa1#."
   },
   {
     "id": "rook-sac-windmill-clean",
@@ -5274,7 +5502,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "master",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "2r2rk1/3q1ppp/8/8/8/2B5/5P1P/5KR1 w - - 0 1",
+    "fen": "6k1/2r2pp1/8/3q4/8/2B5/5P1P/5KR1 w - - 0 1",
     "solution": [
       "Rxg7+",
       "Kh8",
@@ -5282,16 +5510,22 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kg8",
       "Rg7+",
       "Kh8",
-      "Rxd7+"
+      "Rxc7+",
+      "Kg8",
+      "Rg7+",
+      "Kh8",
+      "Rg5+",
+      "Kh7",
+      "Rxd5"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+9.8",
-    "explanationAr": "سلسلة كش مكشوف قاتلة تبدأ بتضحية الرخ على g7 وتنتهي باقتناص الوزير في d7.",
-    "explanationEn": "Rxg7+!! triggers a lethal discovered-check windmill that captures Black’s queen on d7.",
+    "evalLabel": "+16.0",
+    "explanationAr": "تضحية الرخ تفتح طاحونة مدمرة تحصد الرخ والبيادق وتنتهي بأخذ الوزير بتفوق كامل. (Rxg7+ Kh8 Rxf7+ Kg8 Rg7+ Kh8 Rxc7+ Kg8 Rg7+ Kh8 Rg5+ Kh7 Rxd5)",
+    "explanationEn": "Rxg7+!! unleashes a devastating windmill that collects a rook, pawns, and finally the queen. (Rxg7+ Kh8 Rxf7+ Kg8 Rg7+ Kh8 Rxc7+ Kg8 Rg7+ Kh8 Rg5+ Kh7 Rxd5)",
     "hint1Ar": "الوتر a1-h8 يمنح كل نقلة للرخ قوة الكش المكشوف.",
     "hint1En": "Your c3-bishop creates a discovered check every time the rook moves off g7.",
-    "hint2Ar": "اضرب g7 بالرخ ثم احصد f7 وأخيراً d7.",
-    "hint2En": "Play Rxg7+, Rxf7+, and finally Rxd7+."
+    "hint2Ar": "ابدأ بالنقلة Rxg7+!! وأكمل التسلسل حتى Rxd5.",
+    "hint2En": "Start with Rxg7+!! and play through Rxd5."
   },
   {
     "id": "rook-sac-windmill-clean-blk",
@@ -5305,7 +5539,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "master",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "5kr1/5p1p/2b5/8/8/8/3Q1PPP/2R2RK1 b - - 0 1",
+    "fen": "5kr1/5p1p/2b5/8/3Q4/8/2R2PP1/6K1 b - - 0 1",
     "solution": [
       "Rxg2+",
       "Kh1",
@@ -5313,16 +5547,22 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kg1",
       "Rg2+",
       "Kh1",
-      "Rxd2+"
+      "Rxc2+",
+      "Kg1",
+      "Rg2+",
+      "Kh1",
+      "Rg4+",
+      "Kh2",
+      "Rxd4"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-9.8",
-    "explanationAr": "تضحية عبقرية حاسمة (Rxg2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rxd2+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Rxg2+!! shatters the opponent’s defense and forces the winning continuation (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rxd2+).",
+    "evalLabel": "+16.0",
+    "explanationAr": "تضحية الرخ تفتح طاحونة مدمرة تحصد الرخ والبيادق وتنتهي بأخذ الوزير بتفوق كامل. (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rxc2+ Kg1 Rg2+ Kh1 Rg4+ Kh2 Rxd4)",
+    "explanationEn": "Rxg7+!! unleashes a devastating windmill that collects a rook, pawns, and finally the queen. (Rxg2+ Kh1 Rxf2+ Kg1 Rg2+ Kh1 Rxc2+ Kg1 Rg2+ Kh1 Rg4+ Kh2 Rxd4)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (R) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing R-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Rxg2+ وتابع بالتضحية Rxg2+!! وصولاً إلى Rxd2+.",
-    "hint2En": "Start with Rxg2+, unleash Rxg2+!!, and finish with Rxd2+."
+    "hint2Ar": "ابدأ بالنقلة Rxg2+!! وأكمل التسلسل حتى Rxd4.",
+    "hint2En": "Start with Rxg2+!! and play through Rxd4."
   },
   {
     "id": "rook-sac-windmill-clean-qw",
@@ -5336,7 +5576,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "master",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "1kr2r2/ppp1q3/8/8/8/5B2/P1P5/1RK5 w - - 0 1",
+    "fen": "1k6/1pp2r2/8/4q3/8/5B2/P1P5/1RK5 w - - 0 1",
     "solution": [
       "Rxb7+",
       "Ka8",
@@ -5344,16 +5584,22 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kb8",
       "Rb7+",
       "Ka8",
-      "Rxe7+"
+      "Rxf7+",
+      "Kb8",
+      "Rb7+",
+      "Ka8",
+      "Rb5+",
+      "Ka7",
+      "Rxe5"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+9.8",
-    "explanationAr": "تضحية عبقرية حاسمة (Rxb7+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rxe7+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Rxb7+!! shatters the opponent’s defense and forces the winning continuation (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rxe7+).",
+    "evalLabel": "+16.0",
+    "explanationAr": "تضحية الرخ تفتح طاحونة مدمرة تحصد الرخ والبيادق وتنتهي بأخذ الوزير بتفوق كامل. (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rxf7+ Kb8 Rb7+ Ka8 Rb5+ Ka7 Rxe5)",
+    "explanationEn": "Rxg7+!! unleashes a devastating windmill that collects a rook, pawns, and finally the queen. (Rxb7+ Ka8 Rxc7+ Kb8 Rb7+ Ka8 Rxf7+ Kb8 Rb7+ Ka8 Rb5+ Ka7 Rxe5)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (R) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing R-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Rxb7+ وتابع بالتضحية Rxb7+!! وصولاً إلى Rxe7+.",
-    "hint2En": "Start with Rxb7+, unleash Rxb7+!!, and finish with Rxe7+."
+    "hint2Ar": "ابدأ بالنقلة Rxb7+!! وأكمل التسلسل حتى Rxe5.",
+    "hint2En": "Start with Rxb7+!! and play through Rxe5."
   },
   {
     "id": "rook-sac-windmill-clean-qb",
@@ -5367,7 +5613,7 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
     "difficulty": "master",
     "theme": "rook_sac",
     "sacrificedPiece": "R",
-    "fen": "1rk5/p1p5/5b2/8/8/8/PPP1Q3/1KR2R2 b - - 0 1",
+    "fen": "1rk5/p1p5/5b2/8/4Q3/8/1PP2R2/1K6 b - - 0 1",
     "solution": [
       "Rxb2+",
       "Ka1",
@@ -5375,15 +5621,21 @@ export const GENERATED_SACRIFICE_PUZZLES: Puzzle[] = [
       "Kb1",
       "Rb2+",
       "Ka1",
-      "Rxe2+"
+      "Rxf2+",
+      "Kb1",
+      "Rb2+",
+      "Ka1",
+      "Rb4+",
+      "Ka2",
+      "Rxe4"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "-9.8",
-    "explanationAr": "تضحية عبقرية حاسمة (Rxb2+!!) تجبر دفاع الخصم على الانهيار التام وتقود إلى التسلسل الإجباري (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rxe2+) بنجاح.",
-    "explanationEn": "The decisive sacrifice Rxb2+!! shatters the opponent’s defense and forces the winning continuation (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rxe2+).",
+    "evalLabel": "+16.0",
+    "explanationAr": "تضحية الرخ تفتح طاحونة مدمرة تحصد الرخ والبيادق وتنتهي بأخذ الوزير بتفوق كامل. (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rxf2+ Kb1 Rb2+ Ka1 Rb4+ Ka2 Rxe4)",
+    "explanationEn": "Rxg7+!! unleashes a devastating windmill that collects a rook, pawns, and finally the queen. (Rxb2+ Ka1 Rxc2+ Kb1 Rb2+ Ka1 Rxf2+ Kb1 Rb2+ Ka1 Rb4+ Ka2 Rxe4)",
     "hint1Ar": "ابحث عن ضربة تكتيكية إجبارية أو تضحية (R) تكسر تماسك الملك أو المدافع الرئيسي.",
     "hint1En": "Look for a forcing R-sacrifice that shatters the defender’s coordination.",
-    "hint2Ar": "ابدأ بالنقلة Rxb2+ وتابع بالتضحية Rxb2+!! وصولاً إلى Rxe2+.",
-    "hint2En": "Start with Rxb2+, unleash Rxb2+!!, and finish with Rxe2+."
+    "hint2Ar": "ابدأ بالنقلة Rxb2+!! وأكمل التسلسل حتى Rxe4.",
+    "hint2En": "Start with Rxb2+!! and play through Rxe4."
   }
 ];

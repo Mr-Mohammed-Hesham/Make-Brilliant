@@ -19,12 +19,15 @@ import {
 } from 'firebase/firestore';
 import { db } from '../firebase';
 import {
+  AntiCheatAlertRecord,
+  AntiCheatSource,
   DmMessage,
   DmThread,
   FriendshipRecord,
   FriendshipStatus,
   GlobalChatMessage,
   MemberProfile,
+  OnlineMatchChatMessage,
   OnlineMatchRecord,
   PublicLeaderboardEntry,
   SocialComment,
@@ -484,17 +487,24 @@ export async function claimOnlineTimeout(matchId: string): Promise<void> {
 export async function reportOnlineAntiCheatStrike(
   matchId: string,
   violatorUid: string,
-  notice: string
+  notice: string,
+  meta?: {
+    violatorName?: string;
+    violatorEmail?: string;
+    reasonAr?: string;
+    reasonEn?: string;
+    source?: AntiCheatSource;
+  }
 ): Promise<{ flags: number; forfeited: boolean }> {
   const ref = doc(db, 'online_matches', matchId);
-  return runTransaction(db, async (tx) => {
+  const outcome = await runTransaction(db, async (tx) => {
     const snap = await tx.get(ref);
-    if (!snap.exists()) return { flags: 0, forfeited: false };
+    if (!snap.exists()) return null;
     const d = snap.data();
-    if (d.status !== 'active') return { flags: 0, forfeited: false };
+    if (d.status !== 'active') return null;
     const isWhite = d.whiteUid === violatorUid;
     const isBlack = d.blackUid === violatorUid;
-    if (!isWhite && !isBlack) return { flags: 0, forfeited: false };
+    if (!isWhite && !isBlack) return null;
 
     const currentFlags = isWhite ? Number(d.whiteCheatFlags ?? 0) : Number(d.blackCheatFlags ?? 0);
     const nextFlags = Math.min(10, currentFlags + 1);
@@ -514,7 +524,139 @@ export async function reportOnlineAntiCheatStrike(
       updatedAt: serverTimestamp(),
     });
 
-    return { flags: nextFlags, forfeited };
+    return {
+      flags: nextFlags,
+      forfeited,
+      violatorName: String((isWhite ? d.whiteName : d.blackName) || meta?.violatorName || 'Player'),
+      opponentUid: String((isWhite ? d.blackUid : d.whiteUid) || ''),
+      opponentName: String((isWhite ? d.blackName : d.whiteName) || 'Opponent'),
+      fen: String(d.fen || INITIAL_FEN),
+    };
+  });
+
+  if (!outcome) {
+    return { flags: 0, forfeited: false };
+  }
+
+  // Send real-time Fair-Play violation alert message directly to Platform Admin
+  try {
+    const alertId = `ac_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    await setDoc(doc(db, 'anticheat_alerts', alertId), {
+      alertId,
+      matchId: matchId.slice(0, 128),
+      violatorUid: violatorUid.slice(0, 128),
+      violatorName: (meta?.violatorName || outcome.violatorName || 'Player').slice(0, 40),
+      violatorEmail: (meta?.violatorEmail || '').slice(0, 160),
+      opponentUid: outcome.opponentUid.slice(0, 128),
+      opponentName: outcome.opponentName.slice(0, 40),
+      reasonAr: (meta?.reasonAr || notice || 'مخالفة قواعد اللعب النظيف').slice(0, 240),
+      reasonEn: (meta?.reasonEn || notice || 'Fair-play policy violation').slice(0, 240),
+      source: meta?.source || 'tab_switch',
+      strikeCount: outcome.flags,
+      forfeited: outcome.forfeited,
+      fen: outcome.fen.slice(0, 150),
+      status: 'unread',
+      createdAt: serverTimestamp(),
+    });
+  } catch (err) {
+    console.warn('Could not persist admin anti-cheat alert:', err);
+  }
+
+  return { flags: outcome.flags, forfeited: outcome.forfeited };
+}
+
+// ---------- Admin Fair-Play Alerts ----------
+
+export function subscribeAntiCheatAlerts(
+  onData: (alerts: AntiCheatAlertRecord[]) => void,
+  onError?: (err: Error) => void
+): () => void {
+  const q = query(
+    collection(db, 'anticheat_alerts'),
+    orderBy('createdAt', 'desc'),
+    limit(80)
+  );
+  return onSnapshot(
+    q,
+    (snap) => {
+      const list: AntiCheatAlertRecord[] = snap.docs.map((d) => {
+        const data = d.data();
+        return {
+          alertId: String(data.alertId || d.id),
+          matchId: String(data.matchId || ''),
+          violatorUid: String(data.violatorUid || ''),
+          violatorName: String(data.violatorName || 'Player'),
+          violatorEmail: String(data.violatorEmail || ''),
+          opponentUid: String(data.opponentUid || ''),
+          opponentName: String(data.opponentName || ''),
+          reasonAr: String(data.reasonAr || ''),
+          reasonEn: String(data.reasonEn || ''),
+          source: (data.source as AntiCheatSource) || 'tab_switch',
+          strikeCount: Number(data.strikeCount ?? 1),
+          forfeited: Boolean(data.forfeited),
+          fen: String(data.fen || ''),
+          status: data.status === 'reviewed' ? 'reviewed' : 'unread',
+          createdAtMs: tsToMillis(data.createdAt),
+        };
+      });
+      onData(list);
+    },
+    (err) => onError?.(err)
+  );
+}
+
+export async function markAntiCheatAlertReviewed(alertId: string): Promise<void> {
+  await updateDoc(doc(db, 'anticheat_alerts', alertId), { status: 'reviewed' });
+}
+
+export async function deleteAntiCheatAlert(alertId: string): Promise<void> {
+  await deleteDoc(doc(db, 'anticheat_alerts', alertId));
+}
+
+// ---------- Private In-Match Player Chat ----------
+
+export function subscribeMatchChat(
+  matchId: string,
+  onData: (messages: OnlineMatchChatMessage[]) => void,
+  onError?: (err: Error) => void
+): () => void {
+  const q = query(
+    collection(db, 'online_matches', matchId, 'chat'),
+    orderBy('createdAt', 'asc'),
+    limit(100)
+  );
+  return onSnapshot(
+    q,
+    (snap) => {
+      const list: OnlineMatchChatMessage[] = snap.docs.map((d) => {
+        const data = d.data();
+        return {
+          id: d.id,
+          senderUid: String(data.senderUid || ''),
+          senderName: String(data.senderName || 'Player'),
+          text: String(data.text || ''),
+          timestamp: tsToMillis(data.createdAt),
+        };
+      });
+      onData(list);
+    },
+    (err) => onError?.(err)
+  );
+}
+
+export async function sendMatchChatMessage(
+  matchId: string,
+  profile: MemberProfile,
+  text: string
+): Promise<void> {
+  const cleaned = text.trim().slice(0, 500);
+  if (!cleaned) return;
+  const msgId = `mc_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  await setDoc(doc(db, 'online_matches', matchId, 'chat', msgId), {
+    senderUid: profile.uid,
+    senderName: profile.displayName.slice(0, 40) || 'Player',
+    text: cleaned,
+    createdAt: serverTimestamp(),
   });
 }
 

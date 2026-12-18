@@ -1545,7 +1545,7 @@ export const ChessSocialHub: React.FC<ChessSocialHubProps> = ({
 
       {/* ================== GLOBAL CHAT TAB ================== */}
       {subTab === 'global' && (
-        <div className="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col h-[580px]">
+        <div className="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col h-[calc(100dvh-250px)] min-h-[380px] max-h-[600px]">
           <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <MessageCircle className="w-4 h-4 text-[#1BA6B8]" />
@@ -1647,9 +1647,9 @@ export const ChessSocialHub: React.FC<ChessSocialHubProps> = ({
 
       {/* ================== PRIVATE 1-ON-1 CHAT TAB ================== */}
       {subTab === 'dm' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 h-auto lg:h-[580px]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 h-auto lg:h-[min(600px,calc(100dvh-240px))]">
           {/* Left: Threads + Member Picker */}
-          <div className="lg:col-span-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-3 flex flex-col gap-3 overflow-hidden">
+          <div className="lg:col-span-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-3 flex flex-col gap-3 overflow-hidden max-h-64 lg:max-h-none">
             <div className="relative">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute top-2.5 start-3" />
               <input
@@ -1731,7 +1731,7 @@ export const ChessSocialHub: React.FC<ChessSocialHubProps> = ({
           </div>
 
           {/* Right: Active 1-on-1 Chat Window */}
-          <div className="lg:col-span-8 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden min-h-[420px]">
+          <div className="lg:col-span-8 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden min-h-[380px] max-h-[75dvh] lg:max-h-none">
             {activeDmPartner ? (
               <>
                 <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">

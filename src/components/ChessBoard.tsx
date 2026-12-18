@@ -448,10 +448,10 @@ export const ChessBoard: React.FC<ChessBoardProps> = ({
 
       {/* Pawn Promotion Modal */}
       {pendingPromotion && (
-        <div className="absolute inset-0 z-40 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-700 rounded-xl p-4 shadow-2xl max-w-xs w-full text-center">
-            <p className="text-sm font-semibold text-slate-100 mb-3">{promoteTitle}</p>
-            <div className="grid grid-cols-4 gap-2">
+        <div className="absolute inset-0 z-40 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+          <div className="bg-slate-900 border border-slate-700 rounded-xl p-3 sm:p-4 shadow-2xl max-w-[92%] sm:max-w-xs max-h-full overflow-y-auto w-full text-center">
+            <p className="text-xs sm:text-sm font-semibold text-slate-100 mb-2.5 sm:mb-3">{promoteTitle}</p>
+            <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
               {(['q', 'r', 'b', 'n'] as PieceSymbol[]).map((pType) => (
                 <button
                   key={pType}
@@ -461,7 +461,7 @@ export const ChessBoard: React.FC<ChessBoardProps> = ({
                     setPendingPromotion(null);
                     onMoveAttempt(from, to, pType);
                   }}
-                  className="aspect-square rounded-lg bg-slate-800 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-400 p-2 transition-colors flex items-center justify-center cursor-pointer"
+                  className="aspect-square min-h-[44px] rounded-lg bg-slate-800 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-400 p-1.5 sm:p-2 transition-colors flex items-center justify-center cursor-pointer"
                 >
                   <ChessPieceSvg type={pType} color={turnColor} />
                 </button>

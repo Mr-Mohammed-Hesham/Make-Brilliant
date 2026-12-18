@@ -59,16 +59,18 @@ export const CHESSCOM_PUZZLES: Puzzle[] = [
       "Rg2",
       "Bxg2+",
       "Kg1",
-      "Bh3+"
+      "Bh3+",
+      "Kh1",
+      "Bxd7"
     ],
     "brilliantMoveIndex": 0,
-    "evalLabel": "+4.8",
-    "explanationAr": "من أرشيف التحديات الكبرى: النقلة الحاسمة (Rg8+!!) تطلق التسلسل التكتيكي الإجباري (Rg8+ Bxg8 Rxg8+ Kh1 Nxf2+ Rxf2 Be4+ Rg2 Bxg2+ Kg1 Bh3+) وتكسر دفاع الخصم.",
-    "explanationEn": "From the Grand Tactical Archive: Rg8+!! launches the winning tactical sequence (Rg8+ Bxg8 Rxg8+ Kh1 Nxf2+ Rxf2 Be4+ Rg2 Bxg2+ Kg1 Bh3+).",
+    "evalLabel": "+9.8",
+    "explanationAr": "من أرشيف التحديات الكبرى: النقلة الحاسمة (Rg8+!!) تطلق التسلسل التكتيكي الإجباري (Rg8+ Bxg8 Rxg8+ Kh1 Nxf2+ Rxf2 Be4+ Rg2 Bxg2+ Kg1 Bh3+ Kh1 Bxd7) لاقتناص الوزير الأبيض وحسم الدور.",
+    "explanationEn": "From the Grand Tactical Archive: Rg8+!! launches the winning tactical sequence ending with Bh3+ Kh1 Bxd7 to win the white queen.",
     "hint1Ar": "ابحث عن نقلة هجومية إجبارية أو تضحية تقلب الموازين على الرقعة.",
     "hint1En": "Look for a forcing tactical sacrifice that breaks the opponent’s defense.",
-    "hint2Ar": "ابدأ بالنقلة Rg8+ واستعد للضربة Rg8+!!.",
-    "hint2En": "Start with Rg8+ and look for Rg8+!!."
+    "hint2Ar": "ابدأ بالنقلة Rg8+ ثم استكمل حتى الكش الكاشف Bh3+ واقتناص الوزير Bxd7.",
+    "hint2En": "Start with Rg8+!! and finish by winning the queen with Bxd7."
   },
   {
     "id": "cc-gm-hikaru-188468673760",

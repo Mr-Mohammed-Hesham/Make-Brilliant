@@ -104,12 +104,12 @@ export const GmailAuthGate: React.FC<GmailAuthGateProps> = ({
   const activeError = externalError || errorMsg;
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 flex flex-col">
+    <div className="min-h-screen overflow-x-clip bg-[#F8FAFC] dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 flex flex-col">
       {/* Top Bar */}
       <header className="px-3 sm:px-5 h-14 flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800">
         <div className="flex items-center gap-2 min-w-0">
           <BrandLogo size="sm" />
-          <span className="font-display text-sm sm:text-lg font-extrabold tracking-tight truncate">
+          <span className="font-display text-sm sm:text-lg font-extrabold tracking-tight truncate max-w-[125px] sm:max-w-none">
             Make a Brilliant
           </span>
         </div>
@@ -135,8 +135,8 @@ export const GmailAuthGate: React.FC<GmailAuthGateProps> = ({
       </header>
 
       {/* Centered Gmail Sign-In Stage */}
-      <main className="flex-1 flex items-center justify-center p-4">
-        <div className="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xl p-7 space-y-6">
+      <main className="flex-1 flex items-center justify-center p-3 sm:p-4">
+        <div className="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xl p-5 sm:p-7 space-y-4 sm:space-y-6">
           <div className="text-center space-y-2">
             <div className="flex justify-center">
               <BrandLogo size="lg" />

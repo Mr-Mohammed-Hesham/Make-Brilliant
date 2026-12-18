@@ -32,7 +32,7 @@ export const SignOutConfirmModal: React.FC<SignOutConfirmModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4"
+      className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-slate-950/70 backdrop-blur-xs p-3 sm:p-4 flex items-start sm:items-center justify-center"
       role="dialog"
       aria-modal="true"
       aria-labelledby="signout-warning-title"
@@ -41,18 +41,18 @@ export const SignOutConfirmModal: React.FC<SignOutConfirmModalProps> = ({
       }}
     >
       <div
-        className="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-5"
+        className="my-auto w-full max-w-[calc(100vw-1.5rem)] sm:max-w-md max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] overflow-y-auto overscroll-contain rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-2xl p-4 sm:p-6 space-y-4 sm:space-y-5"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-500 flex items-center justify-center shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-500 flex items-center justify-center shrink-0">
               <AlertTriangle className="w-5 h-5" />
             </div>
-            <div>
+            <div className="min-w-0">
               <h2
                 id="signout-warning-title"
-                className="text-base font-extrabold text-slate-900 dark:text-white"
+                className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white"
               >
                 {lang === 'ar' ? 'تحذير قبل تسجيل الخروج' : 'Sign-Out Warning'}
               </h2>
@@ -67,7 +67,7 @@ export const SignOutConfirmModal: React.FC<SignOutConfirmModalProps> = ({
             disabled={loading}
             onClick={onCancel}
             aria-label={lang === 'ar' ? 'إغلاق' : 'Close'}
-            className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>

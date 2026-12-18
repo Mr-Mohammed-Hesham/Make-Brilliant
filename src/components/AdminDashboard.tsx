@@ -1,9 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Chess } from 'chess.js';
 import {
+  AlertTriangle,
   Ban,
   Check,
   CheckCircle2,
+  Copy,
   Eye,
   EyeOff,
   Loader2,
@@ -15,12 +17,14 @@ import {
   Search,
   Settings,
   Shield,
+  ShieldAlert,
   Sparkles,
   Trash2,
   Users,
 } from 'lucide-react';
 import {
   ADMIN_EMAILS,
+  AntiCheatAlertRecord,
   AppConfig,
   CustomPuzzleRecord,
   DifficultyLevel,
@@ -39,25 +43,32 @@ import {
   adminUpdateMember,
   fetchCustomPuzzles,
 } from '../services/firebaseService';
+import {
+  deleteAntiCheatAlert,
+  markAntiCheatAlertReviewed,
+} from '../services/communityService';
 import { MemberAvatar } from './MemberAvatar';
+import { copyFenSafely } from '../utils/fenUtils';
 
 interface AdminDashboardProps {
   currentAdminEmail: string;
   lang: Language;
   appConfig: AppConfig;
   builtInPuzzleCount: number;
+  antiCheatAlerts?: AntiCheatAlertRecord[];
   onConfigUpdated: (next: AppConfig) => void;
   onCustomPuzzlesUpdated: (puzzles: CustomPuzzleRecord[]) => void;
   onSelectPuzzleById: (puzzleId: string) => void;
 }
 
-type AdminSection = 'members' | 'puzzles' | 'settings';
+type AdminSection = 'members' | 'anticheat' | 'puzzles' | 'settings';
 
 export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   currentAdminEmail,
   lang,
   appConfig,
   builtInPuzzleCount,
+  antiCheatAlerts = [],
   onConfigUpdated,
   onCustomPuzzlesUpdated,
   onSelectPuzzleById,
@@ -154,6 +165,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         m.country.toLowerCase().includes(q)
     );
   }, [members, memberSearch]);
+
+  const unreadAlertsCount = useMemo(
+    () => antiCheatAlerts.filter((a) => a.status === 'unread').length,
+    [antiCheatAlerts]
+  );
+
+  const [copiedAlertFenId, setCopiedAlertFenId] = useState<string | null>(null);
+  const [busyAlertId, setBusyAlertId] = useState<string | null>(null);
 
   const totalPlatformSolved = useMemo(
     () => members.reduce((sum, m) => sum + m.puzzlesSolved, 0),
@@ -375,12 +394,18 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         </div>
 
         {/* Sub-Navigation */}
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-[#0B0F17]">
+        <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-[#0B0F17]">
           {(
             [
-              { id: 'members', icon: Users, label: lang === 'ar' ? 'المشتركون' : 'Members' },
-              { id: 'puzzles', icon: Sparkles, label: lang === 'ar' ? 'إضافة ألغاز' : 'Puzzles CMS' },
-              { id: 'settings', icon: Settings, label: lang === 'ar' ? 'إعدادات الموقع' : 'App Controls' },
+              { id: 'members', icon: Users, label: lang === 'ar' ? 'المشتركون' : 'Members', badge: 0 },
+              {
+                id: 'anticheat',
+                icon: ShieldAlert,
+                label: lang === 'ar' ? 'تنبيهات الغش' : 'Fair-Play Alerts',
+                badge: unreadAlertsCount,
+              },
+              { id: 'puzzles', icon: Sparkles, label: lang === 'ar' ? 'إضافة ألغاز' : 'Puzzles CMS', badge: 0 },
+              { id: 'settings', icon: Settings, label: lang === 'ar' ? 'إعدادات الموقع' : 'App Controls', badge: 0 },
             ] as const
           ).map((tab) => {
             const Icon = tab.icon;
@@ -395,8 +420,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5" />
+                <Icon className={`w-3.5 h-3.5 ${tab.id === 'anticheat' && tab.badge > 0 ? 'text-rose-500' : ''}`} />
                 <span>{tab.label}</span>
+                {tab.badge > 0 && (
+                  <span className="px-1.5 py-0.2 rounded-md bg-rose-600 text-white text-[10px] font-bold font-mono-tabular">
+                    {tab.badge}
+                  </span>
+                )}
               </button>
             );
           })}
@@ -1017,6 +1047,194 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             )}
           </div>
         </form>
+      )}
+
+      {/* SECTION 4: FAIR-PLAY ANTI-CHEAT ALERTS INBOX */}
+      {section === 'anticheat' && (
+        <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+          <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <ShieldAlert className="w-4 h-4 text-rose-500" />
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                {lang === 'ar' ? 'رسائل وتنبيهات محاولات الغش (Fair-Play Inbox)' : 'Fair-Play Anti-Cheat Alerts'}
+              </h2>
+            </div>
+            <span className="text-xs font-mono-tabular text-slate-500 dark:text-slate-400">
+              {lang === 'ar'
+                ? `${unreadAlertsCount} غير مقروء · ${antiCheatAlerts.length} إجمالي`
+                : `${unreadAlertsCount} unread · ${antiCheatAlerts.length} total`}
+            </span>
+          </div>
+
+          {antiCheatAlerts.length === 0 ? (
+            <div className="p-10 text-center space-y-2">
+              <CheckCircle2 className="w-8 h-8 text-emerald-500 mx-auto" />
+              <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                {lang === 'ar' ? 'لا توجد أي محاولات غش مسجلة' : 'No Fair-Play Violations Recorded'}
+              </p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                {lang === 'ar'
+                  ? 'سيظهر هنا إشعار فوري تلقائياً إذا حاول أي لاعب الغش أثناء المباريات الأون لاين.'
+                  : 'Automatic alerts will appear here immediately whenever a player triggers a Fair-Play violation during an online match.'}
+              </p>
+            </div>
+          ) : (
+            <div className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
+              {antiCheatAlerts.map((alert) => {
+                const violatorMember = members.find((m) => m.uid === alert.violatorUid);
+                const isSuspending = busyUid === alert.violatorUid;
+                const isAlertBusy = busyAlertId === alert.alertId;
+                const sourceLabels: Record<AntiCheatAlertRecord['source'], { ar: string; en: string }> = {
+                  tab_switch: { ar: 'مغادرة تبويب المباراة', en: 'Tab Switch' },
+                  window_blur: { ar: 'فقدان تركيز النافذة', en: 'Window Blur' },
+                  attempt_engine_lab: { ar: 'محاولة فتح مختبر المحرك', en: 'Engine Lab Attempt' },
+                  attempt_vs_engine: { ar: 'محاولة فتح وضع ضد المحرك', en: 'vs Engine Attempt' },
+                  attempt_copy_fen: { ar: 'محاولة نسخ الرقعة / FEN', en: 'FEN/Board Copy' },
+                  attempt_devtools: { ar: 'محاولة فتح أدوات المطور', en: 'DevTools Shortcut' },
+                };
+                const srcLabel = sourceLabels[alert.source] || sourceLabels.tab_switch;
+
+                return (
+                  <div
+                    key={alert.alertId}
+                    className={`p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 ${
+                      alert.status === 'unread' ? 'bg-rose-500/[0.04]' : ''
+                    }`}
+                  >
+                    <div className="space-y-1.5 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {alert.status === 'unread' && (
+                          <span className="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold">
+                            {lang === 'ar' ? 'جديد' : 'NEW'}
+                          </span>
+                        )}
+                        <span className="text-xs font-extrabold text-slate-900 dark:text-white">
+                          {alert.violatorName}
+                        </span>
+                        {alert.violatorEmail && (
+                          <span dir="ltr" className="text-[11px] font-mono-tabular text-slate-500">
+                            ({alert.violatorEmail})
+                          </span>
+                        )}
+                        <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[10px] font-bold">
+                          {lang === 'ar' ? srcLabel.ar : srcLabel.en}
+                        </span>
+                        <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-mono-tabular font-bold">
+                          {lang === 'ar' ? `مخالفة ${alert.strikeCount}/3` : `Strike ${alert.strikeCount}/3`}
+                        </span>
+                        {alert.forfeited && (
+                          <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-600 dark:text-rose-300 text-[10px] font-bold">
+                            {lang === 'ar' ? 'خسارة تلقائية' : 'Auto-Forfeited'}
+                          </span>
+                        )}
+                      </div>
+
+                      <p className="text-xs font-medium text-rose-700 dark:text-rose-300 flex items-center gap-1.5">
+                        <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                        <span>{lang === 'ar' ? alert.reasonAr : alert.reasonEn}</span>
+                      </p>
+
+                      <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+                        <span>
+                          {lang === 'ar' ? 'الخصم:' : 'Opponent:'} <strong>{alert.opponentName || '-'}</strong>
+                        </span>
+                        <span dir="ltr" className="font-mono-tabular">
+                          Match: {alert.matchId}
+                        </span>
+                        <span className="font-mono-tabular">
+                          {new Date(alert.createdAtMs).toLocaleString()}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                      {alert.fen && (
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            const ok = await copyFenSafely(alert.fen);
+                            if (ok) {
+                              setCopiedAlertFenId(alert.alertId);
+                              window.setTimeout(() => setCopiedAlertFenId(null), 1800);
+                            }
+                          }}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold cursor-pointer"
+                        >
+                          {copiedAlertFenId === alert.alertId ? (
+                            <Check className="w-3 h-3 text-emerald-500" />
+                          ) : (
+                            <Copy className="w-3 h-3" />
+                          )}
+                          <span>FEN</span>
+                        </button>
+                      )}
+
+                      {alert.status === 'unread' && (
+                        <button
+                          type="button"
+                          disabled={isAlertBusy}
+                          onClick={async () => {
+                            setBusyAlertId(alert.alertId);
+                            try {
+                              await markAntiCheatAlertReviewed(alert.alertId);
+                            } finally {
+                              setBusyAlertId(null);
+                            }
+                          }}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#1BA6B8]/15 text-[#0E7490] dark:text-[#22D3EE] text-[11px] font-bold cursor-pointer"
+                        >
+                          <Check className="w-3 h-3" />
+                          <span>{lang === 'ar' ? 'تمت المراجعة' : 'Mark Reviewed'}</span>
+                        </button>
+                      )}
+
+                      {violatorMember && !isAdminEmail(violatorMember.email) && (
+                        <button
+                          type="button"
+                          disabled={isSuspending}
+                          onClick={() => void handleToggleSuspend(violatorMember)}
+                          className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold cursor-pointer ${
+                            violatorMember.status === 'suspended'
+                              ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300'
+                              : 'bg-rose-500/15 text-rose-600 dark:text-rose-300'
+                          }`}
+                        >
+                          <Ban className="w-3 h-3" />
+                          <span>
+                            {violatorMember.status === 'suspended'
+                              ? lang === 'ar'
+                                ? 'إعادة تفعيل'
+                                : 'Reactivate'
+                              : lang === 'ar'
+                              ? 'إيقاف العضو'
+                              : 'Suspend'}
+                          </span>
+                        </button>
+                      )}
+
+                      <button
+                        type="button"
+                        disabled={isAlertBusy}
+                        onClick={async () => {
+                          setBusyAlertId(alert.alertId);
+                          try {
+                            await deleteAntiCheatAlert(alert.alertId);
+                          } finally {
+                            setBusyAlertId(null);
+                          }
+                        }}
+                        className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-rose-500 cursor-pointer"
+                        title={lang === 'ar' ? 'حذف التنبيه' : 'Delete alert'}
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
       )}
     </div>
   );

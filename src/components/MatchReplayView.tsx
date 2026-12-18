@@ -232,13 +232,12 @@ export const MatchReplayView: React.FC<MatchReplayViewProps> = ({
   }, [snapshots]);
 
   return (
-    <div className="flex flex-col lg:flex-row gap-4 lg:h-[calc(100dvh-74px)] lg:min-h-[600px]">
+    <div className="flex flex-col lg:flex-row gap-4 lg:h-[calc(100dvh-74px)] lg:min-h-[520px]">
       {/* Left/Center Full-Screen Realistic Board Stage */}
       <div className="flex-1 min-w-0 flex flex-col items-center justify-center">
         <div className="w-full h-full flex flex-col items-center justify-center">
           <div
-            className="flex flex-col justify-between gap-1.5 w-full"
-            style={{ maxWidth: 'min(100%, calc(100dvh - 196px))' }}
+            className="flex flex-col justify-between gap-1.5 w-full max-w-[min(100%,520px)] lg:max-w-[min(100%,max(320px,calc(100dvh-215px)))]"
           >
             <PlayerBar
               fen={currentSnap.fen}
@@ -370,7 +369,7 @@ export const MatchReplayView: React.FC<MatchReplayViewProps> = ({
       </div>
 
       {/* Right Grandmaster Match Theater & Replay Sidebar */}
-      <aside className="w-full lg:w-[420px] xl:w-[450px] shrink-0 flex flex-col gap-3 lg:h-full lg:overflow-y-auto pb-2">
+      <aside className="w-full lg:w-[390px] xl:w-[450px] shrink-0 flex flex-col gap-3 lg:h-full lg:overflow-y-auto pb-2">
         {/* Historical Match Header Card */}
         <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
           <div className="relative h-24 w-full overflow-hidden bg-slate-900">
