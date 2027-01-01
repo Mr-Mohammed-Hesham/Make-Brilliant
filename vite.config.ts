@@ -1,24 +1,17 @@
-
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
-
-const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(() => {
   const hmrDisabled = process.env.DISABLE_HMR === 'true';
 
   return {
-    base: '/Make-Brilliant/',
-
     plugins: [
       react(),
       tailwindcss(),
-
       ...(hmrDisabled
         ? [
             {
@@ -36,56 +29,56 @@ export default defineConfig(() => {
             },
           ]
         : []),
-
       VitePWA({
         registerType: 'autoUpdate',
-
         includeAssets: [
+          'logo.png',
           'icon.svg',
+          'favicon.ico',
           'favicon-32x32.png',
           'apple-touch-icon.png',
+          'pwa-192x192.png',
+          'pwa-512x512.png',
+          'pwa-maskable-512x512.png',
         ],
-
         manifest: {
-          id: '/Make-Brilliant/',
-          name: 'Make a Brilliant',
-          short_name: 'Brilliant !!',
-          lang: 'ar',
-          description:
-            'تدرب على ألغاز التضحيات والنقلات العبقرية في الشطرنج مع تحليل محركات الشطرنج العالمية ولوحة إحصائيات متكاملة.',
-          theme_color: '#0B0F17',
-          background_color: '#0B0F17',
+          id: '/',
+          name: 'Make Brilliant',
+          short_name: 'Make Brilliant',
+          description: 'Make Brilliant',
+          theme_color: '#0B0F1B',
+          background_color: '#0B0F1B',
           display: 'standalone',
-          start_url: '/Make-Brilliant/',
-          scope: '/Make-Brilliant/',
-
+          start_url: '/',
+          scope: '/',
           icons: [
             {
-              src: '/Make-Brilliant/pwa-192x192.png',
+              src: '/pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/Make-Brilliant/pwa-512x512.png',
+              src: '/pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/Make-Brilliant/pwa-maskable-512x512.png',
+              src: '/pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
             },
           ],
         },
-
         workbox: {
+          skipWaiting: true,
+          clientsClaim: true,
+          cleanupOutdatedCaches: true,
           maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
           globIgnores: ['screenshots/**', 'engine/**'],
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
-
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
@@ -117,48 +110,40 @@ export default defineConfig(() => {
             },
           ],
         },
-
         devOptions: {
           enabled: true,
           type: 'module',
         },
       }),
-
-      // Preserve unbundled assets used by the application.
+      // Copies src/assets into dist/ so root-relative URLs like
+      // "/src/assets/images/..." (e.g. generate_image output) still resolve
+      // in production builds. Do not remove.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
-
         closeBundle(error?: Error): void {
           if (error) {
             return;
           }
-
-          const distDir = path.resolve(projectRoot, 'dist');
-          const srcAssets = path.resolve(projectRoot, 'src/assets');
+          const distDir = path.resolve(__dirname, 'dist');
+          const srcAssets = path.resolve(__dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
-
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {
-              recursive: true,
-              force: true,
-            });
+            fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
           }
         },
       },
     ],
-
     resolve: {
       alias: {
-        '@': projectRoot,
+        '@': path.resolve(__dirname, '.'),
       },
     },
-
     server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR.
+      // HMR is disabled in AI Studio via DISABLE_HMR env var.
+      // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
-
-      // Disable file watching during AI Studio agent edits.
+      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
   };

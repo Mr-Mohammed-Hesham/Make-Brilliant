@@ -109,8 +109,8 @@ export const GmailAuthGate: React.FC<GmailAuthGateProps> = ({
       <header className="px-3 sm:px-5 h-14 flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800">
         <div className="flex items-center gap-2 min-w-0">
           <BrandLogo size="sm" />
-          <span className="font-display text-sm sm:text-lg font-extrabold tracking-tight truncate max-w-[125px] sm:max-w-none">
-            Make a Brilliant
+          <span className="font-display text-sm sm:text-lg font-extrabold tracking-tight truncate max-w-[140px] sm:max-w-none">
+            Make Brilliant
           </span>
         </div>
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -142,7 +142,7 @@ export const GmailAuthGate: React.FC<GmailAuthGateProps> = ({
               <BrandLogo size="lg" />
             </div>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Make a Brilliant
+              Make Brilliant
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
               {lang === 'ar'

@@ -56,15 +56,15 @@ export const PuzzleVictoryModal: React.FC<PuzzleVictoryModalProps> = ({
     const title = lang === 'ar' ? puzzle.titleAr : puzzle.titleEn;
     const shareText =
       lang === 'ar'
-        ? `مبروك! وجدت النقلة العبقرية (${brilliantSan}!!) في لغز "${title}" (${puzzle.playerWhite} ضد ${puzzle.playerBlack}) على Make a Brilliant!\nتصنيفي الآن: ${stats.rating} Elo (${currRank.titleAr}) · سلسلة الانتصارات: ${stats.currentStreak}`
-        : `Brilliant Move (${brilliantSan}!!) solved in "${title}" (${puzzle.playerWhite} vs ${puzzle.playerBlack}) on Make a Brilliant!\nRating: ${stats.rating} Elo (${currRank.titleEn}) · Streak: ${stats.currentStreak}`;
+        ? `مبروك! وجدت النقلة العبقرية (${brilliantSan}!!) في لغز "${title}" (${puzzle.playerWhite} ضد ${puzzle.playerBlack}) على Make Brilliant!\nتصنيفي الآن: ${stats.rating} Elo (${currRank.titleAr}) · سلسلة الانتصارات: ${stats.currentStreak}`
+        : `Brilliant Move (${brilliantSan}!!) solved in "${title}" (${puzzle.playerWhite} vs ${puzzle.playerBlack}) on Make Brilliant!\nRating: ${stats.rating} Elo (${currRank.titleEn}) · Streak: ${stats.currentStreak}`;
 
     const shareUrl = typeof window !== 'undefined' ? window.location.origin : '';
 
     if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
       try {
         await navigator.share({
-          title: 'Make a Brilliant',
+          title: 'Make Brilliant',
           text: shareText,
           url: shareUrl,
         });

@@ -618,7 +618,7 @@ export default function App() {
             className="min-w-0 inline-flex items-center gap-1.5 sm:gap-2 font-display text-sm sm:text-lg xl:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white whitespace-nowrap cursor-pointer"
           >
             <BrandLogo size="sm" />
-            <span className="truncate max-w-[125px] sm:max-w-none">Make a Brilliant</span>
+            <span className="truncate max-w-[140px] sm:max-w-none">Make Brilliant</span>
           </button>
 
           {/* Zone 2: Clean Single-Line Nav Links */}

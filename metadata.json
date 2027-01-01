@@ -1,6 +1,6 @@
 {
-  "name": "Make a Brilliant",
-  "description": "منصة ألغاز شطرنج احترافية متخصصة في التضحيات والنقلات العبقرية (Brilliant Moves !!) مع تحليل محركات الشطرنج العالمية ولوحة تحكم شاملة للأداء.",
+  "name": "Make Brilliant",
+  "description": "Make Brilliant",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
