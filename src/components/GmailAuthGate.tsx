@@ -28,6 +28,7 @@ interface GmailAuthGateProps {
   lang: Language;
   darkMode: boolean;
   externalError?: string | null;
+  onRetryConnection?: () => Promise<void> | void;
   onToggleLang: () => void;
   onToggleDarkMode: () => void;
 }
@@ -36,6 +37,7 @@ export const GmailAuthGate: React.FC<GmailAuthGateProps> = ({
   lang,
   darkMode,
   externalError,
+  onRetryConnection,
   onToggleLang,
   onToggleDarkMode,
 }) => {
@@ -52,6 +54,9 @@ export const GmailAuthGate: React.FC<GmailAuthGateProps> = ({
     setRetryingDb(true);
     try {
       await testConnection();
+      if (onRetryConnection) {
+        await onRetryConnection();
+      }
     } finally {
       setRetryingDb(false);
     }
@@ -172,24 +177,38 @@ export const GmailAuthGate: React.FC<GmailAuthGateProps> = ({
             </div>
           </div>
 
-          {(dbStatus === 'offline' || dbStatus === 'permission-denied') && (
+          {(dbStatus === 'offline' ||
+            dbStatus === 'webchannel-blocked' ||
+            dbStatus === 'permission-denied') && (
             <div className="rounded-xl bg-amber-500/10 border border-amber-500/35 p-3.5 space-y-2 text-xs text-amber-800 dark:text-amber-200">
               <div className="flex items-start gap-2">
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-500" />
                 <div className="space-y-1">
                   <p className="font-bold">
-                    {dbStatus === 'offline'
+                    {dbStatus === 'webchannel-blocked'
                       ? lang === 'ar'
-                        ? `قاعدة بيانات Firestore غير مفعّلة بعد في مشروع (${FIREBASE_PROJECT_ID})`
-                        : `Firestore database is unreachable or not created yet in (${FIREBASE_PROJECT_ID})`
+                        ? 'قاعدة البيانات تعمل، لكن المتصفح يحجب البث المباشر (WebChannel)'
+                        : 'Database is online, but live WebChannel stream is blocked'
+                      : dbStatus === 'offline'
+                      ? lang === 'ar'
+                        ? 'تعذّر وصول المتصفح إلى خادم Firestore الآن'
+                        : 'Browser could not reach firestore.googleapis.com'
                       : lang === 'ar'
                       ? `قواعد أمان Firestore في (${FIREBASE_PROJECT_ID}) ترفض الاتصال الاختباري`
                       : `Firestore rules in (${FIREBASE_PROJECT_ID}) need to be published`}
                   </p>
                   <p className="text-[11px] opacity-90 leading-relaxed">
-                    {lang === 'ar'
-                      ? `في مشروع ${FIREBASE_PROJECT_ID}: تأكد من تفعيل قاعدة بيانات Firestore ونشر قواعد الأمان وتسجيل الدخول بحساب Google.`
-                      : `In Firebase project ${FIREBASE_PROJECT_ID}: ensure Firestore, security rules, and Google Sign-In are enabled.`}
+                    {dbStatus === 'webchannel-blocked'
+                      ? lang === 'ar'
+                        ? 'تحقق من إيقاف مانع الإعلانات / Brave Shields / VPN أو البروكسي مؤقتاً ثم اضغط إعادة المحاولة.'
+                        : 'Try temporarily disabling ad-blockers, Brave Shields, VPN, or proxy, then retry.'
+                      : dbStatus === 'offline'
+                      ? lang === 'ar'
+                        ? 'تأكد من اتصال الإنترنت أو أوقف VPN / مانع الإعلانات / جدار الحماية الذي قد يحجب firestore.googleapis.com، ثم أعد المحاولة.'
+                        : 'Check your internet connection or disable any VPN, ad-blocker, or firewall blocking firestore.googleapis.com, then retry.'
+                      : lang === 'ar'
+                      ? `في مشروع ${FIREBASE_PROJECT_ID}: تأكد من نشر قواعد الأمان وتسجيل الدخول بحساب Google.`
+                      : `In Firebase project ${FIREBASE_PROJECT_ID}: ensure security rules and Google Sign-In are enabled.`}
                   </p>
                 </div>
               </div>
@@ -206,8 +225,22 @@ export const GmailAuthGate: React.FC<GmailAuthGateProps> = ({
           )}
 
           {activeError && (
-            <div className="rounded-xl bg-rose-500/10 border border-rose-500/30 px-3.5 py-2.5 text-xs text-rose-700 dark:text-rose-300 text-center">
-              {activeError}
+            <div className="rounded-xl bg-rose-500/10 border border-rose-500/30 px-3.5 py-2.5 text-xs text-rose-700 dark:text-rose-300 text-center space-y-2">
+              <p>{activeError}</p>
+              {onRetryConnection &&
+                dbStatus !== 'offline' &&
+                dbStatus !== 'webchannel-blocked' &&
+                dbStatus !== 'permission-denied' && (
+                  <button
+                    type="button"
+                    onClick={handleRetryConnection}
+                    disabled={retryingDb}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 font-semibold text-[11px] cursor-pointer"
+                  >
+                    <RefreshCw className={`w-3 h-3 ${retryingDb ? 'animate-spin' : ''}`} />
+                    <span>{lang === 'ar' ? 'إعادة المحاولة' : 'Retry'}</span>
+                  </button>
+                )}
             </div>
           )}
 

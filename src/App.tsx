@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged, signOut, User } from 'firebase/auth';
 import {
   Ban,
@@ -160,9 +160,62 @@ export default function App() {
     audioFx.setMuted(muted);
   }, [muted]);
 
+  const langRef = useRef(lang);
+  useEffect(() => {
+    langRef.current = lang;
+  }, [lang]);
+
+  const loadMemberWorkspace = useCallback(async (user: User) => {
+    const activeLang = langRef.current;
+    setLoadingProfile(true);
+    setAuthGateError(null);
+    try {
+      const [memberProfile, memberAttempts, livePuzzles, cfg] = await Promise.all([
+        ensureMemberProfile(user),
+        fetchMemberAttempts(user.uid),
+        fetchCustomPuzzles(false),
+        fetchAppConfig(),
+      ]);
+      setProfile(memberProfile);
+      setAttempts(memberAttempts);
+      setCustomPuzzles(livePuzzles);
+      setAppConfig(cfg);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (msg === 'SIGNUPS_DISABLED') {
+        setAuthGateError(
+          activeLang === 'ar'
+            ? 'تم إيقاف التسجيلات الجديدة مؤقتاً من قِبل الإدارة.'
+            : 'New member signups are temporarily paused by the administrator.'
+        );
+        await signOut(auth).catch(() => {});
+      } else if (msg.includes('the client is offline') || msg.includes('unavailable')) {
+        setAuthGateError(
+          activeLang === 'ar'
+            ? 'تعذّر وصول المتصفح إلى خادم Firestore (firestore.googleapis.com). تأكد من اتصال الإنترنت، أو أوقف مانع الإعلانات / VPN / البروكسي مؤقتاً ثم اضغط إعادة المحاولة.'
+            : 'Your browser could not reach firestore.googleapis.com. Check your internet connection, or temporarily disable ad-blockers / VPN / proxy and retry.'
+        );
+      } else if (msg.includes('Missing or insufficient permissions') || msg.includes('permission-denied')) {
+        setAuthGateError(
+          activeLang === 'ar'
+            ? `تم رفض الصلاحية من Firestore في مشروع ${FIREBASE_PROJECT_ID}.`
+            : `Firestore permission denied in ${FIREBASE_PROJECT_ID}.`
+        );
+      } else {
+        setAuthGateError(
+          activeLang === 'ar'
+            ? 'تعذّر تحميل بيانات حسابك. يرجى المحاولة مرة أخرى.'
+            : 'Could not load your member profile. Please try again.'
+        );
+      }
+    } finally {
+      setLoadingProfile(false);
+    }
+  }, []);
+
   // Auth Readiness Gate
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, async (user) => {
+    const unsub = onAuthStateChanged(auth, (user) => {
       setFirebaseUser(user);
       setAuthReady(true);
 
@@ -173,53 +226,10 @@ export default function App() {
         return;
       }
 
-      setLoadingProfile(true);
-      setAuthGateError(null);
-      try {
-        const [memberProfile, memberAttempts, livePuzzles, cfg] = await Promise.all([
-          ensureMemberProfile(user),
-          fetchMemberAttempts(user.uid),
-          fetchCustomPuzzles(false),
-          fetchAppConfig(),
-        ]);
-        setProfile(memberProfile);
-        setAttempts(memberAttempts);
-        setCustomPuzzles(livePuzzles);
-        setAppConfig(cfg);
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : String(err);
-        if (msg === 'SIGNUPS_DISABLED') {
-          setAuthGateError(
-            lang === 'ar'
-              ? 'تم إيقاف التسجيلات الجديدة مؤقتاً من قِبل الإدارة.'
-              : 'New member signups are temporarily paused by the administrator.'
-          );
-          await signOut(auth).catch(() => {});
-        } else if (msg.includes('the client is offline') || msg.includes('unavailable')) {
-          setAuthGateError(
-            lang === 'ar'
-              ? `تعذّر الاتصال بقاعدة بيانات Firestore في مشروع ${FIREBASE_PROJECT_ID}. تأكد من تفعيل قاعدة البيانات في Firebase.`
-              : `Cannot reach Firestore in ${FIREBASE_PROJECT_ID}. Verify the Firestore database is reachable.`
-          );
-        } else if (msg.includes('Missing or insufficient permissions') || msg.includes('permission-denied')) {
-          setAuthGateError(
-            lang === 'ar'
-              ? `تم رفض الصلاحية من Firestore في مشروع ${FIREBASE_PROJECT_ID}.`
-              : `Firestore permission denied in ${FIREBASE_PROJECT_ID}.`
-          );
-        } else {
-          setAuthGateError(
-            lang === 'ar'
-              ? 'تعذّر تحميل بيانات حسابك. يرجى المحاولة مرة أخرى.'
-              : 'Could not load your member profile. Please try again.'
-          );
-        }
-      } finally {
-        setLoadingProfile(false);
-      }
+      void loadMemberWorkspace(user);
     });
     return () => unsub();
-  }, []);
+  }, [loadMemberWorkspace]);
 
   // Track active online PvP matches across the whole app for Fair-Play Anti-Cheat lockout
   useEffect(() => {
@@ -546,6 +556,9 @@ export default function App() {
         lang={lang}
         darkMode={darkMode}
         externalError={authGateError}
+        onRetryConnection={
+          firebaseUser ? () => loadMemberWorkspace(firebaseUser) : undefined
+        }
         onToggleLang={() => setLang((l) => (l === 'ar' ? 'en' : 'ar'))}
         onToggleDarkMode={() => setDarkMode((d) => !d)}
       />

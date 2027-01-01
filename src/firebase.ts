@@ -15,7 +15,11 @@ const app = initializeApp(firebaseConfig);
 
 export const db = initializeFirestore(
   app,
-  { experimentalAutoDetectLongPolling: true },
+  {
+    experimentalAutoDetectLongPolling: true,
+    experimentalLongPollingOptions: { timeoutSeconds: 20 },
+    ignoreUndefinedProperties: true,
+  },
   firebaseConfig.firestoreDatabaseId
 );
 export const auth = getAuth(app);
@@ -58,6 +62,42 @@ export interface FirestoreErrorInfo {
   };
 }
 
+export function isTransientFirestoreError(error: unknown): boolean {
+  const message = error instanceof Error ? error.message : String(error);
+  const code =
+    typeof error === 'object' && error !== null && 'code' in error
+      ? String((error as { code?: unknown }).code || '')
+      : '';
+  return (
+    code === 'unavailable' ||
+    code === 'deadline-exceeded' ||
+    message.includes('the client is offline') ||
+    message.includes('code=unavailable') ||
+    message.includes('Could not reach Cloud Firestore backend') ||
+    message.includes('unavailable')
+  );
+}
+
+export async function retryFirestoreOp<T>(
+  operation: () => Promise<T>,
+  maxAttempts = 3,
+  baseDelayMs = 900
+): Promise<T> {
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await operation();
+    } catch (error) {
+      lastError = error;
+      if (!isTransientFirestoreError(error) || attempt === maxAttempts) {
+        throw error;
+      }
+      await new Promise((resolve) => setTimeout(resolve, baseDelayMs * attempt));
+    }
+  }
+  throw lastError;
+}
+
 export function handleFirestoreError(
   error: unknown,
   operationType: OperationType,
@@ -88,10 +128,12 @@ export type FirestoreConnectionStatus =
   | 'checking'
   | 'connected'
   | 'offline'
+  | 'webchannel-blocked'
   | 'permission-denied';
 
 let currentStatus: FirestoreConnectionStatus = 'checking';
 const statusListeners = new Set<(status: FirestoreConnectionStatus) => void>();
+let activeConnectionCheck: Promise<FirestoreConnectionStatus> | null = null;
 
 function setConnectionStatus(next: FirestoreConnectionStatus) {
   currentStatus = next;
@@ -108,26 +150,72 @@ export function subscribeFirestoreStatus(
   };
 }
 
-export async function testConnection(): Promise<FirestoreConnectionStatus> {
-  setConnectionStatus('checking');
-  try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
-    setConnectionStatus('connected');
-    return 'connected';
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    if (message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
-      setConnectionStatus('offline');
-      return 'offline';
-    }
-    if (message.includes('Missing or insufficient permissions') || message.includes('permission-denied')) {
-      setConnectionStatus('permission-denied');
-      return 'permission-denied';
-    }
-    setConnectionStatus('connected');
-    return 'connected';
+async function probeFirestoreRestReachability(): Promise<boolean> {
+  if (typeof fetch !== 'function' || !firebaseConfig.projectId || !firebaseConfig.apiKey) {
+    return false;
   }
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 4500);
+  try {
+    const encodedDb = encodeURIComponent(FIRESTORE_DATABASE_ID);
+    const encodedKey = encodeURIComponent(firebaseConfig.apiKey);
+    const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/${encodedDb}/documents/test/connection?key=${encodedKey}`;
+    const res = await fetch(url, { method: 'GET', signal: controller.signal });
+    return res.status === 200 || res.status === 403 || res.status === 404;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+export async function testConnection(): Promise<FirestoreConnectionStatus> {
+  if (activeConnectionCheck) {
+    return activeConnectionCheck;
+  }
+  setConnectionStatus('checking');
+  activeConnectionCheck = (async () => {
+    try {
+      await retryFirestoreOp(
+        async () => {
+          await getDocFromServer(doc(db, 'test', 'connection'));
+        },
+        2,
+        800
+      );
+      setConnectionStatus('connected');
+      return 'connected';
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      if (isTransientFirestoreError(error)) {
+        const restReachable = await probeFirestoreRestReachability();
+        if (restReachable) {
+          console.warn(
+            'Firestore HTTPS REST is reachable, but the live WebChannel stream was blocked by the browser, extension, VPN, or proxy.'
+          );
+          setConnectionStatus('webchannel-blocked');
+          return 'webchannel-blocked';
+        }
+        console.warn(
+          'Browser could not reach firestore.googleapis.com. Check internet connection, VPN, firewall, or ad-blocker.'
+        );
+        setConnectionStatus('offline');
+        return 'offline';
+      }
+      if (
+        message.includes('Missing or insufficient permissions') ||
+        message.includes('permission-denied')
+      ) {
+        setConnectionStatus('permission-denied');
+        return 'permission-denied';
+      }
+      setConnectionStatus('connected');
+      return 'connected';
+    } finally {
+      activeConnectionCheck = null;
+    }
+  })();
+  return activeConnectionCheck;
 }
 
 void testConnection();

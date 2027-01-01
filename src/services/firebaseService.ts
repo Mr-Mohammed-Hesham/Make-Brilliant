@@ -15,7 +15,7 @@ import {
   where,
   writeBatch,
 } from 'firebase/firestore';
-import { db, handleFirestoreError, OperationType } from '../firebase';
+import { db, handleFirestoreError, OperationType, retryFirestoreOp } from '../firebase';
 import {
   AppConfig,
   CustomPuzzleRecord,
@@ -164,7 +164,7 @@ export async function ensureMemberProfile(user: User): Promise<MemberProfile> {
   const userPath = `users/${user.uid}`;
   let existingSnap;
   try {
-    existingSnap = await getDoc(doc(db, 'users', user.uid));
+    existingSnap = await retryFirestoreOp(() => getDoc(doc(db, 'users', user.uid)));
   } catch (error) {
     handleFirestoreError(error, OperationType.GET, userPath);
   }
@@ -348,7 +348,7 @@ export async function fetchMemberAttempts(uid: string): Promise<PuzzleAttemptRec
       orderBy('createdAt', 'desc'),
       limit(100)
     );
-    const snap = await getDocs(q);
+    const snap = await retryFirestoreOp(() => getDocs(q));
     return snap.docs.map((d) => {
       const data = d.data();
       const ts = data.createdAt instanceof Timestamp ? data.createdAt.toMillis() : Date.now();
@@ -839,7 +839,7 @@ export async function fetchCustomPuzzles(includeHidden: boolean): Promise<Custom
     const q = includeHidden
       ? query(collection(db, 'customPuzzles'), limit(100))
       : query(collection(db, 'customPuzzles'), where('isActive', '==', true), limit(100));
-    const snap = await getDocs(q);
+    const snap = await retryFirestoreOp(() => getDocs(q));
     return snap.docs.map((d) => {
       const data = d.data();
       return {
