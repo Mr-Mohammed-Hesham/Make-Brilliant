@@ -34,7 +34,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ size = 'sm' }) => {
 
   return (
     <img
-      src="/logo.png?v=2"
+      src={`${import.meta.env.BASE_URL}logo.png?v=2`}
       alt="Make Brilliant"
       referrerPolicy="no-referrer"
       onError={() => setImgError(true)}

@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 
-export const MATCH_HERO_ARTWORK = '/src/assets/images/match_opera_paris_1797094455364.jpg';
+const ASSET_BASE = `${import.meta.env.BASE_URL}src/assets/images/`;
+
+export const MATCH_HERO_ARTWORK = `${ASSET_BASE}match_opera_paris_1797094455364.jpg`;
 
 const GM_PORTRAIT_MAP: { match: RegExp; src: string }[] = [
-  { match: /morphy/i, src: '/src/assets/images/gm_paul_morphy_1797094452924.jpg' },
-  { match: /\btal\b/i, src: '/src/assets/images/gm_mikhail_tal_1797094454869.jpg' },
-  { match: /fischer/i, src: '/src/assets/images/gm_bobby_fischer_1797094455335.jpg' },
-  { match: /kasparov/i, src: '/src/assets/images/gm_garry_kasparov_1797094454264.jpg' },
-  { match: /carlsen/i, src: '/src/assets/images/gm_magnus_carlsen_1797094459358.jpg' },
+  { match: /morphy/i, src: `${ASSET_BASE}gm_paul_morphy_1797094452924.jpg` },
+  { match: /\btal\b/i, src: `${ASSET_BASE}gm_mikhail_tal_1797094454869.jpg` },
+  { match: /fischer/i, src: `${ASSET_BASE}gm_bobby_fischer_1797094455335.jpg` },
+  { match: /kasparov/i, src: `${ASSET_BASE}gm_garry_kasparov_1797094454264.jpg` },
+  { match: /carlsen/i, src: `${ASSET_BASE}gm_magnus_carlsen_1797094459358.jpg` },
 ];
 
 export function getPlayerPortraitUrl(name: string): string | null {

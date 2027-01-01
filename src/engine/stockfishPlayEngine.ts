@@ -235,7 +235,9 @@ class StockfishPlayEngine {
     const supportsWasm =
       typeof WebAssembly === 'object' &&
       WebAssembly.validate(Uint8Array.of(0x0, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00));
-    const scriptUrl = supportsWasm ? '/engine/stockfish.wasm.js' : '/engine/stockfish.js';
+    const scriptUrl = `${import.meta.env.BASE_URL}${
+      supportsWasm ? 'engine/stockfish.wasm.js' : 'engine/stockfish.js'
+    }`;
 
     const worker = new Worker(scriptUrl);
     this.worker = worker;

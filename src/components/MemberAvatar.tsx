@@ -16,6 +16,13 @@ export const PRESET_AVATARS = [
   { id: 'carlsen', labelAr: 'ماغنوس كارلسن', labelEn: 'Magnus Carlsen', src: '/src/assets/images/gm_magnus_carlsen_1797094459358.jpg' },
 ];
 
+export function resolveAssetUrl(path: string): string {
+  if (path.startsWith('/src/assets/images/')) {
+    return `${import.meta.env.BASE_URL}${path.slice(1)}`;
+  }
+  return path;
+}
+
 export const MemberAvatar: React.FC<MemberAvatarProps> = ({
   name,
   avatarUrl,
@@ -31,7 +38,7 @@ export const MemberAvatar: React.FC<MemberAvatarProps> = ({
       : avatarUrl &&
         avatarUrl !== 'custom' &&
         (avatarUrl.startsWith('https://') || avatarUrl.startsWith('/src/assets/images/'))
-      ? avatarUrl
+      ? resolveAssetUrl(avatarUrl)
       : null;
 
   const sizeMap: Record<NonNullable<MemberAvatarProps['size']>, string> = {

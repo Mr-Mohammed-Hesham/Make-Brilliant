@@ -29,7 +29,7 @@ import {
   normalizeDisplayName,
   sanitizeAvatarUrl,
 } from '../services/firebaseService';
-import { MemberAvatar, PRESET_AVATARS } from './MemberAvatar';
+import { MemberAvatar, PRESET_AVATARS, resolveAssetUrl } from './MemberAvatar';
 import { HonorRollBoard } from './HonorRollBoard';
 
 interface MemberDashboardProps {
@@ -452,7 +452,7 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
                       }`}
                     >
                       <img
-                        src={preset.src}
+                        src={resolveAssetUrl(preset.src)}
                         alt={preset.labelEn}
                         className="w-full h-full object-cover object-top"
                       />

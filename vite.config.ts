@@ -5,10 +5,19 @@ import path from 'path';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-export default defineConfig(() => {
+export default defineConfig(({ command }) => {
   const hmrDisabled = process.env.DISABLE_HMR === 'true';
+  const rawBase = process.env.VITE_BASE_PATH?.trim();
+  const base = rawBase
+    ? rawBase.endsWith('/')
+      ? rawBase
+      : `${rawBase}/`
+    : command === 'build'
+    ? './'
+    : '/';
 
   return {
+    base,
     plugins: [
       react(),
       tailwindcss(),
@@ -42,30 +51,30 @@ export default defineConfig(() => {
           'pwa-maskable-512x512.png',
         ],
         manifest: {
-          id: '/',
+          id: base,
           name: 'Make Brilliant',
           short_name: 'Make Brilliant',
           description: 'Make Brilliant',
           theme_color: '#0B0F1B',
           background_color: '#0B0F1B',
           display: 'standalone',
-          start_url: '/',
-          scope: '/',
+          start_url: base,
+          scope: base,
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: 'pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: 'pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: 'pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
