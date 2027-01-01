@@ -23,6 +23,7 @@ import {
   AntiCheatSource,
   DmMessage,
   DmThread,
+  FairMatchMode,
   FriendshipRecord,
   FriendshipStatus,
   GlobalChatMessage,
@@ -30,11 +31,12 @@ import {
   OnlineMatchChatMessage,
   OnlineMatchRecord,
   PublicLeaderboardEntry,
+  SkillTier,
   SocialComment,
   SocialPost,
   SocialPostCategory,
 } from '../types/chess';
-import { getPlayerRank } from '../utils/storage';
+import { getPlayerRank, getSkillTierFromElo } from '../utils/storage';
 
 const INITIAL_FEN = new Chess().fen();
 
@@ -56,7 +58,17 @@ function cleanAvatarRef(avatarUrl?: string): string {
   return '';
 }
 
+function parseTier(val: unknown, rating: number): SkillTier {
+  if (val === 'beginner' || val === 'intermediate' || val === 'professional') {
+    return val;
+  }
+  return getSkillTierFromElo(rating);
+}
+
 function mapOnlineMatch(id: string, data: Record<string, unknown>): OnlineMatchRecord {
+  const whiteRating = Number(data.whiteRating ?? 1400);
+  const blackRating = Number(data.blackRating ?? 1400);
+  const fairMatchMode: FairMatchMode = data.fairMatchMode === 'balanced' ? 'balanced' : 'friendly';
   return {
     matchId: String(data.matchId || id),
     status: (data.status as OnlineMatchRecord['status']) || 'waiting',
@@ -68,8 +80,13 @@ function mapOnlineMatch(id: string, data: Record<string, unknown>): OnlineMatchR
     blackName: String(data.blackName || ''),
     whiteAvatar: String(data.whiteAvatar || ''),
     blackAvatar: String(data.blackAvatar || ''),
-    whiteRating: Number(data.whiteRating ?? 1400),
-    blackRating: Number(data.blackRating ?? 1400),
+    whiteRating,
+    blackRating,
+    whiteSkillTier: data.whiteSkillTier ? parseTier(data.whiteSkillTier, whiteRating) : undefined,
+    blackSkillTier: data.blackSkillTier ? parseTier(data.blackSkillTier, blackRating) : undefined,
+    fairMatchMode,
+    maxEloDiff: Number(data.maxEloDiff ?? (fairMatchMode === 'balanced' ? 350 : 4000)),
+    ranked: typeof data.ranked === 'boolean' ? data.ranked : true,
     targetOpponentUid: String(data.targetOpponentUid || ''),
     fen: String(data.fen || INITIAL_FEN),
     pgnMoves: Array.isArray(data.pgnMoves) ? data.pgnMoves.map(String) : [],
@@ -113,15 +130,24 @@ export async function fetchMemberDirectory(maxLimit = 150): Promise<PublicLeader
   const snap = await getDocs(q);
   return snap.docs.map((d) => {
     const data = d.data();
+    const rating = Number(data.rating ?? 1400);
     return {
       usernameKey: d.id,
       ownerUid: String(data.ownerUid || ''),
       displayName: String(data.displayName || 'Player'),
       avatarUrl: String(data.avatarUrl || ''),
-      rating: Number(data.rating ?? 1400),
-      level: Number(data.level ?? 2),
+      rating,
+      level: Number(data.level ?? getPlayerRank(rating).level),
+      skillTier: parseTier(data.skillTier, rating),
       puzzlesSolved: Number(data.puzzlesSolved ?? 0),
       brilliantMovesFound: Number(data.brilliantMovesFound ?? 0),
+      matchesPlayed: Number(data.matchesPlayed ?? 0),
+      matchWins: Number(data.matchWins ?? 0),
+      currentWinStreak: Number(data.currentWinStreak ?? 0),
+      bestWinStreak: Number(data.bestWinStreak ?? 0),
+      dailyPuzzlesCount: Number(data.dailyPuzzlesCount ?? 0),
+      dailyPuzzlesDate: String(data.dailyPuzzlesDate || ''),
+      bestDailyPuzzles: Number(data.bestDailyPuzzles ?? 0),
     };
   });
 }
@@ -227,6 +253,8 @@ export async function createOnlineMatch(
     incrementSeconds: number;
     creatorColor: 'w' | 'b' | 'random';
     targetOpponentUid?: string;
+    fairMatchMode?: FairMatchMode;
+    maxEloDiff?: number;
   }
 ): Promise<string> {
   const matchId = `m_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
@@ -241,6 +269,14 @@ export async function createOnlineMatch(
   const initialMs = tcSec * 1000;
   const avatar = cleanAvatarRef(profile.avatarUrl);
   const name = profile.displayName.slice(0, 40);
+  const creatorRating = Math.round(profile.rating);
+  const creatorTier = profile.skillTier || getSkillTierFromElo(creatorRating);
+  const fairMatchMode: FairMatchMode = options.fairMatchMode === 'friendly' ? 'friendly' : 'balanced';
+  const maxEloDiff =
+    fairMatchMode === 'balanced'
+      ? Math.max(100, Math.min(1000, Math.round(options.maxEloDiff ?? 350)))
+      : 4000;
+  const ranked = fairMatchMode === 'balanced';
   const now = serverTimestamp();
 
   await setDoc(doc(db, 'online_matches', matchId), {
@@ -254,8 +290,13 @@ export async function createOnlineMatch(
     blackName: chosenColor === 'b' ? name : '',
     whiteAvatar: chosenColor === 'w' ? avatar : '',
     blackAvatar: chosenColor === 'b' ? avatar : '',
-    whiteRating: chosenColor === 'w' ? Math.round(profile.rating) : 0,
-    blackRating: chosenColor === 'b' ? Math.round(profile.rating) : 0,
+    whiteRating: chosenColor === 'w' ? creatorRating : 0,
+    blackRating: chosenColor === 'b' ? creatorRating : 0,
+    whiteSkillTier: chosenColor === 'w' ? creatorTier : 'intermediate',
+    blackSkillTier: chosenColor === 'b' ? creatorTier : 'intermediate',
+    fairMatchMode,
+    maxEloDiff,
+    ranked,
     targetOpponentUid: (options.targetOpponentUid || '').trim().slice(0, 128),
     fen: INITIAL_FEN,
     pgnMoves: [],
@@ -291,6 +332,17 @@ export async function joinOnlineMatch(matchId: string, profile: MemberProfile): 
     const avatar = cleanAvatarRef(profile.avatarUrl);
     const name = profile.displayName.slice(0, 40);
     const rating = Math.round(profile.rating);
+    const myTier = profile.skillTier || getSkillTierFromElo(rating);
+
+    const fairMode = data.fairMatchMode === 'balanced' ? 'balanced' : 'friendly';
+    const maxDiff = Number(data.maxEloDiff ?? 350);
+    const creatorRating = data.whiteUid
+      ? Number(data.whiteRating ?? 1400)
+      : Number(data.blackRating ?? 1400);
+
+    if (fairMode === 'balanced' && Math.abs(rating - creatorRating) > maxDiff) {
+      throw new Error(`ELO_GAP_TOO_WIDE:${maxDiff}`);
+    }
 
     if (data.whiteUid && !data.blackUid) {
       if (data.whiteUid === profile.uid) throw new Error('CANNOT_JOIN_OWN_MATCH');
@@ -300,6 +352,7 @@ export async function joinOnlineMatch(matchId: string, profile: MemberProfile): 
         blackName: name,
         blackAvatar: avatar,
         blackRating: rating,
+        blackSkillTier: myTier,
         lastMoveAtMs: Date.now(),
         updatedAt: serverTimestamp(),
       });
@@ -311,6 +364,7 @@ export async function joinOnlineMatch(matchId: string, profile: MemberProfile): 
         whiteName: name,
         whiteAvatar: avatar,
         whiteRating: rating,
+        whiteSkillTier: myTier,
         lastMoveAtMs: Date.now(),
         updatedAt: serverTimestamp(),
       });

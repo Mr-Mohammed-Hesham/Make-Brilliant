@@ -18,6 +18,10 @@ export type SacrificeTheme =
 
 export type DifficultyLevel = 'intermediate' | 'advanced' | 'master' | 'grandmaster';
 
+export type SkillTier = 'beginner' | 'intermediate' | 'professional';
+
+export type FairMatchMode = 'balanced' | 'friendly';
+
 export type MoveClassification =
   | 'brilliant'
   | 'great'
@@ -156,11 +160,21 @@ export interface MemberProfile {
   rating: number;
   peakRating: number;
   level: number;
+  skillTier: SkillTier;
+  initialSkillTier: SkillTier;
+  onboardingCompleted: boolean;
   puzzlesAttempted: number;
   puzzlesSolved: number;
   brilliantMovesFound: number;
   currentStreak: number;
   bestStreak: number;
+  matchesPlayed: number;
+  matchWins: number;
+  currentWinStreak: number;
+  bestWinStreak: number;
+  dailyPuzzlesCount: number;
+  dailyPuzzlesDate: string;
+  bestDailyPuzzles: number;
   totalTimeSeconds: number;
 }
 
@@ -172,8 +186,16 @@ export interface PublicLeaderboardEntry {
   customAvatarDataUrl?: string;
   rating: number;
   level: number;
+  skillTier: SkillTier;
   puzzlesSolved: number;
   brilliantMovesFound: number;
+  matchesPlayed: number;
+  matchWins: number;
+  currentWinStreak: number;
+  bestWinStreak: number;
+  dailyPuzzlesCount: number;
+  dailyPuzzlesDate: string;
+  bestDailyPuzzles: number;
 }
 
 export interface AppConfig {
@@ -208,6 +230,11 @@ export interface OnlineMatchRecord {
   blackAvatar: string;
   whiteRating: number;
   blackRating: number;
+  whiteSkillTier?: SkillTier;
+  blackSkillTier?: SkillTier;
+  fairMatchMode: FairMatchMode;
+  maxEloDiff: number;
+  ranked: boolean;
   targetOpponentUid: string;
   fen: string;
   pgnMoves: string[];

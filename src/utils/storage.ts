@@ -1,4 +1,4 @@
-import { Puzzle, PuzzleAttemptRecord, UserStats } from '../types/chess';
+import { Language, Puzzle, PuzzleAttemptRecord, SkillTier, UserStats } from '../types/chess';
 
 const STORAGE_KEY = 'make_a_brilliant_stats_v1';
 
@@ -13,6 +13,117 @@ export const DEFAULT_USER_STATS: UserStats = {
   totalTimeSeconds: 0,
   history: [],
 };
+
+export interface SkillTierMeta {
+  id: SkillTier;
+  labelAr: string;
+  labelEn: string;
+  descAr: string;
+  descEn: string;
+  initialElo: number;
+  minElo: number;
+  maxElo: number;
+  recommendedEngineElo: number;
+  badgeClass: string;
+}
+
+export const SKILL_TIER_META: Record<SkillTier, SkillTierMeta> = {
+  beginner: {
+    id: 'beginner',
+    labelAr: 'مبتدئ',
+    labelEn: 'Beginner',
+    descAr: 'أساسيات الشطرنج والتضحيات السهلة (أقل من 1100 Elo)',
+    descEn: 'Chess fundamentals and accessible sacrifices (< 1100 Elo)',
+    initialElo: 900,
+    minElo: 800,
+    maxElo: 1099,
+    recommendedEngineElo: 600,
+    badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
+  },
+  intermediate: {
+    id: 'intermediate',
+    labelAr: 'متوسط',
+    labelEn: 'Intermediate',
+    descAr: 'تكتيكات متوازنة وهجمات منظمة (1100 – 1549 Elo)',
+    descEn: 'Balanced tactics and structured attacks (1100 – 1549 Elo)',
+    initialElo: 1250,
+    minElo: 1100,
+    maxElo: 1549,
+    recommendedEngineElo: 1200,
+    badgeClass: 'bg-cyan-500/15 text-[#0E7490] dark:text-[#22D3EE] border-cyan-500/30',
+  },
+  professional: {
+    id: 'professional',
+    labelAr: 'محترف',
+    labelEn: 'Professional',
+    descAr: 'حسابات عميقة ونقلات عبقرية (1550+ Elo) — ينزل للمتوسط عند خسارة أول مباراة',
+    descEn: 'Deep calculation & brilliant sacrifices (1550+ Elo) — calibrates to Intermediate on a first-match loss',
+    initialElo: 1650,
+    minElo: 1550,
+    maxElo: 3500,
+    recommendedEngineElo: 1850,
+    badgeClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
+  },
+};
+
+export function getSkillTierFromElo(rating: number): SkillTier {
+  if (rating < 1100) return 'beginner';
+  if (rating < 1550) return 'intermediate';
+  return 'professional';
+}
+
+export function getTodayDateStr(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+export function calculatePvpEloDelta(
+  playerRating: number,
+  opponentRating: number,
+  score: 1 | 0.5 | 0,
+  kFactor = 32
+): number {
+  const expected = 1 / (1 + Math.pow(10, (opponentRating - playerRating) / 400));
+  return Math.round(kFactor * (score - expected));
+}
+
+export function getMatchParityStatus(
+  myRating: number,
+  opponentRating: number,
+  lang: Language
+): {
+  diff: number;
+  level: 'ideal' | 'balanced' | 'gap';
+  label: string;
+  colorClass: string;
+} {
+  const diff = Math.abs(Math.round(myRating) - Math.round(opponentRating));
+  if (diff <= 150) {
+    return {
+      diff,
+      level: 'ideal',
+      label: lang === 'ar' ? `تكافؤ مثالي (±${diff} Elo)` : `Ideal Parity (±${diff} Elo)`,
+      colorClass: 'text-emerald-600 dark:text-emerald-400',
+    };
+  }
+  if (diff <= 300) {
+    return {
+      diff,
+      level: 'balanced',
+      label: lang === 'ar' ? `مستوى متقارب (±${diff} Elo)` : `Balanced Level (±${diff} Elo)`,
+      colorClass: 'text-[#0E7490] dark:text-[#22D3EE]',
+    };
+  }
+  return {
+    diff,
+    level: 'gap',
+    label: lang === 'ar' ? `فارق مستوى كبير (±${diff} Elo)` : `Large Rating Gap (±${diff} Elo)`,
+    colorClass: 'text-amber-600 dark:text-amber-400',
+  };
+}
 
 export function loadUserStats(): UserStats {
   if (typeof window === 'undefined') return DEFAULT_USER_STATS;

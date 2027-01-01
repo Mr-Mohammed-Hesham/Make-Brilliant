@@ -6,29 +6,23 @@ import {
   getDocFromServer,
   initializeFirestore,
 } from 'firebase/firestore';
-
-const firebaseConfig = {
-  apiKey: 'AIzaSyDpgNwm5oZm6SlGggmgCOtx9nZ5kfB53iE',
-  authDomain: 'make-brilliant.firebaseapp.com',
-  projectId: 'make-brilliant',
-  storageBucket: 'make-brilliant.firebasestorage.app',
-  messagingSenderId: '181111302191',
-  appId: '1:181111302191:web:b8af0a812fa4986ac33eda',
-  measurementId: 'G-EMYD5P5EK4',
-};
+import firebaseConfig from '../firebase-applet-config.json';
 
 export const FIREBASE_PROJECT_ID = firebaseConfig.projectId;
+export const FIRESTORE_DATABASE_ID = firebaseConfig.firestoreDatabaseId || '(default)';
 
 const app = initializeApp(firebaseConfig);
 
-export const db = initializeFirestore(app, {
-  experimentalAutoDetectLongPolling: true,
-});
+export const db = initializeFirestore(
+  app,
+  { experimentalAutoDetectLongPolling: true },
+  firebaseConfig.firestoreDatabaseId
+);
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
-if (typeof window !== 'undefined') {
+if (typeof window !== 'undefined' && firebaseConfig.measurementId) {
   void isSupported()
     .then((supported) => {
       if (supported) {

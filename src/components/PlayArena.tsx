@@ -30,6 +30,8 @@ import {
 import {
   AntiCheatSource,
   BoardTheme,
+  FairMatchMode,
+  FriendshipRecord,
   Language,
   MemberProfile,
   OnlineMatchChatMessage,
@@ -55,11 +57,14 @@ import {
   resignOnlineMatch,
   sendMatchChatMessage,
   submitOnlineMatchMove,
+  subscribeFriendships,
   subscribeMatchChat,
   subscribeMyMatches,
   subscribeOpenMatches,
   subscribeSingleMatch,
 } from '../services/communityService';
+import { recordMatchOutcome } from '../services/firebaseService';
+import { getMatchParityStatus, getSkillTierFromElo, SKILL_TIER_META } from '../utils/storage';
 import { BoardArrow, ChessBoard } from './ChessBoard';
 import { MemberAvatar } from './MemberAvatar';
 import { copyFenSafely } from '../utils/fenUtils';
@@ -72,6 +77,7 @@ interface PlayArenaProps {
   onClearTargetOpponent: () => void;
   onOpenInEngineLab: (fen: string) => void;
   onActiveMatchChange: (match: OnlineMatchRecord | null) => void;
+  onProfileUpdated: (updated: MemberProfile, calibrationNotice?: string | null) => void;
 }
 
 type ArenaMode = 'engine' | 'pvp';
@@ -89,6 +95,7 @@ function formatClock(ms: number): string {
   return `${mins}:${secs.toString().padStart(2, '0')}`;
 }
 
+const DEFAULT_PARITY_DIFF = 300;
 export const PlayArena: React.FC<PlayArenaProps> = ({
   profile,
   lang,
@@ -97,13 +104,26 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
   onClearTargetOpponent,
   onOpenInEngineLab,
   onActiveMatchChange,
+  onProfileUpdated,
 }) => {
   const INITIAL_FEN = useMemo(() => new Chess().fen(), []);
   const [mode, setMode] = useState<ArenaMode>(targetOpponent ? 'pvp' : 'engine');
 
   // ---------- Play vs Engine State ----------
-  const [selectedBand, setSelectedBand] = useState<EngineBandId>('intermediate');
-  const [selectedElo, setSelectedElo] = useState<number>(1350);
+  const [selectedBand, setSelectedBand] = useState<EngineBandId>(() =>
+    profile.skillTier === 'beginner'
+      ? 'beginner'
+      : profile.skillTier === 'professional'
+      ? 'master'
+      : 'intermediate'
+  );
+  const [selectedElo, setSelectedElo] = useState<number>(() =>
+    profile.skillTier === 'beginner'
+      ? 700
+      : profile.skillTier === 'professional'
+      ? 1750
+      : 1100
+  );
   const [engineSideChoice, setEngineSideChoice] = useState<'w' | 'b' | 'random'>('w');
   const [playerColor, setPlayerColor] = useState<Color>('w');
   const [engineOrientation, setEngineOrientation] = useState<Color>('w');
@@ -118,11 +138,16 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
   const [engStarted, setEngStarted] = useState(false);
   const [engResigned, setEngResigned] = useState<Color | null>(null);
   const [engTimeoutWinner, setEngTimeoutWinner] = useState<Color | null>(null);
+  const [engGameSeq, setEngGameSeq] = useState<number>(1);
+  const [engUsedAssist, setEngUsedAssist] = useState<boolean>(false);
   const [hintMove, setHintMove] = useState<{ from: Square; to: Square; san: string } | null>(null);
   const [hintLoading, setHintLoading] = useState(false);
   const [copiedEngineFen, setCopiedEngineFen] = useState(false);
+  const [matchResultBanner, setMatchResultBanner] = useState<string | null>(null);
   const engineFenRef = useRef(engineFen);
   engineFenRef.current = engineFen;
+  const recordedEngineGamesRef = useRef<Set<number>>(new Set());
+  const recordedPvpMatchesRef = useRef<Set<string>>(new Set());
 
   const activeEngineLevel: EngineLevelProfile = useMemo(
     () => ENGINE_LEVELS.find((l) => l.elo === selectedElo) || ENGINE_LEVELS[5],
@@ -145,8 +170,11 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
   const [selectedMatchId, setSelectedMatchId] = useState<string | null>(null);
   const [liveMatch, setLiveMatch] = useState<OnlineMatchRecord | null>(null);
   const [directory, setDirectory] = useState<PublicLeaderboardEntry[]>([]);
+  const [friendships, setFriendships] = useState<FriendshipRecord[]>([]);
   const [pvpTimeIdx, setPvpTimeIdx] = useState<number>(1);
   const [pvpColorChoice, setPvpColorChoice] = useState<'w' | 'b' | 'random'>('random');
+  const [pvpFairMode, setPvpFairMode] = useState<FairMatchMode>('balanced');
+  const [pvpMaxEloDiff, setPvpMaxEloDiff] = useState<number>(DEFAULT_PARITY_DIFF);
   const [selectedOpponentUid, setSelectedOpponentUid] = useState<string>(targetOpponent?.uid || '');
   const [pvpBusy, setPvpBusy] = useState(false);
   const [pvpError, setPvpError] = useState<string | null>(null);
@@ -166,11 +194,17 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
     }
   }, [targetOpponent]);
 
-  // Load directory for targeted challenges
+  // Load directory + friendships for targeted fair-play challenges
   useEffect(() => {
     void fetchMemberDirectory()
       .then((list) => setDirectory(list.filter((m) => m.ownerUid !== profile.uid)))
       .catch(() => {});
+    const unsubFriends = subscribeFriendships(
+      profile.uid,
+      (list) => setFriendships(list.filter((f) => f.status === 'accepted')),
+      () => {}
+    );
+    return () => unsubFriends();
   }, [profile.uid]);
 
   // Subscribe to open lobby and user matches
@@ -381,8 +415,11 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
   const engineTurn = engineGame.turn();
   const engineStatusInfo = useMemo(() => {
     if (engResigned) {
+      const playerWon = engResigned !== playerColor;
       return {
         over: true,
+        won: playerWon,
+        draw: false,
         text:
           engResigned === playerColor
             ? lang === 'ar'
@@ -394,8 +431,11 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
       };
     }
     if (engTimeoutWinner) {
+      const playerWon = engTimeoutWinner === playerColor;
       return {
         over: true,
+        won: playerWon,
+        draw: false,
         text:
           engTimeoutWinner === playerColor
             ? lang === 'ar'
@@ -408,8 +448,11 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
     }
     if (engineGame.isCheckmate()) {
       const winner = engineTurn === 'w' ? 'b' : 'w';
+      const playerWon = winner === playerColor;
       return {
         over: true,
+        won: playerWon,
+        draw: false,
         text:
           winner === playerColor
             ? lang === 'ar'
@@ -423,11 +466,62 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
     if (engineGame.isStalemate() || engineGame.isDraw() || engineGame.isThreefoldRepetition() || engineGame.isInsufficientMaterial()) {
       return {
         over: true,
+        won: false,
+        draw: true,
         text: lang === 'ar' ? 'تعادل!' : 'Draw!',
       };
     }
-    return { over: false, text: '' };
+    return { over: false, won: false, draw: false, text: '' };
   }, [engineGame, engineTurn, engResigned, engTimeoutWinner, playerColor, lang]);
+
+  // Record Engine Match Outcome (Elo, Win Streak & First-Match Calibration)
+  useEffect(() => {
+    if (!engineStatusInfo.over) return;
+    if (recordedEngineGamesRef.current.has(engGameSeq)) return;
+    // Ignore resignations with zero/one moves unless already played meaningfully
+    if (engResigned === playerColor && engineMoves.length === 0) return;
+
+    recordedEngineGamesRef.current.add(engGameSeq);
+    const isLoss = !engineStatusInfo.won && !engineStatusInfo.draw;
+    const isFirstMatchLoss = profile.matchesPlayed === 0 && isLoss;
+    const ranked = !engUsedAssist || isFirstMatchLoss;
+
+    void recordMatchOutcome(profile, {
+      won: engineStatusInfo.won,
+      draw: engineStatusInfo.draw,
+      opponentRating: activeEngineLevel.elo,
+      isOnlinePvp: false,
+      ranked,
+    }).then((res) => {
+      let calibrationMsg: string | null = null;
+      if (res.calibratedFromTier && res.calibratedToTier) {
+        const fromLabel = SKILL_TIER_META[res.calibratedFromTier][lang === 'ar' ? 'labelAr' : 'labelEn'];
+        const toLabel = SKILL_TIER_META[res.calibratedToTier][lang === 'ar' ? 'labelAr' : 'labelEn'];
+        calibrationMsg =
+          lang === 'ar'
+            ? `تم تعديل مستواك تلقائياً من «${fromLabel}» إلى «${toLabel}» (${res.updatedProfile.rating} Elo) بعد خسارة أول مباراة.`
+            : `Your tier calibrated automatically from ${fromLabel} to ${toLabel} (${res.updatedProfile.rating} Elo) after your first-match loss.`;
+      } else if (res.ratingDelta !== 0) {
+        calibrationMsg =
+          lang === 'ar'
+            ? `تحديث التصنيف: ${res.ratingDelta > 0 ? `+${res.ratingDelta}` : res.ratingDelta} Elo · تصنيفك الآن ${res.updatedProfile.rating}`
+            : `Rating update: ${res.ratingDelta > 0 ? `+${res.ratingDelta}` : res.ratingDelta} Elo · Now ${res.updatedProfile.rating}`;
+      }
+      if (calibrationMsg) setMatchResultBanner(calibrationMsg);
+      onProfileUpdated(res.updatedProfile, res.calibratedFromTier ? calibrationMsg : null);
+    });
+  }, [
+    engineStatusInfo,
+    engGameSeq,
+    engResigned,
+    playerColor,
+    engineMoves.length,
+    engUsedAssist,
+    activeEngineLevel.elo,
+    profile,
+    lang,
+    onProfileUpdated,
+  ]);
 
   // Engine Countdown Clock
   useEffect(() => {
@@ -540,6 +634,9 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
     setEngStarted(false);
     setEngResigned(null);
     setEngTimeoutWinner(null);
+    setEngGameSeq((s) => s + 1);
+    setEngUsedAssist(false);
+    setMatchResultBanner(null);
     setHintMove(null);
     setHintLoading(false);
   };
@@ -602,6 +699,7 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
     setEngineThinking(false);
     setEngResigned(null);
     setEngTimeoutWinner(null);
+    setEngUsedAssist(true);
     setHintMove(null);
     setHintLoading(false);
   };
@@ -616,6 +714,7 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
     ) {
       return;
     }
+    setEngUsedAssist(true);
     const snapshotFen = engineFen;
     setHintLoading(true);
     try {
@@ -719,6 +818,7 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
   const handleCreateChallenge = async () => {
     setPvpBusy(true);
     setPvpError(null);
+    setMatchResultBanner(null);
     try {
       const tc = TIME_CONTROLS[pvpTimeIdx];
       const matchId = await createOnlineMatch(profile, {
@@ -726,6 +826,8 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
         incrementSeconds: tc.increment,
         creatorColor: pvpColorChoice,
         targetOpponentUid: selectedOpponentUid,
+        fairMatchMode: pvpFairMode,
+        maxEloDiff: pvpFairMode === 'balanced' ? pvpMaxEloDiff : 4000,
       });
       setSelectedMatchId(matchId);
       onClearTargetOpponent();
@@ -745,17 +847,24 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
   const handleJoinMatch = async (matchId: string) => {
     setPvpBusy(true);
     setPvpError(null);
+    setMatchResultBanner(null);
     try {
       await joinOnlineMatch(matchId, profile);
       setSelectedMatchId(matchId);
     } catch (err) {
-      setPvpError(
-        err instanceof Error
-          ? err.message
-          : lang === 'ar'
-          ? 'تعذّر الانضمام للمباراة'
-          : 'Could not join match'
-      );
+      const msg = err instanceof Error ? err.message : '';
+      if (msg.startsWith('ELO_GAP_TOO_WIDE:')) {
+        const limitVal = msg.split(':')[1] || '350';
+        setPvpError(
+          lang === 'ar'
+            ? `هذه الطاولة مخصصة لمنافسة شريفة متكافئة ضمن فارق ±${limitVal} Elo لضمان تكافؤ المستويات.`
+            : `This balanced match enforces a fair rating gap of ±${limitVal} Elo.`
+        );
+      } else {
+        setPvpError(
+          msg || (lang === 'ar' ? 'تعذّر الانضمام للمباراة' : 'Could not join match')
+        );
+      }
     } finally {
       setPvpBusy(false);
     }
@@ -847,6 +956,92 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
       ? `${iWon ? 'فزت في المباراة!' : 'فاز الخصم'} ${r.ar}`
       : `${iWon ? 'You Won!' : 'Opponent Won'} ${r.en}`;
   }, [liveMatch, pvpMyColor, lang]);
+
+  // Sync Online PvP Match Result -> Elo, Continuous Win Streak, and First-Match Calibration
+  useEffect(() => {
+    if (!liveMatch || liveMatch.status !== 'finished' || !isLiveMatchParticipant) return;
+    if (liveMatch.winner !== 'w' && liveMatch.winner !== 'b' && liveMatch.winner !== 'draw') return;
+    if (recordedPvpMatchesRef.current.has(liveMatch.matchId)) return;
+
+    const storageKey = `mab_pvp_recorded_${profile.uid}_${liveMatch.matchId}`;
+    try {
+      if (window.localStorage.getItem(storageKey)) {
+        recordedPvpMatchesRef.current.add(liveMatch.matchId);
+        return;
+      }
+      window.localStorage.setItem(storageKey, '1');
+    } catch {
+      // ignore localStorage failures
+    }
+    recordedPvpMatchesRef.current.add(liveMatch.matchId);
+
+    const draw = liveMatch.winner === 'draw';
+    const won = !draw && liveMatch.winner === pvpMyColor;
+    const opponentRating =
+      pvpMyColor === 'w'
+        ? liveMatch.blackRating || profile.rating
+        : liveMatch.whiteRating || profile.rating;
+
+    void recordMatchOutcome(profile, {
+      won,
+      draw,
+      opponentRating,
+      isOnlinePvp: true,
+      ranked: liveMatch.ranked !== false,
+    }).then((res) => {
+      let msg: string | null = null;
+      if (res.calibratedFromTier && res.calibratedToTier) {
+        const fromLabel = SKILL_TIER_META[res.calibratedFromTier][lang === 'ar' ? 'labelAr' : 'labelEn'];
+        const toLabel = SKILL_TIER_META[res.calibratedToTier][lang === 'ar' ? 'labelAr' : 'labelEn'];
+        msg =
+          lang === 'ar'
+            ? `تم تعديل مستواك تلقائياً من «${fromLabel}» إلى «${toLabel}» (${res.updatedProfile.rating} Elo) بعد خسارة أول مباراة.`
+            : `Your tier calibrated automatically from ${fromLabel} to ${toLabel} (${res.updatedProfile.rating} Elo) after your first-match loss.`;
+      } else if (res.ratingDelta !== 0) {
+        msg =
+          lang === 'ar'
+            ? `نتيجة المباراة المصنفة: ${res.ratingDelta > 0 ? `+${res.ratingDelta}` : res.ratingDelta} Elo · تصنيفك الآن ${res.updatedProfile.rating}`
+            : `Ranked Match Result: ${res.ratingDelta > 0 ? `+${res.ratingDelta}` : res.ratingDelta} Elo · Now ${res.updatedProfile.rating}`;
+      }
+      if (msg) setMatchResultBanner(msg);
+      onProfileUpdated(res.updatedProfile, res.calibratedFromTier ? msg : null);
+    });
+  }, [liveMatch, isLiveMatchParticipant, pvpMyColor, profile, lang, onProfileUpdated]);
+
+  const friendUids = useMemo(() => {
+    const set = new Set<string>();
+    for (const f of friendships) {
+      for (const uid of f.users) {
+        if (uid !== profile.uid) set.add(uid);
+      }
+    }
+    return set;
+  }, [friendships, profile.uid]);
+
+  const selectedOpponentInfo = useMemo(() => {
+    if (!selectedOpponentUid) return null;
+    if (targetOpponent && targetOpponent.uid === selectedOpponentUid) {
+      return {
+        uid: targetOpponent.uid,
+        displayName: targetOpponent.displayName,
+        rating: targetOpponent.rating ?? 1400,
+        skillTier: getSkillTierFromElo(targetOpponent.rating ?? 1400),
+      };
+    }
+    const found = directory.find((m) => m.ownerUid === selectedOpponentUid);
+    if (!found) return null;
+    return {
+      uid: found.ownerUid,
+      displayName: found.displayName,
+      rating: found.rating,
+      skillTier: found.skillTier,
+    };
+  }, [selectedOpponentUid, targetOpponent, directory]);
+
+  const selectedOpponentParity = useMemo(() => {
+    if (!selectedOpponentInfo) return null;
+    return getMatchParityStatus(profile.rating, selectedOpponentInfo.rating, lang);
+  }, [profile.rating, selectedOpponentInfo, lang]);
 
   return (
     <div className="space-y-4">
@@ -1105,20 +1300,27 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
           {/* Right Engine Settings & Notation Panel */}
           <div className="lg:col-span-5 space-y-3">
             {engineStatusInfo.over && (
-              <div className="rounded-2xl bg-[#1BA6B8]/15 border border-[#1BA6B8]/40 p-4 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <Trophy className="w-5 h-5 text-[#22D3EE]" />
-                  <span className="text-sm font-bold text-slate-900 dark:text-white">
-                    {engineStatusInfo.text}
-                  </span>
+              <div className="rounded-2xl bg-[#1BA6B8]/15 border border-[#1BA6B8]/40 p-4 space-y-2">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <Trophy className="w-5 h-5 text-[#22D3EE]" />
+                    <span className="text-sm font-bold text-slate-900 dark:text-white">
+                      {engineStatusInfo.text}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => startNewEngineGame()}
+                    className="px-3 py-1.5 rounded-lg bg-[#1BA6B8] text-white text-xs font-bold cursor-pointer shrink-0"
+                  >
+                    {lang === 'ar' ? 'إعادة اللعب' : 'Rematch'}
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => startNewEngineGame()}
-                  className="px-3 py-1.5 rounded-lg bg-[#1BA6B8] text-white text-xs font-bold cursor-pointer"
-                >
-                  {lang === 'ar' ? 'إعادة اللعب' : 'Rematch'}
-                </button>
+                {matchResultBanner && (
+                  <p className="text-xs font-semibold text-[#0E7490] dark:text-[#22D3EE]">
+                    {matchResultBanner}
+                  </p>
+                )}
               </div>
             )}
 
@@ -1564,18 +1766,25 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
                   )}
 
                   {pvpEndBanner && (
-                    <div className="rounded-xl bg-[#1BA6B8]/15 border border-[#1BA6B8]/40 p-3 flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-sm font-bold text-slate-900 dark:text-white">
-                        {pvpEndBanner}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => onOpenInEngineLab(liveMatch.fen)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1BA6B8] text-white text-xs font-bold cursor-pointer"
-                      >
-                        <FlaskConical className="w-3.5 h-3.5" />
-                        <span>{lang === 'ar' ? 'تحليل المباراة' : 'Analyze Match'}</span>
-                      </button>
+                    <div className="rounded-xl bg-[#1BA6B8]/15 border border-[#1BA6B8]/40 p-3 space-y-1.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-sm font-bold text-slate-900 dark:text-white">
+                          {pvpEndBanner}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => onOpenInEngineLab(liveMatch.fen)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1BA6B8] text-white text-xs font-bold cursor-pointer"
+                        >
+                          <FlaskConical className="w-3.5 h-3.5" />
+                          <span>{lang === 'ar' ? 'تحليل المباراة' : 'Analyze Match'}</span>
+                        </button>
+                      </div>
+                      {matchResultBanner && (
+                        <p className="text-xs font-semibold text-[#0E7490] dark:text-[#22D3EE]">
+                          {matchResultBanner}
+                        </p>
+                      )}
                     </div>
                   )}
                 </div>
@@ -1709,12 +1918,17 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
                 </div>
               )}
 
-              {/* Create Challenge Card */}
+              {/* Create Challenge Card with Fair Matchmaking & Equal Opportunity Parity */}
               <div className="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-4 space-y-3">
-                <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Plus className="w-4 h-4 text-[#1BA6B8]" />
-                  <span>{lang === 'ar' ? 'إنشاء تحدي أون لاين' : 'Create Online Challenge'}</span>
-                </h2>
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <Plus className="w-4 h-4 text-[#1BA6B8]" />
+                    <span>{lang === 'ar' ? 'إنشاء تحدي أون لاين متكافئ' : 'Create Fair Online Challenge'}</span>
+                  </h2>
+                  <span className="text-[11px] font-mono-tabular text-slate-500 dark:text-slate-400">
+                    {SKILL_TIER_META[profile.skillTier || 'intermediate'][lang === 'ar' ? 'labelAr' : 'labelEn']} · {profile.rating} Elo
+                  </span>
+                </div>
 
                 {targetOpponent && (
                   <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#1BA6B8]/12 border border-[#1BA6B8]/30 text-xs">
@@ -1738,7 +1952,7 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
 
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                    {lang === 'ar' ? 'نوع التحدي / الخصم' : 'Challenge Scope / Opponent'}
+                    {lang === 'ar' ? 'اختيار الخصم (الأصدقاء والمشتركين)' : 'Choose Opponent (Friends & Members)'}
                   </label>
                   <select
                     value={selectedOpponentUid}
@@ -1746,14 +1960,120 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
                     className="w-full rounded-xl bg-slate-50 dark:bg-[#0B0F17] border border-slate-200 dark:border-slate-800 px-3 py-2 text-xs font-medium"
                   >
                     <option value="">
-                      {lang === 'ar' ? 'تحدي مفتوح لجميع المشتركين' : 'Open Challenge (Any Member)'}
+                      {lang === 'ar' ? 'تحدي مفتوح لجميع المشتركين المتكافئين' : 'Open Challenge (Matched Members)'}
                     </option>
-                    {directory.map((m) => (
-                      <option key={m.ownerUid} value={m.ownerUid}>
-                        {m.displayName} ({m.rating} Elo)
-                      </option>
-                    ))}
+                    {directory.some((m) => friendUids.has(m.ownerUid)) && (
+                      <optgroup label={lang === 'ar' ? 'الأصدقاء' : 'Friends'}>
+                        {directory
+                          .filter((m) => friendUids.has(m.ownerUid))
+                          .map((m) => (
+                            <option key={`fr-${m.ownerUid}`} value={m.ownerUid}>
+                              ★ {m.displayName} ({m.rating} Elo · {SKILL_TIER_META[m.skillTier][lang === 'ar' ? 'labelAr' : 'labelEn']})
+                            </option>
+                          ))}
+                      </optgroup>
+                    )}
+                    <optgroup label={lang === 'ar' ? 'باقي الأعضاء' : 'All Members'}>
+                      {directory
+                        .filter((m) => !friendUids.has(m.ownerUid))
+                        .map((m) => (
+                          <option key={m.ownerUid} value={m.ownerUid}>
+                            {m.displayName} ({m.rating} Elo · {SKILL_TIER_META[m.skillTier][lang === 'ar' ? 'labelAr' : 'labelEn']})
+                          </option>
+                        ))}
+                    </optgroup>
                   </select>
+                </div>
+
+                {/* Opponent Skill Parity Check */}
+                {selectedOpponentInfo && selectedOpponentParity && (
+                  <div className="rounded-xl bg-slate-50 dark:bg-[#0B0F17] border border-slate-200 dark:border-slate-800 px-3 py-2 text-xs space-y-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-bold text-slate-800 dark:text-slate-200">
+                        {selectedOpponentInfo.displayName} · {SKILL_TIER_META[selectedOpponentInfo.skillTier][lang === 'ar' ? 'labelAr' : 'labelEn']} · {selectedOpponentInfo.rating} Elo
+                      </span>
+                      <span className={`font-bold font-mono-tabular ${selectedOpponentParity.colorClass}`}>
+                        {selectedOpponentParity.label}
+                      </span>
+                    </div>
+                    {pvpFairMode === 'balanced' && selectedOpponentParity.diff > pvpMaxEloDiff && (
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-amber-600 dark:text-amber-300 pt-1">
+                        <span>
+                          {lang === 'ar'
+                            ? `فارق المستوى أكبر من ±${pvpMaxEloDiff} Elo. يمكنك التبديل لمباراة ودية عادلة أو توسيع نطاق التكافؤ.`
+                            : `Rating gap exceeds ±${pvpMaxEloDiff} Elo. Switch to Friendly Unrated or widen parity limit.`}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setPvpFairMode('friendly')}
+                          className="underline font-bold cursor-pointer"
+                        >
+                          {lang === 'ar' ? 'تبديل لودي غير مصنف' : 'Use Friendly Mode'}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Fair Competition & Parity Policy Selector */}
+                <div className="space-y-1.5">
+                  <label className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    {lang === 'ar' ? 'نظام المنافسة وتكافؤ الفرص' : 'Fair Competition & Parity'}
+                  </label>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setPvpFairMode('balanced')}
+                      className={`py-2 px-2.5 rounded-xl text-xs font-bold border text-start cursor-pointer transition-colors ${
+                        pvpFairMode === 'balanced'
+                          ? 'bg-[#1BA6B8]/15 border-[#1BA6B8] text-[#0E7490] dark:text-[#22D3EE]'
+                          : 'bg-slate-50 dark:bg-[#0B0F17] border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300'
+                      }`}
+                    >
+                      <div>{lang === 'ar' ? 'منافسة شريفة متكافئة' : 'Balanced Ranked'}</div>
+                      <div className="text-[10px] font-normal opacity-80">
+                        {lang === 'ar' ? 'تحتسب Elo ضمن نطاق متقارب' : 'Rated · Enforces Elo parity'}
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPvpFairMode('friendly')}
+                      className={`py-2 px-2.5 rounded-xl text-xs font-bold border text-start cursor-pointer transition-colors ${
+                        pvpFairMode === 'friendly'
+                          ? 'bg-[#1BA6B8]/15 border-[#1BA6B8] text-[#0E7490] dark:text-[#22D3EE]'
+                          : 'bg-slate-50 dark:bg-[#0B0F17] border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300'
+                      }`}
+                    >
+                      <div>{lang === 'ar' ? 'تحدي ودي مفتوح' : 'Friendly Unrated'}</div>
+                      <div className="text-[10px] font-normal opacity-80">
+                        {lang === 'ar' ? 'لعب حر مع الأصدقاء دون قيود' : 'Casual match · No Elo gap limit'}
+                      </div>
+                    </button>
+                  </div>
+
+                  {pvpFairMode === 'balanced' && (
+                    <div className="flex items-center justify-between gap-2 pt-1">
+                      <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                        {lang === 'ar' ? 'أقصى فارق مسموح للإيلو:' : 'Max Elo difference:'}
+                      </span>
+                      <div className="flex gap-1">
+                        {[150, 300, 450].map((diffVal) => (
+                          <button
+                            key={diffVal}
+                            type="button"
+                            onClick={() => setPvpMaxEloDiff(diffVal)}
+                            className={`px-2 py-1 rounded-md text-[11px] font-mono-tabular font-bold border cursor-pointer ${
+                              pvpMaxEloDiff === diffVal
+                                ? 'bg-[#1BA6B8] text-white border-[#1BA6B8]'
+                                : 'bg-slate-50 dark:bg-[#0B0F17] border-slate-200 dark:border-slate-800'
+                            }`}
+                          >
+                            ±{diffVal}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
@@ -1781,7 +2101,7 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
 
                   <div className="space-y-1">
                     <label className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                      {lang === 'ar' ? 'اللون' : 'Color'}
+                      {lang === 'ar' ? 'توزيع اللون (العادل)' : 'Fair Color'}
                     </label>
                     <div className="flex gap-1">
                       {(['w', 'b', 'random'] as const).map((c) => (
@@ -1814,7 +2134,15 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
 
                 <button
                   type="button"
-                  disabled={pvpBusy || Boolean(activePvpMatch)}
+                  disabled={
+                    pvpBusy ||
+                    Boolean(activePvpMatch) ||
+                    Boolean(
+                      pvpFairMode === 'balanced' &&
+                        selectedOpponentParity &&
+                        selectedOpponentParity.diff > pvpMaxEloDiff
+                    )
+                  }
                   onClick={() => void handleCreateChallenge()}
                   className="w-full py-2.5 rounded-xl bg-[#1BA6B8] hover:bg-[#1793A4] text-white text-xs font-bold disabled:opacity-50 cursor-pointer"
                 >
@@ -1823,8 +2151,8 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
                       ? 'أنهِ مباراتك النشطة أولاً'
                       : 'Finish active match first'
                     : lang === 'ar'
-                    ? 'إرسال التحدي وفتح الطاولة'
-                    : 'Create Challenge Table'}
+                    ? 'إرسال التحدي المتكافئ وفتح الطاولة'
+                    : 'Create Balanced Challenge'}
                 </button>
               </div>
 
@@ -1839,12 +2167,20 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
                     {lang === 'ar' ? 'لا توجد تحديات مفتوحة حالياً' : 'No open challenges right now'}
                   </p>
                 ) : (
-                  <div className="space-y-2 max-h-52 overflow-y-auto">
+                  <div className="space-y-2 max-h-56 overflow-y-auto">
                     {visibleLobbyMatches.map((m) => {
                       const creatorName = m.whiteName || m.blackName;
                       const creatorRating = m.whiteRating || m.blackRating;
+                      const creatorTier =
+                        m.whiteUid
+                          ? m.whiteSkillTier || getSkillTierFromElo(creatorRating)
+                          : m.blackSkillTier || getSkillTierFromElo(creatorRating);
                       const creatorAvatar = m.whiteAvatar || m.blackAvatar;
                       const isMine = m.createdBy === profile.uid;
+                      const eloGap = Math.abs(profile.rating - creatorRating);
+                      const parityBlocked =
+                        !isMine && m.fairMatchMode === 'balanced' && eloGap > m.maxEloDiff;
+
                       return (
                         <div
                           key={m.matchId}
@@ -1853,9 +2189,22 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
                           <div className="flex items-center gap-2 min-w-0">
                             <MemberAvatar name={creatorName} avatarUrl={creatorAvatar} size="xs" />
                             <div className="min-w-0">
-                              <p className="text-xs font-bold truncate">{creatorName}</p>
-                              <p className="text-[11px] text-slate-500 font-mono-tabular">
+                              <p className="text-xs font-bold truncate">
+                                {creatorName}{' '}
+                                <span className="text-[10px] font-normal text-slate-500">
+                                  ({SKILL_TIER_META[creatorTier][lang === 'ar' ? 'labelAr' : 'labelEn']})
+                                </span>
+                              </p>
+                              <p className="text-[11px] text-slate-500 font-mono-tabular truncate">
                                 {creatorRating} Elo · {Math.round(m.timeControlSeconds / 60)}+{m.incrementSeconds}
+                                {' · '}
+                                {m.fairMatchMode === 'balanced'
+                                  ? lang === 'ar'
+                                    ? `متكافئ ±${m.maxEloDiff}`
+                                    : `Balanced ±${m.maxEloDiff}`
+                                  : lang === 'ar'
+                                  ? 'ودي مفتوح'
+                                  : 'Friendly'}
                                 {m.targetOpponentUid === profile.uid && (
                                   <span className="text-[#1BA6B8] font-bold ms-1">
                                     · {lang === 'ar' ? 'تحدي خاص لك' : 'Direct'}
@@ -1872,6 +2221,10 @@ export const PlayArena: React.FC<PlayArenaProps> = ({
                             >
                               {lang === 'ar' ? 'إلغاء' : 'Cancel'}
                             </button>
+                          ) : parityBlocked ? (
+                            <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 shrink-0">
+                              {lang === 'ar' ? `يتطلب ±${m.maxEloDiff}` : `Need ±${m.maxEloDiff}`}
+                            </span>
                           ) : (
                             <button
                               type="button"

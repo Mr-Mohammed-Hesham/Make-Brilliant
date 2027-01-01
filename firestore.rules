@@ -34,7 +34,9 @@ service cloud.firestore {
         && data.keys().hasOnly([
           'matchId', 'status', 'timeControlSeconds', 'incrementSeconds',
           'whiteUid', 'blackUid', 'whiteName', 'blackName', 'whiteAvatar', 'blackAvatar',
-          'whiteRating', 'blackRating', 'targetOpponentUid', 'fen', 'pgnMoves',
+          'whiteRating', 'blackRating', 'whiteSkillTier', 'blackSkillTier',
+          'fairMatchMode', 'maxEloDiff', 'ranked',
+          'targetOpponentUid', 'fen', 'pgnMoves',
           'lastMove', 'turn', 'whiteTimeMs', 'blackTimeMs', 'lastMoveAtMs',
           'winner', 'endReason', 'drawOfferBy', 'whiteCheatFlags', 'blackCheatFlags',
           'cheatNotice', 'createdBy', 'createdAt', 'updatedAt'
@@ -51,6 +53,11 @@ service cloud.firestore {
         && data.blackAvatar is string && data.blackAvatar.size() <= 512
         && data.whiteRating is int && data.whiteRating >= 0 && data.whiteRating <= 4000
         && data.blackRating is int && data.blackRating >= 0 && data.blackRating <= 4000
+        && (!('whiteSkillTier' in data) || data.whiteSkillTier in ['beginner', 'intermediate', 'professional'])
+        && (!('blackSkillTier' in data) || data.blackSkillTier in ['beginner', 'intermediate', 'professional'])
+        && (!('fairMatchMode' in data) || data.fairMatchMode in ['balanced', 'friendly'])
+        && (!('maxEloDiff' in data) || (data.maxEloDiff is int && data.maxEloDiff >= 0 && data.maxEloDiff <= 4000))
+        && (!('ranked' in data) || data.ranked is bool)
         && data.targetOpponentUid is string && data.targetOpponentUid.size() <= 128
         && data.fen is string && data.fen.size() >= 15 && data.fen.size() <= 150
         && data.pgnMoves is list && data.pgnMoves.size() <= 450
@@ -221,6 +228,19 @@ service cloud.firestore {
       allow get: if docId == 'connection';
     }
 
+    function isValidUserSkillAndStreakFields(data) {
+      return (!('skillTier' in data) || data.skillTier in ['beginner', 'intermediate', 'professional'])
+        && (!('initialSkillTier' in data) || data.initialSkillTier in ['beginner', 'intermediate', 'professional'])
+        && (!('onboardingCompleted' in data) || data.onboardingCompleted is bool)
+        && (!('matchesPlayed' in data) || (data.matchesPlayed is int && data.matchesPlayed >= 0 && data.matchesPlayed <= 1000000))
+        && (!('matchWins' in data) || (data.matchWins is int && data.matchWins >= 0 && data.matchWins <= 1000000))
+        && (!('currentWinStreak' in data) || (data.currentWinStreak is int && data.currentWinStreak >= 0 && data.currentWinStreak <= 100000))
+        && (!('bestWinStreak' in data) || (data.bestWinStreak is int && data.bestWinStreak >= 0 && data.bestWinStreak <= 100000))
+        && (!('dailyPuzzlesCount' in data) || (data.dailyPuzzlesCount is int && data.dailyPuzzlesCount >= 0 && data.dailyPuzzlesCount <= 100000))
+        && (!('dailyPuzzlesDate' in data) || (data.dailyPuzzlesDate is string && data.dailyPuzzlesDate.size() <= 16))
+        && (!('bestDailyPuzzles' in data) || (data.bestDailyPuzzles is int && data.bestDailyPuzzles >= 0 && data.bestDailyPuzzles <= 100000));
+    }
+
     match /users/{userId} {
       allow get: if isVerified() && (request.auth.uid == userId || isAdmin());
       allow list: if isAdmin();
@@ -229,17 +249,22 @@ service cloud.firestore {
         && request.resource.data.keys().hasAll([
             'uid', 'email', 'displayName', 'usernameKey', 'avatarUrl',
             'country', 'bio', 'favoriteOpening', 'chessTitle', 'status',
-            'rating', 'peakRating', 'level', 'puzzlesAttempted', 'puzzlesSolved',
-            'brilliantMovesFound', 'currentStreak', 'bestStreak', 'totalTimeSeconds',
-            'createdAt', 'updatedAt'
+            'rating', 'peakRating', 'level', 'skillTier', 'initialSkillTier', 'onboardingCompleted',
+            'puzzlesAttempted', 'puzzlesSolved', 'brilliantMovesFound',
+            'currentStreak', 'bestStreak', 'matchesPlayed', 'matchWins',
+            'currentWinStreak', 'bestWinStreak', 'dailyPuzzlesCount', 'dailyPuzzlesDate',
+            'bestDailyPuzzles', 'totalTimeSeconds', 'createdAt', 'updatedAt'
           ])
         && request.resource.data.keys().hasOnly([
             'uid', 'email', 'displayName', 'usernameKey', 'avatarUrl',
             'country', 'bio', 'favoriteOpening', 'chessTitle', 'status',
-            'rating', 'peakRating', 'level', 'puzzlesAttempted', 'puzzlesSolved',
-            'brilliantMovesFound', 'currentStreak', 'bestStreak', 'totalTimeSeconds',
-            'createdAt', 'updatedAt'
+            'rating', 'peakRating', 'level', 'skillTier', 'initialSkillTier', 'onboardingCompleted',
+            'puzzlesAttempted', 'puzzlesSolved', 'brilliantMovesFound',
+            'currentStreak', 'bestStreak', 'matchesPlayed', 'matchWins',
+            'currentWinStreak', 'bestWinStreak', 'dailyPuzzlesCount', 'dailyPuzzlesDate',
+            'bestDailyPuzzles', 'totalTimeSeconds', 'createdAt', 'updatedAt'
           ])
+        && isValidUserSkillAndStreakFields(request.resource.data)
         && request.resource.data.uid == userId
         && request.resource.data.displayName is string && request.resource.data.displayName.size() >= 2 && request.resource.data.displayName.size() <= 40
         && request.resource.data.usernameKey is string && request.resource.data.usernameKey.size() >= 2 && request.resource.data.usernameKey.size() <= 128
@@ -254,7 +279,11 @@ service cloud.firestore {
             && request.resource.data.email == request.auth.token.email
             && request.resource.data.status == 'active'
             && request.resource.data.chessTitle == 'Member'
-            && request.resource.data.rating == 1400
+            && request.resource.data.rating in [900, 1250, 1400, 1650]
+            && request.resource.data.matchesPlayed == 0
+            && request.resource.data.matchWins == 0
+            && request.resource.data.currentWinStreak == 0
+            && request.resource.data.bestWinStreak == 0
           )
         );
 
@@ -262,10 +291,14 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly([
             'uid', 'email', 'displayName', 'usernameKey', 'avatarUrl',
             'country', 'bio', 'favoriteOpening', 'chessTitle', 'status',
-            'rating', 'peakRating', 'level', 'puzzlesAttempted', 'puzzlesSolved',
-            'brilliantMovesFound', 'currentStreak', 'bestStreak', 'totalTimeSeconds',
-            'createdAt', 'updatedAt'
+            'rating', 'peakRating', 'level', 'skillTier', 'initialSkillTier', 'onboardingCompleted',
+            'puzzlesAttempted', 'puzzlesSolved', 'brilliantMovesFound',
+            'currentStreak', 'bestStreak', 'matchesPlayed', 'matchWins',
+            'currentWinStreak', 'bestWinStreak', 'dailyPuzzlesCount', 'dailyPuzzlesDate',
+            'bestDailyPuzzles', 'totalTimeSeconds', 'createdAt', 'updatedAt'
           ])
+        && isValidUserSkillAndStreakFields(request.resource.data)
+        && request.resource.data.rating is int && request.resource.data.rating >= 800 && request.resource.data.rating <= 3500
         && request.resource.data.uid == resource.data.uid
         && request.resource.data.email == resource.data.email
         && request.resource.data.createdAt == resource.data.createdAt
@@ -279,6 +312,7 @@ service cloud.firestore {
             && resource.data.status == 'active'
             && request.resource.data.status == resource.data.status
             && request.resource.data.chessTitle == resource.data.chessTitle
+            && (resource.data.get('onboardingCompleted', true) == false || request.resource.data.get('onboardingCompleted', true) == true)
             && existsAfter(/databases/$(database)/documents/usernames/$(request.resource.data.usernameKey))
           )
         );
@@ -318,8 +352,11 @@ service cloud.firestore {
         && usernameKey.matches('^[a-zA-Z0-9_\\-]{2,128}$')
         && request.resource.data.keys().hasOnly([
             'ownerUid', 'displayName', 'avatarUrl', 'rating',
-            'level', 'puzzlesSolved', 'brilliantMovesFound', 'updatedAt'
+            'level', 'skillTier', 'puzzlesSolved', 'brilliantMovesFound',
+            'matchesPlayed', 'matchWins', 'currentWinStreak', 'bestWinStreak',
+            'dailyPuzzlesCount', 'dailyPuzzlesDate', 'bestDailyPuzzles', 'updatedAt'
           ])
+        && isValidUserSkillAndStreakFields(request.resource.data)
         && request.resource.data.displayName is string
         && request.resource.data.displayName.size() >= 2 && request.resource.data.displayName.size() <= 40
         && request.resource.data.rating is int && request.resource.data.rating >= 800
@@ -398,14 +435,21 @@ service cloud.firestore {
         && request.resource.data.targetOpponentUid == resource.data.targetOpponentUid
         && request.resource.data.updatedAt == request.time
         && (
-          // Action 1: Join a waiting match
+          // Action 1: Join a waiting match (enforces Elo parity for balanced competitive tables)
           (
             resource.data.status == 'waiting'
             && request.resource.data.status == 'active'
             && (resource.data.targetOpponentUid == '' || resource.data.targetOpponentUid == request.auth.uid)
+            && (
+              resource.data.get('fairMatchMode', 'friendly') != 'balanced'
+              || (
+                (request.resource.data.whiteRating - request.resource.data.blackRating <= resource.data.get('maxEloDiff', 350))
+                && (request.resource.data.blackRating - request.resource.data.whiteRating <= resource.data.get('maxEloDiff', 350))
+              )
+            )
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              'status', 'whiteUid', 'whiteName', 'whiteAvatar', 'whiteRating',
-              'blackUid', 'blackName', 'blackAvatar', 'blackRating',
+              'status', 'whiteUid', 'whiteName', 'whiteAvatar', 'whiteRating', 'whiteSkillTier',
+              'blackUid', 'blackName', 'blackAvatar', 'blackRating', 'blackSkillTier',
               'lastMoveAtMs', 'updatedAt'
             ])
             && (

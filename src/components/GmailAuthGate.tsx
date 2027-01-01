@@ -188,8 +188,8 @@ export const GmailAuthGate: React.FC<GmailAuthGateProps> = ({
                   </p>
                   <p className="text-[11px] opacity-90 leading-relaxed">
                     {lang === 'ar'
-                      ? 'في Firebase Console لمشروع make-brilliant: أنشئ قاعدة بيانات Firestore باسم (default)، ثم انشر قواعد ملف firestore.rules، وفعّل Google Sign-In.'
-                      : 'In Firebase Console for make-brilliant: create the (default) Firestore database, publish firestore.rules, and enable Google Sign-In.'}
+                      ? `في مشروع ${FIREBASE_PROJECT_ID}: تأكد من تفعيل قاعدة بيانات Firestore ونشر قواعد الأمان وتسجيل الدخول بحساب Google.`
+                      : `In Firebase project ${FIREBASE_PROJECT_ID}: ensure Firestore, security rules, and Google Sign-In are enabled.`}
                   </p>
                 </div>
               </div>

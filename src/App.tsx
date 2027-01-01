@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged, signOut, User } from 'firebase/auth';
 import {
   Ban,
+  Crown,
   Globe,
   Loader2,
   Lock,
@@ -10,11 +11,13 @@ import {
   Moon,
   RefreshCw,
   Shield,
+  ShieldAlert,
   Sun,
   Volume2,
   VolumeX,
+  X,
 } from 'lucide-react';
-import { auth } from './firebase';
+import { auth, FIREBASE_PROJECT_ID } from './firebase';
 import { PUZZLES } from './data/puzzles';
 import {
   AntiCheatAlertRecord,
@@ -28,16 +31,24 @@ import {
   OnlineMatchRecord,
   Puzzle,
   PuzzleAttemptRecord,
+  SkillTier,
   UserStats,
 } from './types/chess';
 import { UI_COPY } from './i18n/translations';
-import { calculateEloDelta, getPlayerRank } from './utils/storage';
+import {
+  calculateEloDelta,
+  getPlayerRank,
+  getSkillTierFromElo,
+  getTodayDateStr,
+  SKILL_TIER_META,
+} from './utils/storage';
 import {
   ensureMemberProfile,
   fetchAppConfig,
   fetchCustomPuzzles,
   fetchMemberAttempts,
   recordMemberPuzzleAttempt,
+  selectInitialSkillTier,
   updateMemberProfile,
 } from './services/firebaseService';
 import {
@@ -57,6 +68,8 @@ import { GmailAuthGate } from './components/GmailAuthGate';
 import { PuzzleArena } from './components/PuzzleArena';
 import { EngineLab } from './components/EngineLab';
 import { PlayArena } from './components/PlayArena';
+import { HonorRollBoard } from './components/HonorRollBoard';
+import { SkillTierOnboardingModal } from './components/SkillTierOnboardingModal';
 import { ChessSocialHub } from './components/ChessSocialHub';
 import { MemberDashboard } from './components/MemberDashboard';
 import { AdminDashboard } from './components/AdminDashboard';
@@ -67,7 +80,16 @@ import { SignOutConfirmModal } from './components/SignOutConfirmModal';
 import { BrandLogo } from './components/BrandLogo';
 import { PWAInstallButton } from './components/PWAInstallButton';
 
-type AppTab = 'puzzles' | 'play' | 'social' | 'engine' | 'dashboard' | 'archive' | 'replay' | 'admin';
+type AppTab =
+  | 'puzzles'
+  | 'play'
+  | 'honor'
+  | 'social'
+  | 'engine'
+  | 'dashboard'
+  | 'archive'
+  | 'replay'
+  | 'admin';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('puzzles');
@@ -106,6 +128,7 @@ export default function App() {
   const [activeOnlineMatch, setActiveOnlineMatch] = useState<OnlineMatchRecord | null>(null);
   const [antiCheatLockNotice, setAntiCheatLockNotice] = useState<boolean>(false);
   const [antiCheatAlerts, setAntiCheatAlerts] = useState<AntiCheatAlertRecord[]>([]);
+  const [calibrationBanner, setCalibrationBanner] = useState<string | null>(null);
   const lastEngineLabStrikeRef = useRef<number>(0);
   const [pendingChallengeMember, setPendingChallengeMember] = useState<{
     uid: string;
@@ -175,14 +198,14 @@ export default function App() {
         } else if (msg.includes('the client is offline') || msg.includes('unavailable')) {
           setAuthGateError(
             lang === 'ar'
-              ? 'تعذّر الاتصال بقاعدة بيانات Firestore في مشروع make-brilliant. تأكد من إنشاء قاعدة البيانات (default) في Firebase Console.'
-              : 'Cannot reach Firestore in make-brilliant. Verify the (default) database is created in Firebase Console.'
+              ? `تعذّر الاتصال بقاعدة بيانات Firestore في مشروع ${FIREBASE_PROJECT_ID}. تأكد من تفعيل قاعدة البيانات في Firebase.`
+              : `Cannot reach Firestore in ${FIREBASE_PROJECT_ID}. Verify the Firestore database is reachable.`
           );
         } else if (msg.includes('Missing or insufficient permissions') || msg.includes('permission-denied')) {
           setAuthGateError(
             lang === 'ar'
-              ? 'تم رفض الصلاحية من Firestore. يرجى نشر محتوى ملف firestore.rules في مشروع make-brilliant.'
-              : 'Firestore permission denied. Please publish firestore.rules in make-brilliant.'
+              ? `تم رفض الصلاحية من Firestore في مشروع ${FIREBASE_PROJECT_ID}.`
+              : `Firestore permission denied in ${FIREBASE_PROJECT_ID}.`
           );
         } else {
           setAuthGateError(
@@ -373,16 +396,26 @@ export default function App() {
     };
 
     const snapshotProfile = profile;
+    const todayStr = getTodayDateStr();
+    const baseDailyCount =
+      profile.dailyPuzzlesDate === todayStr ? profile.dailyPuzzlesCount : 0;
+    const nextDailyCount = outcome.solved ? baseDailyCount + 1 : baseDailyCount;
+    const nextBestDaily = Math.max(profile.bestDailyPuzzles, nextDailyCount);
+
     setProfile({
       ...profile,
       rating: nextRating,
       peakRating: Math.max(profile.peakRating, nextRating),
       level: getPlayerRank(nextRating).level,
+      skillTier: getSkillTierFromElo(nextRating),
       puzzlesAttempted: profile.puzzlesAttempted + 1,
       puzzlesSolved: profile.puzzlesSolved + (outcome.solved ? 1 : 0),
       brilliantMovesFound: profile.brilliantMovesFound + (outcome.firstTryBrilliant ? 1 : 0),
       currentStreak: nextStreak,
       bestStreak: Math.max(profile.bestStreak, nextStreak),
+      dailyPuzzlesCount: nextDailyCount,
+      dailyPuzzlesDate: todayStr,
+      bestDailyPuzzles: nextBestDaily,
       totalTimeSeconds: profile.totalTimeSeconds + optimisticAttempt.timeSeconds,
     });
     setAttempts((prev) => [optimisticAttempt, ...prev]);
@@ -405,6 +438,12 @@ export default function App() {
   }) => {
     if (!profile) return;
     const updated = await updateMemberProfile(profile, updates);
+    setProfile(updated);
+  };
+
+  const handleConfirmOnboardingTier = async (tier: SkillTier) => {
+    if (!profile) return;
+    const updated = await selectInitialSkillTier(profile, tier);
     setProfile(updated);
   };
 
@@ -550,6 +589,7 @@ export default function App() {
   const navItems: { id: Exclude<AppTab, 'replay'>; label: string }[] = [
     { id: 'puzzles', label: copy.navPuzzles },
     { id: 'play', label: lang === 'ar' ? 'العب أون لاين' : 'Play Online' },
+    { id: 'honor', label: lang === 'ar' ? 'لوحة الشرف' : 'Honor Roll' },
     { id: 'social', label: lang === 'ar' ? 'المجتمع والشات' : 'Social & Chat' },
     { id: 'engine', label: copy.navEngine },
     { id: 'dashboard', label: lang === 'ar' ? 'لوحة العضو' : 'Member Hub' },
@@ -564,6 +604,7 @@ export default function App() {
   const isReplayTab = activeTab === 'replay';
   const announcementText = lang === 'ar' ? appConfig.announcementAr : appConfig.announcementEn;
   const memberRank = getPlayerRank(profile.rating);
+  const memberTierMeta = SKILL_TIER_META[profile.skillTier || 'intermediate'];
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[#F8FAFC] dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 flex flex-col">
@@ -597,6 +638,7 @@ export default function App() {
                   }`}
                 >
                   {item.id === 'admin' && <Shield className="w-3.5 h-3.5 text-amber-500" />}
+                  {item.id === 'honor' && <Crown className="w-3.5 h-3.5 text-amber-500" />}
                   {isLockedEngine && <Lock className="w-3 h-3 text-rose-500" />}
                   <span>{item.label}</span>
                   {item.id === 'admin' && unreadAlertCount > 0 && (
@@ -645,6 +687,7 @@ export default function App() {
               }`}
             >
               {item.id === 'admin' && <Shield className="w-3 h-3 text-amber-500" />}
+              {item.id === 'honor' && <Crown className="w-3 h-3 text-amber-500" />}
               {isLockedEngine && <Lock className="w-3 h-3 text-rose-500" />}
               <span>{item.label}</span>
               {item.id === 'admin' && unreadAlertCount > 0 && (
@@ -687,6 +730,10 @@ export default function App() {
                   {profile.displayName}
                 </span>
               </button>
+              <span aria-hidden="true">·</span>
+              <span className="font-semibold text-slate-700 dark:text-slate-300">
+                {lang === 'ar' ? memberTierMeta.labelAr : memberTierMeta.labelEn}
+              </span>
               <span aria-hidden="true">·</span>
               <span className="font-mono-tabular font-semibold text-[#0E7490] dark:text-[#22D3EE]">
                 L{memberRank.level}
@@ -825,6 +872,24 @@ export default function App() {
           </div>
         )}
 
+        {/* Skill Calibration Notice Banner */}
+        {!isReplayTab && calibrationBanner && (
+          <div className="rounded-xl bg-amber-500/15 border border-amber-500/40 px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-amber-800 dark:text-amber-200 font-semibold">
+            <div className="flex items-center gap-2">
+              <ShieldAlert className="w-4 h-4 shrink-0 text-amber-500" />
+              <span>{calibrationBanner}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setCalibrationBanner(null)}
+              aria-label="Dismiss"
+              className="p-1 rounded-md hover:bg-amber-500/20 cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+
         {/* Active View */}
         {activeTab === 'puzzles' && (
           <PuzzleArena
@@ -852,6 +917,18 @@ export default function App() {
             onClearTargetOpponent={() => setPendingChallengeMember(null)}
             onOpenInEngineLab={handleOpenInEngineLab}
             onActiveMatchChange={setActiveOnlineMatch}
+            onProfileUpdated={(updated, notice) => {
+              setProfile(updated);
+              if (notice) setCalibrationBanner(notice);
+            }}
+          />
+        )}
+
+        {activeTab === 'honor' && (
+          <HonorRollBoard
+            profile={profile}
+            lang={lang}
+            onChallengeMember={handleChallengeFromCommunity}
           />
         )}
 
@@ -945,6 +1022,14 @@ export default function App() {
         onCancel={() => setShowSignOutConfirm(false)}
         onConfirm={confirmSignOut}
       />
+
+      {!profile.onboardingCompleted && (
+        <SkillTierOnboardingModal
+          profile={profile}
+          lang={lang}
+          onConfirmTier={handleConfirmOnboardingTier}
+        />
+      )}
     </div>
   );
 }

@@ -24,8 +24,16 @@ import {
   PublicLeaderboardEntry,
   Puzzle,
   PuzzleAttemptRecord,
+  SkillTier,
 } from '../types/chess';
-import { calculateEloDelta, getPlayerRank } from '../utils/storage';
+import {
+  calculateEloDelta,
+  calculatePvpEloDelta,
+  getPlayerRank,
+  getSkillTierFromElo,
+  getTodayDateStr,
+  SKILL_TIER_META,
+} from '../utils/storage';
 
 export function normalizeDisplayName(name: string): string {
   return name.trim().replace(/\s+/g, ' ');
@@ -64,7 +72,20 @@ export function sanitizeAvatarUrl(url: string): string {
   return '';
 }
 
+function parseSkillTier(val: unknown, fallbackRating: number): SkillTier {
+  if (val === 'beginner' || val === 'intermediate' || val === 'professional') {
+    return val;
+  }
+  return getSkillTierFromElo(fallbackRating);
+}
+
 function mapUserDoc(data: Record<string, unknown>, customAvatarDataUrl?: string): MemberProfile {
+  const rating = Number(data.rating ?? 1400);
+  const skillTier = parseSkillTier(data.skillTier, rating);
+  const initialSkillTier = parseSkillTier(data.initialSkillTier, rating);
+  const onboardingCompleted =
+    typeof data.onboardingCompleted === 'boolean' ? data.onboardingCompleted : true;
+
   return {
     uid: String(data.uid || ''),
     email: String(data.email || ''),
@@ -77,14 +98,24 @@ function mapUserDoc(data: Record<string, unknown>, customAvatarDataUrl?: string)
     favoriteOpening: String(data.favoriteOpening || ''),
     chessTitle: String(data.chessTitle || 'Member'),
     status: data.status === 'suspended' ? 'suspended' : 'active',
-    rating: Number(data.rating ?? 1400),
-    peakRating: Number(data.peakRating ?? 1400),
-    level: Number(data.level ?? 2),
+    rating,
+    peakRating: Number(data.peakRating ?? rating),
+    level: Number(data.level ?? getPlayerRank(rating).level),
+    skillTier,
+    initialSkillTier,
+    onboardingCompleted,
     puzzlesAttempted: Number(data.puzzlesAttempted ?? 0),
     puzzlesSolved: Number(data.puzzlesSolved ?? 0),
     brilliantMovesFound: Number(data.brilliantMovesFound ?? 0),
     currentStreak: Number(data.currentStreak ?? 0),
     bestStreak: Number(data.bestStreak ?? 0),
+    matchesPlayed: Number(data.matchesPlayed ?? 0),
+    matchWins: Number(data.matchWins ?? 0),
+    currentWinStreak: Number(data.currentWinStreak ?? 0),
+    bestWinStreak: Number(data.bestWinStreak ?? 0),
+    dailyPuzzlesCount: Number(data.dailyPuzzlesCount ?? 0),
+    dailyPuzzlesDate: String(data.dailyPuzzlesDate || ''),
+    bestDailyPuzzles: Number(data.bestDailyPuzzles ?? 0),
     totalTimeSeconds: Number(data.totalTimeSeconds ?? 0),
   };
 }
@@ -106,7 +137,6 @@ export async function fetchCustomAvatar(uid: string): Promise<string | undefined
 }
 
 export async function fetchAppConfig(): Promise<AppConfig> {
-  const path = 'appConfig/global';
   const fallback: AppConfig = {
     announcementAr: '',
     announcementEn: '',
@@ -146,7 +176,6 @@ export async function ensureMemberProfile(user: User): Promise<MemberProfile> {
     return mapUserDoc(raw, customAvatar);
   }
 
-  // Check if signups are open for non-admin users
   const config = await fetchAppConfig();
   if (!config.allowNewSignups && !isAdminEmail(user.email)) {
     throw new Error('SIGNUPS_DISABLED');
@@ -171,6 +200,9 @@ export async function ensureMemberProfile(user: User): Promise<MemberProfile> {
 
   const cleanPhoto = sanitizeAvatarUrl(user.photoURL || '');
   const email = user.email || '';
+  const today = getTodayDateStr();
+  const defaultRating = SKILL_TIER_META.intermediate.initialElo;
+  const defaultLevel = getPlayerRank(defaultRating).level;
 
   try {
     await runTransaction(db, async (tx) => {
@@ -192,10 +224,18 @@ export async function ensureMemberProfile(user: User): Promise<MemberProfile> {
         ownerUid: user.uid,
         displayName: finalName,
         avatarUrl: cleanPhoto,
-        rating: 1400,
-        level: 2,
+        rating: defaultRating,
+        level: defaultLevel,
+        skillTier: 'intermediate',
         puzzlesSolved: 0,
         brilliantMovesFound: 0,
+        matchesPlayed: 0,
+        matchWins: 0,
+        currentWinStreak: 0,
+        bestWinStreak: 0,
+        dailyPuzzlesCount: 0,
+        dailyPuzzlesDate: today,
+        bestDailyPuzzles: 0,
         updatedAt: now,
       });
 
@@ -210,14 +250,24 @@ export async function ensureMemberProfile(user: User): Promise<MemberProfile> {
         favoriteOpening: '',
         chessTitle: 'Member',
         status: 'active',
-        rating: 1400,
-        peakRating: 1400,
-        level: 2,
+        rating: defaultRating,
+        peakRating: defaultRating,
+        level: defaultLevel,
+        skillTier: 'intermediate',
+        initialSkillTier: 'intermediate',
+        onboardingCompleted: false,
         puzzlesAttempted: 0,
         puzzlesSolved: 0,
         brilliantMovesFound: 0,
         currentStreak: 0,
         bestStreak: 0,
+        matchesPlayed: 0,
+        matchWins: 0,
+        currentWinStreak: 0,
+        bestWinStreak: 0,
+        dailyPuzzlesCount: 0,
+        dailyPuzzlesDate: today,
+        bestDailyPuzzles: 0,
         totalTimeSeconds: 0,
         createdAt: now,
         updatedAt: now,
@@ -229,6 +279,65 @@ export async function ensureMemberProfile(user: User): Promise<MemberProfile> {
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, userPath);
   }
+}
+
+export async function selectInitialSkillTier(
+  profile: MemberProfile,
+  tier: SkillTier
+): Promise<MemberProfile> {
+  const meta = SKILL_TIER_META[tier];
+  const startElo = meta.initialElo;
+  const newLevel = getPlayerRank(startElo).level;
+
+  const batch = writeBatch(db);
+  const now = serverTimestamp();
+
+  batch.update(doc(db, 'users', profile.uid), {
+    rating: startElo,
+    peakRating: startElo,
+    level: newLevel,
+    skillTier: tier,
+    initialSkillTier: tier,
+    onboardingCompleted: true,
+    updatedAt: now,
+  });
+
+  if (profile.usernameKey) {
+    batch.set(doc(db, 'usernames', profile.usernameKey), {
+      ownerUid: profile.uid,
+      displayName: profile.displayName,
+      avatarUrl: profile.avatarUrl,
+      rating: startElo,
+      level: newLevel,
+      skillTier: tier,
+      puzzlesSolved: profile.puzzlesSolved,
+      brilliantMovesFound: profile.brilliantMovesFound,
+      matchesPlayed: profile.matchesPlayed,
+      matchWins: profile.matchWins,
+      currentWinStreak: profile.currentWinStreak,
+      bestWinStreak: profile.bestWinStreak,
+      dailyPuzzlesCount: profile.dailyPuzzlesCount,
+      dailyPuzzlesDate: profile.dailyPuzzlesDate || getTodayDateStr(),
+      bestDailyPuzzles: profile.bestDailyPuzzles,
+      updatedAt: now,
+    });
+  }
+
+  try {
+    await batch.commit();
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, `users/${profile.uid}`);
+  }
+
+  return {
+    ...profile,
+    rating: startElo,
+    peakRating: startElo,
+    level: newLevel,
+    skillTier: tier,
+    initialSkillTier: tier,
+    onboardingCompleted: true,
+  };
 }
 
 export async function fetchMemberAttempts(uid: string): Promise<PuzzleAttemptRecord[]> {
@@ -347,17 +456,28 @@ export async function updateMemberProfile(
         tx.delete(doc(db, 'usernames', oldKey));
       }
 
+      const uData = userSnap.data();
+      const ratingVal = Number(uData?.rating ?? current.rating);
       const now = serverTimestamp();
+
       tx.set(newNameRef, {
         ownerUid: current.uid,
         displayName: cleanName,
         avatarUrl: finalAvatarUrl,
-        rating: Number(userSnap.data()?.rating ?? current.rating),
-        level: Number(userSnap.data()?.level ?? current.level),
-        puzzlesSolved: Number(userSnap.data()?.puzzlesSolved ?? current.puzzlesSolved),
+        rating: ratingVal,
+        level: Number(uData?.level ?? current.level),
+        skillTier: parseSkillTier(uData?.skillTier, ratingVal),
+        puzzlesSolved: Number(uData?.puzzlesSolved ?? current.puzzlesSolved),
         brilliantMovesFound: Number(
-          userSnap.data()?.brilliantMovesFound ?? current.brilliantMovesFound
+          uData?.brilliantMovesFound ?? current.brilliantMovesFound
         ),
+        matchesPlayed: Number(uData?.matchesPlayed ?? current.matchesPlayed),
+        matchWins: Number(uData?.matchWins ?? current.matchWins),
+        currentWinStreak: Number(uData?.currentWinStreak ?? current.currentWinStreak),
+        bestWinStreak: Number(uData?.bestWinStreak ?? current.bestWinStreak),
+        dailyPuzzlesCount: Number(uData?.dailyPuzzlesCount ?? current.dailyPuzzlesCount),
+        dailyPuzzlesDate: String(uData?.dailyPuzzlesDate || current.dailyPuzzlesDate || getTodayDateStr()),
+        bestDailyPuzzles: Number(uData?.bestDailyPuzzles ?? current.bestDailyPuzzles),
         updatedAt: now,
       });
 
@@ -408,9 +528,10 @@ export async function recordMemberPuzzleAttempt(
     outcome.mistakesCount,
     outcome.hintsUsed
   );
-  const newRating = Math.max(800, Math.min(3500, profile.rating + ratingDelta));
-  const newPeak = Math.max(profile.peakRating, newRating);
+  const newRating = Math.round(Math.max(800, Math.min(3500, profile.rating + ratingDelta)));
+  const newPeak = Math.round(Math.max(profile.peakRating, newRating));
   const newLevel = getPlayerRank(newRating).level;
+  const newSkillTier = getSkillTierFromElo(newRating);
   const newStreak =
     outcome.solved && outcome.mistakesCount === 0
       ? profile.currentStreak + 1
@@ -424,6 +545,11 @@ export async function recordMemberPuzzleAttempt(
   const newBrilliants = profile.brilliantMovesFound + (outcome.firstTryBrilliant ? 1 : 0);
   const newTotalTime = profile.totalTimeSeconds + timeSec;
 
+  const today = getTodayDateStr();
+  const prevTodayCount = profile.dailyPuzzlesDate === today ? profile.dailyPuzzlesCount : 0;
+  const nextDailyCount = outcome.solved ? prevTodayCount + 1 : prevTodayCount;
+  const nextBestDaily = Math.max(profile.bestDailyPuzzles, nextDailyCount);
+
   const attemptId = `att_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
   const batch = writeBatch(db);
   const now = serverTimestamp();
@@ -432,25 +558,39 @@ export async function recordMemberPuzzleAttempt(
     rating: newRating,
     peakRating: newPeak,
     level: newLevel,
+    skillTier: newSkillTier,
     puzzlesAttempted: newAttempted,
     puzzlesSolved: newSolved,
     brilliantMovesFound: newBrilliants,
     currentStreak: newStreak,
     bestStreak: newBestStreak,
+    dailyPuzzlesCount: nextDailyCount,
+    dailyPuzzlesDate: today,
+    bestDailyPuzzles: nextBestDaily,
     totalTimeSeconds: newTotalTime,
     updatedAt: now,
   });
 
-  batch.update(doc(db, 'usernames', profile.usernameKey), {
-    ownerUid: profile.uid,
-    displayName: profile.displayName,
-    avatarUrl: profile.avatarUrl,
-    rating: newRating,
-    level: newLevel,
-    puzzlesSolved: newSolved,
-    brilliantMovesFound: newBrilliants,
-    updatedAt: now,
-  });
+  if (profile.usernameKey) {
+    batch.set(doc(db, 'usernames', profile.usernameKey), {
+      ownerUid: profile.uid,
+      displayName: profile.displayName,
+      avatarUrl: profile.avatarUrl,
+      rating: newRating,
+      level: newLevel,
+      skillTier: newSkillTier,
+      puzzlesSolved: newSolved,
+      brilliantMovesFound: newBrilliants,
+      matchesPlayed: profile.matchesPlayed,
+      matchWins: profile.matchWins,
+      currentWinStreak: profile.currentWinStreak,
+      bestWinStreak: profile.bestWinStreak,
+      dailyPuzzlesCount: nextDailyCount,
+      dailyPuzzlesDate: today,
+      bestDailyPuzzles: nextBestDaily,
+      updatedAt: now,
+    });
+  }
 
   batch.set(doc(db, 'users', profile.uid, 'attempts', attemptId), {
     ownerUid: profile.uid,
@@ -482,11 +622,15 @@ export async function recordMemberPuzzleAttempt(
       rating: newRating,
       peakRating: newPeak,
       level: newLevel,
+      skillTier: newSkillTier,
       puzzlesAttempted: newAttempted,
       puzzlesSolved: newSolved,
       brilliantMovesFound: newBrilliants,
       currentStreak: newStreak,
       bestStreak: newBestStreak,
+      dailyPuzzlesCount: nextDailyCount,
+      dailyPuzzlesDate: today,
+      bestDailyPuzzles: nextBestDaily,
       totalTimeSeconds: newTotalTime,
     },
     attempt: {
@@ -510,26 +654,179 @@ export async function recordMemberPuzzleAttempt(
   };
 }
 
-export async function fetchLeaderboard(): Promise<PublicLeaderboardEntry[]> {
+export interface MatchOutcomeResult {
+  updatedProfile: MemberProfile;
+  ratingDelta: number;
+  calibratedFromTier: SkillTier | null;
+  calibratedToTier: SkillTier | null;
+}
+
+export async function recordMatchOutcome(
+  profile: MemberProfile,
+  outcome: {
+    won: boolean;
+    draw: boolean;
+    opponentRating: number;
+    isOnlinePvp: boolean;
+    ranked?: boolean;
+  }
+): Promise<MatchOutcomeResult> {
+  const userRef = doc(db, 'users', profile.uid);
+  let resultMeta: MatchOutcomeResult | null = null;
+
   try {
+    await runTransaction(db, async (tx) => {
+      const snap = await tx.get(userRef);
+      const u = snap.exists() ? snap.data() : {};
+      const currRating = Number(u.rating ?? profile.rating);
+      const currPeak = Number(u.peakRating ?? currRating);
+      const currMatches = Number(u.matchesPlayed ?? profile.matchesPlayed ?? 0);
+      const currWins = Number(u.matchWins ?? profile.matchWins ?? 0);
+      const currWinStreak = Number(u.currentWinStreak ?? profile.currentWinStreak ?? 0);
+      const currBestWinStreak = Number(u.bestWinStreak ?? profile.bestWinStreak ?? 0);
+      const currTier = parseSkillTier(u.skillTier, currRating);
+      const initTier = parseSkillTier(u.initialSkillTier, currRating);
+      const usernameKey = String(u.usernameKey || profile.usernameKey);
+
+      const score: 1 | 0.5 | 0 = outcome.won ? 1 : outcome.draw ? 0.5 : 0;
+      const kFactor = outcome.isOnlinePvp ? 32 : 24;
+      const rawDelta =
+        outcome.ranked === false
+          ? 0
+          : calculatePvpEloDelta(currRating, outcome.opponentRating, score, kFactor);
+
+      let nextRating = Math.round(Math.max(800, Math.min(3500, currRating + rawDelta)));
+      let nextSkillTier = getSkillTierFromElo(nextRating);
+      let calibratedFromTier: SkillTier | null = null;
+      let calibratedToTier: SkillTier | null = null;
+
+      // First-match skill tier calibration: losing the first match demotes Professional -> Intermediate (or Intermediate -> Beginner)
+      if (currMatches === 0 && !outcome.won && !outcome.draw) {
+        if (currTier === 'professional' || initTier === 'professional') {
+          calibratedFromTier = 'professional';
+          calibratedToTier = 'intermediate';
+          nextRating = Math.round(Math.min(1380, Math.max(1150, currRating - 280)));
+          nextSkillTier = 'intermediate';
+        } else if (currTier === 'intermediate') {
+          calibratedFromTier = 'intermediate';
+          calibratedToTier = 'beginner';
+          nextRating = Math.round(Math.min(1020, Math.max(850, currRating - 230)));
+          nextSkillTier = 'beginner';
+        }
+      }
+
+      const nextPeak = Math.round(Math.max(currPeak, nextRating));
+      const nextLevel = getPlayerRank(nextRating).level;
+      const nextMatches = currMatches + 1;
+      const nextWins = currWins + (outcome.won ? 1 : 0);
+      const nextWinStreak = outcome.won
+        ? currWinStreak + 1
+        : outcome.draw
+        ? currWinStreak
+        : 0;
+      const nextBestWinStreak = Math.max(currBestWinStreak, nextWinStreak);
+      const actualDelta = nextRating - currRating;
+      const now = serverTimestamp();
+
+      tx.update(userRef, {
+        rating: nextRating,
+        peakRating: nextPeak,
+        level: nextLevel,
+        skillTier: nextSkillTier,
+        matchesPlayed: nextMatches,
+        matchWins: nextWins,
+        currentWinStreak: nextWinStreak,
+        bestWinStreak: nextBestWinStreak,
+        updatedAt: now,
+      });
+
+      if (usernameKey) {
+        tx.set(doc(db, 'usernames', usernameKey), {
+          ownerUid: profile.uid,
+          displayName: String(u.displayName || profile.displayName),
+          avatarUrl: String(u.avatarUrl ?? profile.avatarUrl),
+          rating: nextRating,
+          level: nextLevel,
+          skillTier: nextSkillTier,
+          puzzlesSolved: Number(u.puzzlesSolved ?? profile.puzzlesSolved),
+          brilliantMovesFound: Number(u.brilliantMovesFound ?? profile.brilliantMovesFound),
+          matchesPlayed: nextMatches,
+          matchWins: nextWins,
+          currentWinStreak: nextWinStreak,
+          bestWinStreak: nextBestWinStreak,
+          dailyPuzzlesCount: Number(u.dailyPuzzlesCount ?? profile.dailyPuzzlesCount),
+          dailyPuzzlesDate: String(u.dailyPuzzlesDate || profile.dailyPuzzlesDate || getTodayDateStr()),
+          bestDailyPuzzles: Number(u.bestDailyPuzzles ?? profile.bestDailyPuzzles),
+          updatedAt: now,
+        });
+      }
+
+      const mapped = mapUserDoc(
+        {
+          ...u,
+          rating: nextRating,
+          peakRating: nextPeak,
+          level: nextLevel,
+          skillTier: nextSkillTier,
+          matchesPlayed: nextMatches,
+          matchWins: nextWins,
+          currentWinStreak: nextWinStreak,
+          bestWinStreak: nextBestWinStreak,
+        },
+        profile.customAvatarDataUrl
+      );
+
+      resultMeta = {
+        updatedProfile: mapped,
+        ratingDelta: actualDelta,
+        calibratedFromTier,
+        calibratedToTier,
+      };
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, `users/${profile.uid}`);
+  }
+
+  return (
+    resultMeta || {
+      updatedProfile: profile,
+      ratingDelta: 0,
+      calibratedFromTier: null,
+      calibratedToTier: null,
+    }
+  );
+}
+
+export async function fetchLeaderboard(maxLimit = 100): Promise<PublicLeaderboardEntry[]> {
+  try {
+    const safeLimit = Math.max(10, Math.min(200, maxLimit));
     const q = query(
       collection(db, 'usernames'),
       where('rating', '>=', 800),
       orderBy('rating', 'desc'),
-      limit(25)
+      limit(safeLimit)
     );
     const snap = await getDocs(q);
     return snap.docs.map((d) => {
       const data = d.data();
+      const rating = Number(data.rating ?? 1400);
       return {
         usernameKey: d.id,
         ownerUid: String(data.ownerUid || ''),
         displayName: String(data.displayName || 'Player'),
         avatarUrl: String(data.avatarUrl || ''),
-        rating: Number(data.rating ?? 1400),
-        level: Number(data.level ?? 2),
+        rating,
+        level: Number(data.level ?? getPlayerRank(rating).level),
+        skillTier: parseSkillTier(data.skillTier, rating),
         puzzlesSolved: Number(data.puzzlesSolved ?? 0),
         brilliantMovesFound: Number(data.brilliantMovesFound ?? 0),
+        matchesPlayed: Number(data.matchesPlayed ?? 0),
+        matchWins: Number(data.matchWins ?? 0),
+        currentWinStreak: Number(data.currentWinStreak ?? 0),
+        bestWinStreak: Number(data.bestWinStreak ?? 0),
+        dailyPuzzlesCount: Number(data.dailyPuzzlesCount ?? 0),
+        dailyPuzzlesDate: String(data.dailyPuzzlesDate || ''),
+        bestDailyPuzzles: Number(data.bestDailyPuzzles ?? 0),
       };
     });
   } catch (error) {
@@ -600,9 +897,10 @@ export async function adminUpdateMember(
   }
 ): Promise<MemberProfile> {
   const nextRating = patch.resetProgress
-    ? 1400
+    ? 1250
     : Math.max(800, Math.min(3500, Math.round(patch.rating ?? member.rating)));
   const nextLevel = getPlayerRank(nextRating).level;
+  const nextSkillTier = getSkillTierFromElo(nextRating);
   const nextStatus = patch.status ?? member.status;
   const nextTitle = (patch.chessTitle ?? member.chessTitle).trim().slice(0, 32) || 'Member';
   const nextAttempted = patch.resetProgress ? 0 : member.puzzlesAttempted;
@@ -610,7 +908,13 @@ export async function adminUpdateMember(
   const nextBrilliants = patch.resetProgress ? 0 : member.brilliantMovesFound;
   const nextStreak = patch.resetProgress ? 0 : member.currentStreak;
   const nextBestStreak = patch.resetProgress ? 0 : member.bestStreak;
-  const nextPeak = patch.resetProgress ? 1400 : Math.max(member.peakRating, nextRating);
+  const nextMatches = patch.resetProgress ? 0 : member.matchesPlayed;
+  const nextMatchWins = patch.resetProgress ? 0 : member.matchWins;
+  const nextWinStreak = patch.resetProgress ? 0 : member.currentWinStreak;
+  const nextBestWinStreak = patch.resetProgress ? 0 : member.bestWinStreak;
+  const nextDaily = patch.resetProgress ? 0 : member.dailyPuzzlesCount;
+  const nextBestDaily = patch.resetProgress ? 0 : member.bestDailyPuzzles;
+  const nextPeak = patch.resetProgress ? 1250 : Math.max(member.peakRating, nextRating);
   const nextTotalTime = patch.resetProgress ? 0 : member.totalTimeSeconds;
 
   const batch = writeBatch(db);
@@ -620,6 +924,7 @@ export async function adminUpdateMember(
     rating: nextRating,
     peakRating: nextPeak,
     level: nextLevel,
+    skillTier: nextSkillTier,
     chessTitle: nextTitle,
     status: nextStatus,
     puzzlesAttempted: nextAttempted,
@@ -627,19 +932,33 @@ export async function adminUpdateMember(
     brilliantMovesFound: nextBrilliants,
     currentStreak: nextStreak,
     bestStreak: nextBestStreak,
+    matchesPlayed: nextMatches,
+    matchWins: nextMatchWins,
+    currentWinStreak: nextWinStreak,
+    bestWinStreak: nextBestWinStreak,
+    dailyPuzzlesCount: nextDaily,
+    bestDailyPuzzles: nextBestDaily,
     totalTimeSeconds: nextTotalTime,
     updatedAt: now,
   });
 
   if (member.usernameKey) {
-    batch.update(doc(db, 'usernames', member.usernameKey), {
+    batch.set(doc(db, 'usernames', member.usernameKey), {
       ownerUid: member.uid,
       displayName: member.displayName,
       avatarUrl: member.avatarUrl,
       rating: nextRating,
       level: nextLevel,
+      skillTier: nextSkillTier,
       puzzlesSolved: nextSolved,
       brilliantMovesFound: nextBrilliants,
+      matchesPlayed: nextMatches,
+      matchWins: nextMatchWins,
+      currentWinStreak: nextWinStreak,
+      bestWinStreak: nextBestWinStreak,
+      dailyPuzzlesCount: nextDaily,
+      dailyPuzzlesDate: member.dailyPuzzlesDate || getTodayDateStr(),
+      bestDailyPuzzles: nextBestDaily,
       updatedAt: now,
     });
   }
@@ -655,6 +974,7 @@ export async function adminUpdateMember(
     rating: nextRating,
     peakRating: nextPeak,
     level: nextLevel,
+    skillTier: nextSkillTier,
     chessTitle: nextTitle,
     status: nextStatus,
     puzzlesAttempted: nextAttempted,
@@ -662,6 +982,12 @@ export async function adminUpdateMember(
     brilliantMovesFound: nextBrilliants,
     currentStreak: nextStreak,
     bestStreak: nextBestStreak,
+    matchesPlayed: nextMatches,
+    matchWins: nextMatchWins,
+    currentWinStreak: nextWinStreak,
+    bestWinStreak: nextBestWinStreak,
+    dailyPuzzlesCount: nextDaily,
+    bestDailyPuzzles: nextBestDaily,
     totalTimeSeconds: nextTotalTime,
   };
 }

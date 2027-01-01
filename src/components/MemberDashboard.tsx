@@ -23,14 +23,14 @@ import {
   SacrificeTheme,
 } from '../types/chess';
 import { THEME_LABELS, UI_COPY } from '../i18n/translations';
-import { getPlayerRank } from '../utils/storage';
+import { getPlayerRank, getTodayDateStr, SKILL_TIER_META } from '../utils/storage';
 import {
   checkUsernameAvailable,
-  fetchLeaderboard,
   normalizeDisplayName,
   sanitizeAvatarUrl,
 } from '../services/firebaseService';
 import { MemberAvatar, PRESET_AVATARS } from './MemberAvatar';
+import { HonorRollBoard } from './HonorRollBoard';
 
 interface MemberDashboardProps {
   profile: MemberProfile;
@@ -124,8 +124,6 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
   const [saveSuccess, setSaveSuccess] = useState(false);
 
   const [outcomeFilter, setOutcomeFilter] = useState<'all' | 'brilliant' | 'solved' | 'failed'>('all');
-  const [leaderboard, setLeaderboard] = useState<PublicLeaderboardEntry[]>([]);
-  const [loadingBoard, setLoadingBoard] = useState(false);
 
   useEffect(() => {
     setDraftName(profile.displayName);
@@ -135,22 +133,6 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
     setDraftOpening(profile.favoriteOpening);
     setDraftBio(profile.bio);
   }, [profile]);
-
-  useEffect(() => {
-    let active = true;
-    setLoadingBoard(true);
-    fetchLeaderboard()
-      .then((rows) => {
-        if (active) setLeaderboard(rows);
-      })
-      .catch(() => {})
-      .finally(() => {
-        if (active) setLoadingBoard(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, [profile.rating, profile.displayName, profile.puzzlesSolved]);
 
   useEffect(() => {
     if (!isEditing) return;
@@ -244,10 +226,16 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
       ? Math.round(profile.totalTimeSeconds / profile.puzzlesAttempted)
       : 0;
 
+  const initialBaselineElo =
+    SKILL_TIER_META[profile.initialSkillTier || 'intermediate'].initialElo;
   const chartPoints = useMemo(() => {
     const chrono = [...attempts].reverse();
-    return [1400, ...chrono.map((h) => h.ratingAfter)];
-  }, [attempts]);
+    return [initialBaselineElo, ...chrono.map((h) => h.ratingAfter)];
+  }, [attempts, initialBaselineElo]);
+
+  const todayCount =
+    profile.dailyPuzzlesDate === getTodayDateStr() ? profile.dailyPuzzlesCount : 0;
+  const tierMeta = SKILL_TIER_META[profile.skillTier || 'intermediate'];
 
   const themeBreakdown = useMemo(() => {
     return ALL_THEMES.map((theme) => {
@@ -314,6 +302,9 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
                 <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white truncate">
                   {profile.displayName}
                 </h1>
+                <span className={`px-2 py-0.5 rounded-md text-[11px] font-bold border ${tierMeta.badgeClass}`}>
+                  {lang === 'ar' ? tierMeta.labelAr : tierMeta.labelEn}
+                </span>
                 <span className="px-2 py-0.5 rounded-md text-[11px] font-bold font-mono-tabular bg-[#1BA6B8]/15 text-[#0E7490] dark:text-[#22D3EE]">
                   {lang === 'ar' ? `المستوى ${rank.level}` : `Level ${rank.level}`} ·{' '}
                   {lang === 'ar' ? rank.titleAr : rank.titleEn}
@@ -631,22 +622,30 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
         </div>
 
         <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-          <p className="text-xs text-slate-500 dark:text-slate-400">{copy.streakLabel}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            {lang === 'ar' ? 'سلسلة الألغاز واليوم' : 'Puzzle & Daily Streak'}
+          </p>
           <p className="text-2xl font-bold font-mono-tabular text-amber-600 dark:text-amber-400 mt-1">
             {profile.currentStreak}
           </p>
           <p className="text-[11px] font-mono-tabular text-slate-500 mt-1">
-            {lang === 'ar' ? `أطول سلسلة: ${profile.bestStreak}` : `Best: ${profile.bestStreak}`}
+            {lang === 'ar'
+              ? `اليوم: ${todayCount} · الأعلى يومياً: ${profile.bestDailyPuzzles}`
+              : `Today: ${todayCount} · Best day: ${profile.bestDailyPuzzles}`}
           </p>
         </div>
 
         <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-          <p className="text-xs text-slate-500 dark:text-slate-400">{copy.avgTimeLabel}</p>
-          <p className="text-2xl font-bold font-mono-tabular text-slate-900 dark:text-slate-100 mt-1">
-            {avgTimeSec}s
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            {lang === 'ar' ? 'المباريات وسلسلة الفوز' : 'Matches & Win Streak'}
+          </p>
+          <p className="text-2xl font-bold font-mono-tabular text-emerald-600 dark:text-emerald-400 mt-1">
+            {profile.bestWinStreak}
           </p>
           <p className="text-[11px] font-mono-tabular text-slate-500 mt-1">
-            {lang === 'ar' ? 'لكل لغز' : 'Per puzzle'}
+            {lang === 'ar'
+              ? `الحالية: ${profile.currentWinStreak} · فوز ${profile.matchWins}/${profile.matchesPlayed} · ${avgTimeSec}s`
+              : `Active: ${profile.currentWinStreak} · ${profile.matchWins}/${profile.matchesPlayed} W · ${avgTimeSec}s`}
           </p>
         </div>
       </div>
@@ -774,76 +773,11 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
         </div>
       )}
 
-      {/* Leaderboard + Recent History */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Global Members Leaderboard */}
-        <div className="lg:col-span-5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Trophy className="w-4 h-4 text-amber-500" />
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                {lang === 'ar' ? 'ترتيب المشتركين' : 'Members Leaderboard'}
-              </h2>
-            </div>
-            <span className="text-[11px] font-mono-tabular text-slate-500">
-              {leaderboard.length} {lang === 'ar' ? 'عضو' : 'members'}
-            </span>
-          </div>
+      {/* Persistent 4-Pillar Honor Roll */}
+      <HonorRollBoard profile={profile} lang={lang} compact={true} />
 
-          <div className="divide-y divide-slate-200/70 dark:divide-slate-800/70 max-h-96 overflow-y-auto">
-            {loadingBoard ? (
-              <div className="p-6 text-center text-xs text-slate-500">
-                <Loader2 className="w-4 h-4 animate-spin mx-auto mb-1" />
-              </div>
-            ) : leaderboard.length === 0 ? (
-              <div className="p-6 text-center text-xs text-slate-500">
-                {lang === 'ar' ? 'لا يوجد مشتركين بعد' : 'No members yet'}
-              </div>
-            ) : (
-              leaderboard.map((entry, idx) => {
-                const isMe = entry.ownerUid === profile.uid;
-                return (
-                  <div
-                    key={entry.usernameKey}
-                    className={`px-4 py-2.5 flex items-center justify-between gap-3 ${
-                      isMe ? 'bg-[#1BA6B8]/10' : ''
-                    }`}
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="w-5 text-xs font-mono-tabular font-bold text-slate-400 text-center shrink-0">
-                        #{idx + 1}
-                      </span>
-                      <MemberAvatar
-                        name={entry.displayName}
-                        avatarUrl={entry.avatarUrl}
-                        customAvatarDataUrl={
-                          isMe ? profile.customAvatarDataUrl : entry.customAvatarDataUrl
-                        }
-                        size="sm"
-                      />
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate flex items-center gap-1">
-                          <span>{entry.displayName}</span>
-                          {isMe && <UserCheck className="w-3 h-3 text-[#1BA6B8] shrink-0" />}
-                        </p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono-tabular">
-                          L{entry.level} · {entry.puzzlesSolved}{' '}
-                          {lang === 'ar' ? 'لغز' : 'solved'} · {entry.brilliantMovesFound} !!
-                        </p>
-                      </div>
-                    </div>
-                    <span dir="ltr" className="text-xs font-extrabold font-mono-tabular text-[#0E7490] dark:text-[#22D3EE] shrink-0">
-                      {entry.rating} Elo
-                    </span>
-                  </div>
-                );
-              })
-            )}
-          </div>
-        </div>
-
-        {/* Recent History */}
-        <div className="lg:col-span-7 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+      {/* Recent History */}
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-slate-200 dark:border-slate-800">
             <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
               {copy.recentHistory}
@@ -928,7 +862,6 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
               </table>
             </div>
           )}
-        </div>
       </div>
     </div>
   );
